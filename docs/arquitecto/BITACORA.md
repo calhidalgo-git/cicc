@@ -1203,3 +1203,25 @@ Hallazgos de `revision-codex-original-7.md` (Carlos aprobó corregir los 8):
 ### Observaciones
 - La detección de claves es por patrones. Las claves sin etiqueta se agregan a la lista `protect` del manifiesto.
 - Si se pierde `CICC_DATA_KEY`, las claves y las imágenes cifradas no se pueden recuperar.
+
+## Prueba de ingreso para practicantes de Control de Calidad (fuera del plan)
+- Fecha: 2026-11-30
+- Modelo / herramienta: Claude Opus 5.5 (Claude Code), a pedido de Rafael
+- Rama y pull request: `rafael`. Sin pull request.
+- Estado: En revisión
+
+### Qué se hizo
+- `hub/content/assessments/practicantes-control-calidad.json`: evaluación «Prueba de ingreso – Practicantes de Control de Calidad» (Transversal, 40 minutos, aprueba con 70). Tiene 2 preguntas de teoría y 8 casos prácticos que se resuelven en el aula virtual. Cubren lo que pide el área: calidad de software y de servicio, SQL en Oracle, Java, BPMN en Bizagi o Visio, indicadores internos, consultas en ClearQuest, herramientas de pruebas de rendimiento y de pruebas automatizadas, y tablas dinámicas y macros en Excel.
+- `hub/services/assessments.py` y el comando `load_assessments` cargan las evaluaciones de esa carpeta. Cada pregunta se valida con `Question.clean()`; si una falla, no se guarda nada. Una evaluación que ya tiene preguntas no se modifica, porque los intentos guardan las respuestas por pregunta.
+- `seed_demo` llama a `load_assessments`, como ya hacía con `load_courses` y `load_pages`.
+- Pruebas en `hub/tests/test_assessments_content.py`.
+
+### Verificación
+- SQLite (`CICC_DEMO=1`): `System check identified no issues (0 silenced).` · `No changes detected` · `Ran 232 tests in 234.842s` · `OK`.
+- `ruff check .` → `All checks passed!` · `ruff format --check .` → `95 files already formatted`.
+- Manual: con la usuaria demo `ana` se abrió la evaluación y se mostraron las 10 preguntas con el temporizador en 40:00.
+- No se ejecutó en PostgreSQL.
+
+### Observaciones
+- Sin migraciones: usa los modelos `Assessment` y `Question` que ya existen.
+- El examen solo admite preguntas de opción múltiple, así que los casos prácticos (consultas SQL, código Java, BPMN, cálculos de indicadores, tablas dinámicas) se plantean como problemas para resolver y elegir la respuesta correcta.

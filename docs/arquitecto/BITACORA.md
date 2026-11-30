@@ -1225,3 +1225,23 @@ Hallazgos de `revision-codex-original-7.md` (Carlos aprobó corregir los 8):
 ### Observaciones
 - Sin migraciones: usa los modelos `Assessment` y `Question` que ya existen.
 - El examen solo admite preguntas de opción múltiple, así que los casos prácticos (consultas SQL, código Java, BPMN, cálculos de indicadores, tablas dinámicas) se plantean como problemas para resolver y elegir la respuesta correcta.
+
+## Prueba de código para practicantes de Control de Calidad (fuera del plan)
+- Fecha: 2026-11-30
+- Modelo / herramienta: Claude Opus 5.5 (Claude Code), a pedido de Rafael
+- Rama y pull request: `rafael`. Sin pull request.
+- Estado: En revisión
+
+### Qué se hizo
+- `hub/content/assessments/practicantes-control-calidad-codigo.json`: evaluación «Prueba de código – Practicantes de Control de Calidad» (Transversal, 45 minutos, aprueba con 70). Tiene 5 ejercicios de Java (predecir la salida, encontrar el error, completar el código, colecciones y excepciones) y 5 de SQL en Oracle (LEFT JOIN, GROUP BY con HAVING, IS NULL, FETCH FIRST y COUNT con NULL).
+- Se carga con el comando `load_assessments` y con `seed_demo`, sin cambios de código.
+- Pruebas en `hub/tests/test_assessments_content.py`. La prueba que contaba lo que crea el comando ahora espera 2 evaluaciones y 20 preguntas, porque la carpeta tiene un archivo más.
+
+### Verificación
+- SQLite (`CICC_DEMO=1`): `System check identified no issues (0 silenced).` · `No changes detected` · `Ran 235 tests in 344.953s` · `OK`.
+- `ruff check .` → `All checks passed!` · `ruff format --check .` → `95 files already formatted`.
+- No se ejecutó en PostgreSQL.
+
+### Observaciones
+- El examen solo admite opción múltiple, así que el practicante analiza el código y elige la respuesta; no escribe código. Para que escriba y un evaluador lo califique haría falta un tipo de pregunta nuevo, con migración, y eso lo debe decidir el arquitecto.
+- El texto de la pregunta se muestra en una sola línea, por eso el código va en línea.

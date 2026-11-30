@@ -13,6 +13,7 @@ from .demo import seed_demo
 from .temp import temp_folder
 
 TITLE = 'Prueba de ingreso – Practicantes de Control de Calidad'
+CODE_TITLE = 'Prueba de código – Practicantes de Control de Calidad'
 PASSWORD = 'DemoQA!2026'
 
 
@@ -47,7 +48,8 @@ class InternAssessmentContentTests(TestCase):
             self.assertIn(topic, joined)
 
     def test_command_creates_the_assessment_with_valid_questions(self):
-        self.assertIn('Evaluaciones creadas: 1; preguntas creadas: 10', load())
+        # La prueba de ingreso y la prueba de código.
+        self.assertIn('Evaluaciones creadas: 2; preguntas creadas: 20', load())
         assessment = Assessment.objects.get(title=TITLE)
         self.assertEqual(assessment.area, 'Transversal')
         self.assertEqual(assessment.minutes, 40)
@@ -101,6 +103,51 @@ class InternAssessmentExamTests(TestCase):
         self.assertTrue(self.client.login(username='ana', password=PASSWORD))
         assessment = Assessment.objects.get(title=TITLE)
         self.assertContains(self.client.get('/p/assessments/'), TITLE)
+        self.client.post(f'/exam/{assessment.pk}/start/')
+        attempt = Attempt.objects.get(user__username='ana', assessment=assessment)
+        response = self.client.get(f'/attempt/{attempt.pk}/')
+        self.assertContains(response, 'PREGUNTA 10 DE 10')
+        answers = {str(q.pk): q.correct for q in assessment.questions.all()}
+        response = self.client.post(
+            f'/attempt/{attempt.pk}/save/', json.dumps(answers), content_type='application/json'
+        )
+        self.assertEqual(response.status_code, 200)
+        self.client.post(f'/attempt/{attempt.pk}/finish/')
+        attempt.refresh_from_db()
+        self.assertTrue(attempt.finished)
+        self.assertEqual(attempt.score, 100)
+
+
+class CodeAssessmentTests(TestCase):
+    def test_file_has_five_java_and_five_sql_exercises(self):
+        data = next(item for item in read_assessments() if item['title'] == CODE_TITLE)
+        texts = [question['text'] for question in data['questions']]
+        self.assertEqual(len(texts), 10)
+        self.assertEqual(sum(text.startswith('Java') for text in texts), 5)
+        self.assertEqual(sum(text.startswith('SQL') for text in texts), 5)
+
+    def test_command_creates_it_with_valid_questions(self):
+        load()
+        assessment = Assessment.objects.get(title=CODE_TITLE)
+        self.assertEqual(assessment.area, 'Transversal')
+        self.assertEqual(assessment.minutes, 45)
+        self.assertEqual(assessment.pass_score, 70)
+        self.assertEqual(assessment.questions.count(), 10)
+        for question in assessment.questions.all():
+            question.full_clean()
+        # Las cuatro posiciones se usan como respuesta correcta.
+        self.assertEqual(set(assessment.questions.values_list('correct', flat=True)), {0, 1, 2, 3})
+
+
+class CodeAssessmentExamTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        seed_demo(stdout=StringIO())
+
+    def test_intern_solves_it_in_the_virtual_classroom(self):
+        self.assertTrue(self.client.login(username='ana', password=PASSWORD))
+        assessment = Assessment.objects.get(title=CODE_TITLE)
+        self.assertContains(self.client.get('/p/assessments/'), CODE_TITLE)
         self.client.post(f'/exam/{assessment.pk}/start/')
         attempt = Attempt.objects.get(user__username='ana', assessment=assessment)
         response = self.client.get(f'/attempt/{attempt.pk}/')

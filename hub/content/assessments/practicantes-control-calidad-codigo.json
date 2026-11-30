@@ -1,0 +1,118 @@
+{
+  "title": "Prueba de código – Practicantes de Control de Calidad",
+  "area": "Transversal",
+  "minutes": 45,
+  "pass_score": 70,
+  "questions": [
+    {
+      "text": "Java 1 – Predice la salida. String estado = \"QA\"; estado.concat(\"-2026\"); System.out.println(estado); ¿Qué se imprime?",
+      "options": [
+        "QA-2026",
+        "QA",
+        "-2026",
+        "No compila, porque concat no existe en String."
+      ],
+      "correct": 1,
+      "explanation": "String es inmutable: concat devuelve una cadena nueva, pero el resultado no se asigna. Para cambiarla habría que escribir estado = estado.concat(\"-2026\");"
+    },
+    {
+      "text": "Java 2 – Encuentra el error. int promedio(int[] notas) { int suma = 0; for (int i = 0; i <= notas.length; i++) { suma += notas[i]; } return suma / notas.length; }. ¿Qué pasa al llamar promedio(new int[]{80, 90})?",
+      "options": [
+        "Devuelve 85.",
+        "Devuelve 0, porque la división es entera.",
+        "Lanza ArrayIndexOutOfBoundsException, porque el bucle llega hasta i = 2 con i <= notas.length; debe ser i < notas.length.",
+        "No compila, porque falta declarar el tipo de i."
+      ],
+      "correct": 2,
+      "explanation": "Los índices válidos van de 0 a length - 1. Con <= se intenta leer notas[2], que no existe. Es un error típico de límite que se detecta con pruebas de valores frontera."
+    },
+    {
+      "text": "Java 3 – Completa el código. Debes contar los defectos críticos sin importar si la severidad viene escrita como \"CRITICA\", \"Critica\" o \"critica\": int total = 0; for (Defecto d : defectos) { if ( ______ ) { total++; } }. ¿Qué condición va en el espacio?",
+      "options": [
+        "d.getSeveridad() == \"CRITICA\"",
+        "d.getSeveridad().equals(\"critica\")",
+        "d.getSeveridad() = \"CRITICA\"",
+        "\"CRITICA\".equalsIgnoreCase(d.getSeveridad())"
+      ],
+      "correct": 3,
+      "explanation": "equalsIgnoreCase compara el contenido sin distinguir mayúsculas. Con == se comparan referencias, equals sí distingue mayúsculas y = es una asignación. Llamarlo desde la constante además evita un NullPointerException si la severidad viene vacía (null)."
+    },
+    {
+      "text": "Java 4 – Predice la salida. List<String> estados = new ArrayList<>(List.of(\"ABIERTO\", \"CERRADO\", \"ABIERTO\", \"REABIERTO\")); Set<String> unicos = new HashSet<>(estados); System.out.println(estados.size() + \" \" + unicos.size()); ¿Qué se imprime?",
+      "options": [
+        "4 3",
+        "4 4",
+        "3 3",
+        "43"
+      ],
+      "correct": 0,
+      "explanation": "La lista guarda los 4 elementos, incluido el repetido. El Set elimina duplicados y queda con 3. Como la expresión empieza con un int y luego suma \" \", el resultado es la cadena \"4 3\"."
+    },
+    {
+      "text": "Java 5 – Excepciones. static int validar(String valor) { try { return Integer.parseInt(valor); } catch (NumberFormatException e) { return -1; } finally { System.out.print(\"fin \"); } }. ¿Qué se imprime con System.out.println(validar(\"7a\"));?",
+      "options": [
+        "-1",
+        "fin -1",
+        "-1 fin",
+        "Se detiene con NumberFormatException."
+      ],
+      "correct": 1,
+      "explanation": "\"7a\" no es un número, así que el catch devuelve -1. Antes de salir del método siempre se ejecuta el finally, que imprime \"fin \". Después println imprime el -1."
+    },
+    {
+      "text": "SQL 1 – JOIN en Oracle. Tablas MODULOS(ID, NOMBRE) y DEFECTOS(ID, MODULO_ID, ESTADO). Necesitas todos los módulos con su cantidad de defectos, y los módulos sin defectos deben aparecer con 0. ¿Qué consulta lo resuelve?",
+      "options": [
+        "SELECT M.NOMBRE, COUNT(D.ID) FROM MODULOS M INNER JOIN DEFECTOS D ON D.MODULO_ID = M.ID GROUP BY M.NOMBRE",
+        "SELECT M.NOMBRE, COUNT(*) FROM MODULOS M LEFT JOIN DEFECTOS D ON D.MODULO_ID = M.ID GROUP BY M.NOMBRE",
+        "SELECT M.NOMBRE, COUNT(D.ID) FROM MODULOS M, DEFECTOS D GROUP BY M.NOMBRE",
+        "SELECT M.NOMBRE, COUNT(D.ID) FROM MODULOS M LEFT JOIN DEFECTOS D ON D.MODULO_ID = M.ID GROUP BY M.NOMBRE"
+      ],
+      "correct": 3,
+      "explanation": "LEFT JOIN conserva los módulos sin defectos, y COUNT(D.ID) no cuenta los NULL, así que esos módulos dan 0. Con COUNT(*) darían 1, con INNER JOIN desaparecen y sin condición de unión se forma un producto cartesiano."
+    },
+    {
+      "text": "SQL 2 – Agrupar y filtrar. En la tabla DEFECTOS(ID, MODULO, ESTADO) necesitas solo los módulos que tienen más de 5 defectos en estado 'ABIERTO'. ¿Qué consulta es correcta?",
+      "options": [
+        "SELECT MODULO, COUNT(*) FROM DEFECTOS WHERE ESTADO = 'ABIERTO' AND COUNT(*) > 5 GROUP BY MODULO",
+        "SELECT MODULO, COUNT(*) FROM DEFECTOS GROUP BY MODULO HAVING ESTADO = 'ABIERTO'",
+        "SELECT MODULO, COUNT(*) FROM DEFECTOS WHERE ESTADO = 'ABIERTO' GROUP BY MODULO HAVING COUNT(*) > 5",
+        "SELECT MODULO FROM DEFECTOS WHERE ESTADO = 'ABIERTO' ORDER BY COUNT(*) > 5"
+      ],
+      "correct": 2,
+      "explanation": "WHERE filtra filas antes de agrupar y HAVING filtra grupos después de contar. Una función de agregación como COUNT no puede ir en WHERE."
+    },
+    {
+      "text": "SQL 3 – Encuentra el error. La consulta SELECT COUNT(*) FROM DEFECTOS WHERE RESPONSABLE = NULL devuelve 0, aunque hay defectos sin responsable asignado. ¿Cómo se corrige?",
+      "options": [
+        "SELECT COUNT(*) FROM DEFECTOS WHERE RESPONSABLE IS NULL",
+        "SELECT COUNT(*) FROM DEFECTOS WHERE RESPONSABLE = 'NULL'",
+        "SELECT COUNT(RESPONSABLE) FROM DEFECTOS WHERE RESPONSABLE = NULL",
+        "SELECT COUNT(*) FROM DEFECTOS WHERE RESPONSABLE <> NULL"
+      ],
+      "correct": 0,
+      "explanation": "En SQL cualquier comparación con NULL usando = o <> da desconocido, nunca verdadero. Se usa IS NULL o IS NOT NULL. 'NULL' entre comillas es un texto, no un valor nulo."
+    },
+    {
+      "text": "SQL 4 – Los primeros registros en Oracle. En Oracle 12c o superior necesitas los 5 defectos registrados más recientemente según la columna FECHA_REGISTRO. ¿Qué consulta lo hace bien?",
+      "options": [
+        "SELECT * FROM DEFECTOS ORDER BY FECHA_REGISTRO DESC LIMIT 5",
+        "SELECT * FROM DEFECTOS ORDER BY FECHA_REGISTRO DESC FETCH FIRST 5 ROWS ONLY",
+        "SELECT TOP 5 * FROM DEFECTOS ORDER BY FECHA_REGISTRO DESC",
+        "SELECT * FROM DEFECTOS WHERE ROWNUM <= 5 ORDER BY FECHA_REGISTRO DESC"
+      ],
+      "correct": 1,
+      "explanation": "FETCH FIRST n ROWS ONLY es la sintaxis de Oracle 12c. LIMIT es de MySQL o PostgreSQL y TOP es de SQL Server. Con ROWNUM en el WHERE, Oracle toma 5 filas cualesquiera y recién después las ordena."
+    },
+    {
+      "text": "SQL 5 – Predice el resultado. La tabla PRUEBAS tiene la columna RESULTADO con 4 filas: 'OK', 'OK', 'FALLA' y NULL. ¿Qué devuelve SELECT COUNT(*), COUNT(RESULTADO), COUNT(DISTINCT RESULTADO) FROM PRUEBAS?",
+      "options": [
+        "4, 4, 3",
+        "3, 3, 2",
+        "4, 3, 2",
+        "4, 3, 3"
+      ],
+      "correct": 2,
+      "explanation": "COUNT(*) cuenta todas las filas (4). COUNT(columna) ignora los NULL (3). COUNT(DISTINCT columna) cuenta los valores distintos sin NULL: 'OK' y 'FALLA' (2)."
+    }
+  ]
+}

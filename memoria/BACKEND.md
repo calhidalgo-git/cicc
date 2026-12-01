@@ -176,3 +176,17 @@ Aquí se implementa lo que pedía la tarea T07 y Django todavía no tenía:
 | `GET /api/v1/reports/attempts` | `view_reports` | `.xlsx` con usuario, evaluación, área, puntaje y estado. En la auditoría: «Exportación reporte Excel» |
 
 Las respuestas mal formadas (JSON inválido, falta el archivo, un id que no es número) ahora responden 400 en toda la API; antes caían en el manejador genérico como 500.
+
+## vault: datos protegidos del contenido importado
+
+Las claves y las imágenes que `import_docs` sacó de la documentación del área se guardan cifradas con `CICC_DATA_KEY`. Se usa la misma clave y el mismo formato que en Django (Fernet), así que al migrar la base lo cifrado se sigue leyendo. Sin la clave no se puede leer nada: respáldala aparte de la base de datos.
+
+- El texto de una lección guarda la marca `⟦secreto:N⟧`. Quien tiene `view_secret` (Editor, Evaluador y Administrador) pide el valor, y cada consulta queda en la auditoría. La respuesta lleva `Cache-Control: no-store`.
+- Las imágenes cifradas se guardan una sola vez (la clave es el SHA-256 del contenido) y se sirven descifradas a cualquier usuario autenticado. El HTML apunta a `/privado/<clave>/`. Como el navegador no manda el token en un `<img>`, el frontend las descarga con `HttpClient` y las muestra como `blob:`.
+
+| Método y ruta | Quién | Respuestas |
+|---|---|---|
+| `POST /api/v1/secrets/{id}/revelations` | `view_secret` | 200 `{value}`; 403; 404; 500 si falta la clave o no es la que cifró el dato |
+| `GET /api/v1/private-assets/{sha256}` | Cualquier usuario autenticado | 200 con el contenido descifrado; 404 |
+
+Todavía no se portaron `import_docs` ni `generate_data_key`: la documentación del área se sigue importando con Django (ver `IMPORTAR-DOCUMENTACION.md`), y la migración de datos copia lo cifrado tal cual.

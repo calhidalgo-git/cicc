@@ -1353,3 +1353,24 @@ Hallazgos de `revision-codex-original-7.md` (Carlos aprobó corregir los 8):
 ### Observaciones
 - La nota se redondea a un decimal con redondeo hacia arriba (`Math.round`). Python usa redondeo bancario sobre el valor binario, así que en algún caso límite la nota puede diferir en 0,1.
 - La migración de datos (fase 5) tiene que llenar `snapshot` de los intentos de Django con las preguntas actuales de su evaluación, como pedía T07.
+
+## Migración, fase 2: contexto vault (fuera del plan)
+- Fecha: 2026-11-30
+- Modelo / herramienta: Claude Opus 5.5 (Claude Code), a pedido de Rafael
+- Rama y pull request: `rafael`. Sin pull request.
+- Estado: En revisión
+
+### Qué se hizo
+- `vault`: agregados `Secret` y `PrivateAsset`, revelación de datos protegidos con `view_secret` y auditoría (mismo texto que Django), e imágenes cifradas servidas a usuarios autenticados.
+- Fernet implementado con el JDK (AES-128-CBC y HMAC-SHA256), compatible con `cryptography.fernet`: los datos cifrados por Django se leen con la misma `CICC_DATA_KEY`. Huella HMAC igual a `fingerprint()`. Sin dependencias nuevas.
+- Flyway `V7__vault.sql`. El token Fernet se guarda como texto, porque es base64; en Django estaba en un `BinaryField`.
+
+### Verificación (desde `backend/`, JDK Temurin 25.0.2)
+- `mvnw -B test` → `Tests run: 109, Failures: 0, Errors: 0, Skipped: 0` · `BUILD SUCCESS`.
+- `FernetDataCipherTest` (7): descifra el token del vector oficial de la especificación de Fernet y, con la misma marca de tiempo y el mismo IV, cifra exactamente ese token; rechaza un token alterado, otra clave, la clave vacía o mal formada.
+- `VaultApiTest` (5): revelación con auditoría y `no-store`, valor repetido guardado una vez, 403 y 404, imagen cifrada en disco y servida descifrada, 404 y 401.
+- No se ejecutó contra PostgreSQL ni con datos cifrados reales de Django.
+
+### Observaciones
+- `import_docs` y `generate_data_key` siguen en Django. Si se portan, `VaultService.protect` y `storeAsset` ya hacen la parte de cifrado.
+- Una imagen dentro del HTML no puede mandar el token JWT. El frontend debe descargarla con el token y mostrarla como `blob:` (anotado en `memoria/BACKEND.md`).

@@ -1331,3 +1331,25 @@ Hallazgos de `revision-codex-original-7.md` (Carlos aprobó corregir los 8):
 ### Observaciones
 - `load_pages` (carga desde `hub/content/pages/`) no se portó, porque la carpeta no tiene archivos de teoría. Si se agregan, hace falta portar también el convertidor de Markdown de `hub/services/pages.py`.
 - Los permisos `auth.*` de Django pasan a `manage_users`.
+
+## Migración, fase 2: contexto assessment (fuera del plan)
+- Fecha: 2026-11-30
+- Modelo / herramienta: Claude Opus 5.5 (Claude Code), a pedido de Rafael
+- Rama y pull request: `rafael`. Sin pull request.
+- Estado: En revisión
+
+### Qué se hizo
+- `assessment`: agregados `Assessment`, `Question` y `Attempt`, y value object `QuestionSnapshot`. Incluye lo que pedía T07 y que Django no tenía: copia de preguntas en el intento (D8), un solo intento abierto garantizado por la base (D9), `max_attempts`, cierre de vencidos con tarea programada y al consultar, y examen sin respuestas correctas ni explicaciones.
+- Excel con Apache POI (`org.apache.poi:poi-ooxml` 5.4.1, dependencia nueva): plantilla, importación todo o nada con los límites de Django y los de T07 (20 MB descomprimidos, 200 partes), y reporte con fórmulas escapadas.
+- Auditoría de inicio y fin de evaluación, importación y exportación, con los mismos textos que Django.
+- `shared`: el manejador global responde 400 a JSON inválido, a un parámetro o archivo que falta y a un id que no es número.
+- Flyway `V6__assessment.sql`. Endpoints en `memoria/BACKEND.md`.
+
+### Verificación (desde `backend/`, JDK Temurin 25.0.2)
+- `mvnw -B test` → `Tests run: 96, Failures: 0, Errors: 0, Skipped: 0` · `BUILD SUCCESS`. Después se agregó `ConcurrentStartTest` (8 hilos inician a la vez y obtienen el mismo intento), que pasa sola: `Tests run: 1, Failures: 0`.
+- Nuevas: `AttemptTest` (7), `AssessmentApiTest` (10: recorrido completo con auditoría, examen sin respuestas, banco editado sin cambiar intentos abiertos ni cerrados, respuestas inválidas, intento ajeno, límite de intentos, vencidos, evaluación sin preguntas, permisos y validación, id no numérico), `SpreadsheetApiTest` (7: plantilla, importación auditada, todo o nada, encabezados y archivo inválido, archivo que se descomprime de más, 403, reporte con fórmula escapada) y `ConcurrentStartTest` (1).
+- No se ejecutó contra PostgreSQL.
+
+### Observaciones
+- La nota se redondea a un decimal con redondeo hacia arriba (`Math.round`). Python usa redondeo bancario sobre el valor binario, así que en algún caso límite la nota puede diferir en 0,1.
+- La migración de datos (fase 5) tiene que llenar `snapshot` de los intentos de Django con las preguntas actuales de su evaluación, como pedía T07.

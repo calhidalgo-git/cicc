@@ -143,3 +143,36 @@ El vínculo automático de los recursos históricos con su curso (`link_legacy_r
 | `PUT /api/v1/section-pages/{slug}` | `change_sectionpage` | 200; 400 si falta el título o un bloque no tiene título; 404 |
 
 Todavía no se porta la carga desde archivos de `hub/content/pages/` (`load_pages`): en el repositorio no hay ninguno, y la teoría se escribe desde la API.
+
+## assessment: evaluaciones, banco de preguntas, intentos y Excel
+
+Aquí se implementa lo que pedía la tarea T07 y Django todavía no tenía:
+
+- **Copia de preguntas (D8).** Al iniciar, el intento guarda una copia de sus preguntas (`snapshot`). El examen, la validación de respuestas, la nota y los resultados leen solo de esa copia. Editar el banco no cambia ningún intento, abierto o cerrado.
+- **Un intento abierto (D9).** Si ya hay uno abierto, iniciar devuelve ese mismo intento (200 en lugar de 201). Lo garantiza la base con `UNIQUE(user_id, open_assessment_id)`; esa columna vuelve a `NULL` al cerrar el intento. Funciona en PostgreSQL y en H2.
+- **Límite de intentos.** `maxAttempts` (0 = sin límite) cuenta los intentos cerrados. Sin intentos disponibles, iniciar responde 403, y el catálogo muestra `attemptsUsed`, `attemptsLeft` y `canStart`.
+- **Vencidos.** Cada 5 minutos una tarea programada cierra y califica los intentos vencidos (`cicc.attempts.close-expired-every`). Consultar un intento vencido también lo cierra.
+- **Examen sin respuestas.** Mientras el intento está abierto, la respuesta no trae la opción correcta ni la explicación.
+- **Nota:** porcentaje de aciertos con un decimal, como `round(…, 1)` en Django. Las preguntas sin responder cuentan como error.
+- **Excel.** Mismos límites y formato que Django (2 MB, 500 preguntas, encabezados exactos, todo o nada), más los de T07: más de 20 MB descomprimidos o más de 200 partes se rechaza, y en el reporte el texto que empieza con `=`, `+`, `-`, `@`, tabulador o retorno lleva un apóstrofo delante.
+
+| Método y ruta | Quién | Respuestas |
+|---|---|---|
+| `GET /api/v1/assessments` | Cualquier usuario autenticado | 200: catálogo con preguntas, intentos usados y disponibles, intento abierto y si aprobó |
+| `GET /api/v1/assessments/{id}` | Cualquier usuario autenticado | 200; 404 |
+| `POST /api/v1/assessments` | `add_assessment` | 201 (20 minutos y 70 % si no se indican); 400 (minutos fuera de 1 a 240, nota fuera de 0 a 100) |
+| `PUT /api/v1/assessments/{id}` | `change_assessment` | 200; 400; 404 |
+| `GET /api/v1/assessments/{id}/questions` | `view_question` | 200 con la opción correcta y la explicación |
+| `POST /api/v1/assessments/{id}/questions` | `add_question` | 201; 400 (menos de dos opciones o índice fuera de rango); 404 |
+| `GET /api/v1/questions` | `view_question` | 200: el banco completo |
+| `PUT /api/v1/questions/{id}` | `change_question` | 200; 400; 404 |
+| `POST /api/v1/assessments/{id}/attempts` | Cualquier usuario autenticado | 201 nuevo o 200 el abierto; 400 sin preguntas; 403 sin intentos; 404. En la auditoría: «Inicio evaluación N» |
+| `GET /api/v1/attempts` | Cualquier usuario autenticado | 200: mis intentos cerrados (Mis resultados) |
+| `GET /api/v1/attempts/{id}` | Dueño del intento | 200: abierto, con las preguntas y la fecha límite; cerrado, con nota y resultados. 404 si es de otra persona |
+| `PUT /api/v1/attempts/{id}/answers` | Dueño del intento | 200 `{saved, at}`. 400 si una respuesta no corresponde (solo números enteros). 409 con `details: closed` o `details: expired`; un intento vencido se califica en ese momento |
+| `POST /api/v1/attempts/{id}/submissions` | Dueño del intento | 200 con nota y resultados; repetirlo no cambia nada. En la auditoría: «Finaliza evaluación N: X%» |
+| `GET /api/v1/question-imports/template` | `add_question` | La plantilla `.xlsx` |
+| `POST /api/v1/question-imports` (multipart `file`) | `add_question` | 201 `{imported}`; 400 sin importar nada. En la auditoría: «Importación Excel: N preguntas» |
+| `GET /api/v1/reports/attempts` | `view_reports` | `.xlsx` con usuario, evaluación, área, puntaje y estado. En la auditoría: «Exportación reporte Excel» |
+
+Las respuestas mal formadas (JSON inválido, falta el archivo, un id que no es número) ahora responden 400 en toda la API; antes caían en el manejador genérico como 500.

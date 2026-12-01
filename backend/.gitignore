@@ -33,3 +33,4 @@ build/
 ### CICC ###
 # Base H2 del perfil dev
 data/
+private_storage/

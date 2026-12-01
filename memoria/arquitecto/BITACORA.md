@@ -1290,3 +1290,25 @@ Hallazgos de `revision-codex-original-7.md` (Carlos aprobó corregir los 8):
 ### Observaciones
 - Mientras dure la migración, el contenido de los cursos está dos veces: en `legacy-django/hub/content/courses/` y en `backend/src/main/resources/content/courses/`. Un cambio en un curso oficial hay que hacerlo en los dos hasta la fase 6.
 - No se portaron `load_courses --force`, `mark_intact_lessons` ni el vínculo de recursos históricos; el último va con el contexto `library`.
+
+## Migración, fase 2: contextos audit y library (fuera del plan)
+- Fecha: 2026-11-30
+- Modelo / herramienta: Claude Opus 5.5 (Claude Code), a pedido de Rafael
+- Rama y pull request: `rafael`. Sin pull request.
+- Estado: En revisión
+
+### Qué se hizo
+- `audit`: agregado `AuditRecord`, `AuditContextFacade.record(usuario, acción)` para los demás contextos y `GET /api/v1/audit-records` con `view_audit`. Flyway `V3__audit.sql` con índice por fecha (como `hub_audit_created_idx`).
+- `library`: agregados `Resource` y `ResourceVersion`, áreas como enum guardado con su etiqueta, tipos y módulos de `hub/catalog.py`, filtros de `resource_list`, recursos no publicados ocultos, versiones numeradas y descargas registradas en la auditoría. Flyway `V4__library.sql`.
+- `shared`: puerto `FileStorageService` con implementación en disco (`CICC_STORAGE_DIR`) que no deja salir de su carpeta.
+- `learning`: `LearningContextFacade` para que `library` muestre la ruta que abre un recurso.
+- Endpoints y permisos en `memoria/BACKEND.md`.
+
+### Verificación (desde `backend/`, JDK Temurin 25.0.2)
+- `mvnw -B test` → `Tests run: 65, Failures: 0, Errors: 0, Skipped: 0` · `BUILD SUCCESS`. Nuevas: `LibraryApiTest` (9: publicados y no publicados, filtros, módulo y ruta vinculada, datos inválidos, 403, versiones con descarga auditada, descarga bloqueada, auditoría con permiso y límite, nombre de archivo con `../`) y `LocalFileStorageServiceTest` (2).
+- La primera ejecución encontró un error real: el 404 de la descarga respondía 500, porque el endpoint declara `produces = */*` y Spring no sabía escribir el ProblemDetail. Ahora responde con `application/problem+json`.
+- No se ejecutó contra PostgreSQL.
+
+### Observaciones
+- `link_legacy_resources` no se portó; la migración de datos trae `learning_path_id`.
+- El respaldo JSON y el reporte Excel se harán al final de la fase 2, porque cruzan todos los contextos.

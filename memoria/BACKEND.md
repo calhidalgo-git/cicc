@@ -104,3 +104,29 @@ Al arrancar se crean los tres cursos oficiales que falten, con sus lecciones, de
 | `POST /api/v1/lessons/{id}/completions` | Cualquier usuario autenticado | 200 (repetirlo no cambia nada); 404 |
 
 Lo que Django hace y aquí todavía no: las redirecciones `/qa/...` (D7) son del frontend, y mover una lección a otra ruta no está soportado. `mark_intact_lessons` no hace falta, porque la migración de datos de la fase 5 trae la marca oficial.
+
+## audit: registro de acciones
+
+Otros contextos registran lo que hace cada persona con `AuditContextFacade.record(usuario, acción)`, igual que `log()` en Django: descargas, evaluaciones, exportaciones y consultas de datos protegidos. Los registros no se editan. Si se borra la cuenta, el registro queda sin usuario.
+
+| Método y ruta | Quién | Respuestas |
+|---|---|---|
+| `GET /api/v1/audit-records?limit=100` | `view_audit` | 200, de lo más reciente a lo más antiguo (de 1 a 500; por defecto 100, como la página de Django); 400 si el límite está fuera de rango |
+
+## library: biblioteca, versiones y descargas
+
+- Áreas: `Mainframe`, `Distribuido` y `Transversal`. Tipos: `Documento` (por defecto), `Video`, `Enlace` o la clave de un módulo del menú (`knowledge`, `glossary`...), que se muestra con su nombre (`displayKind`).
+- Un recurso con `learningPathId` muestra el nombre de esa ruta (`displayTitle`) y trae `learningPathSlug` para que el frontend abra la ruta (decisión de Carlos del 21-11-2026).
+- Los participantes solo ven los recursos publicados. Quien tiene `change_resource` también ve los no publicados (en la lista, con `all=true`).
+- Los archivos se guardan en `CICC_STORAGE_DIR` (por defecto `backend/private_storage/`, fuera de git) con un nombre limpio y único. Ninguna ruta puede salir de esa carpeta. Tamaño máximo: 50 MB.
+
+| Método y ruta | Quién | Respuestas |
+|---|---|---|
+| `GET /api/v1/resources?q=&area=&kind=&all=` | Cualquier usuario autenticado | 200. `q` busca en título, descripción y área sin distinguir mayúsculas. Videoteca es `kind=Video`; Enlaces, `kind=Enlace` |
+| `GET /api/v1/resources/{id}` | Cualquier usuario autenticado | 200 con sus versiones; 404 si no existe o no está publicado |
+| `POST /api/v1/resources` | `add_resource` | 201; 400 (área desconocida, url que no es http o https); 404 si la ruta no existe |
+| `PUT /api/v1/resources/{id}` | `change_resource` | 200; 400; 404 |
+| `POST /api/v1/resources/{id}/versions` (multipart: `notes`, `number` opcional, `file` opcional) | `add_resourceversion` | 201 (sin número, toma el siguiente); 404; 409 si el número existe |
+| `GET /api/v1/resource-versions/{id}/file` | Cualquier usuario autenticado | 200 como adjunto, y queda en la auditoría «Descarga recurso N versión M»; 404 si no hay archivo o el recurso no está publicado |
+
+El vínculo automático de los recursos históricos con su curso (`link_legacy_resources`) no se portó: la migración de datos de la fase 5 trae `learning_path_id` ya puesto.

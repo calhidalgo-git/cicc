@@ -1269,3 +1269,24 @@ Hallazgos de `revision-codex-original-7.md` (Carlos aprobó corregir los 8):
 ### Observaciones
 - Pendiente de esta fase: bloqueo de login (reemplazo de D14) y el endpoint para activar o desactivar cuentas.
 - Un token emitido antes de cambiar la contraseña sigue siendo válido hasta que vence (1 día). Si se desactiva la cuenta, deja de funcionar enseguida, porque cada petición vuelve a leer al usuario.
+
+## Migración, fase 2: contexto learning (fuera del plan)
+- Fecha: 2026-11-30
+- Modelo / herramienta: Claude Opus 5.5 (Claude Code), a pedido de Rafael
+- Rama y pull request: `rafael`. Sin pull request.
+- Estado: En revisión
+
+### Qué se hizo
+- `learning` en la API Spring Boot: agregados `LearningPath`, `Lesson` y `Progress`; value objects `Slug` (mismas reglas que `slugify`), `LearningPathId`, `LessonId` y `UserId`; CQRS con command y query services; ACL hacia `iam` para pasar del nombre de usuario a su id.
+- `shared`: value object `SafeHtml` con jsoup y la misma lista blanca que `sanitize_html` (D5). Dependencia nueva: `org.jsoup:jsoup` 1.21.2.
+- Flyway `V2__learning.sql`: `learning_paths`, `lessons` (posición única por ruta y marca oficial única por ruta, con `NULL` en lugar de `''` porque H2 no tiene índices parciales) y `progress_records` (uno por persona y lección; la lección queda protegida con `RESTRICT`).
+- Cursos oficiales: se copiaron `hub/content/courses/` a `backend/src/main/resources/content/courses/`, y se cargan al arrancar con `SeedOfficialCoursesCommand`, que solo crea lo que falta.
+- Endpoints y permisos en `memoria/BACKEND.md`.
+
+### Verificación (desde `backend/`, JDK Temurin 25.0.2)
+- `mvnw -B test` → `Tests run: 54, Failures: 0, Errors: 0, Skipped: 0` · `BUILD SUCCESS`. Nuevas: `SafeHtmlTest` (6), `SlugTest` (4) y `LearningApiTest` (12): cursos sembrados, siembra idempotente, portada y lección, avance propio y repetido, 403 y 404, slugs oficiales reservados y fijos, posición única y HTML saneado.
+- No se ejecutó contra PostgreSQL.
+
+### Observaciones
+- Mientras dure la migración, el contenido de los cursos está dos veces: en `legacy-django/hub/content/courses/` y en `backend/src/main/resources/content/courses/`. Un cambio en un curso oficial hay que hacerlo en los dos hasta la fase 6.
+- No se portaron `load_courses --force`, `mark_intact_lessons` ni el vínculo de recursos históricos; el último va con el contexto `library`.

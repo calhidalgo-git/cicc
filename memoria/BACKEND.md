@@ -82,3 +82,25 @@ Endpoints:
 | `GET /api/v1/roles` | `manage_users` | 200 con los cuatro roles y sus permisos |
 
 No hay registro público: las cuentas las crea un administrador (D11). La política de contraseñas es la misma de los validadores de Django: al menos 8 caracteres, no solo dígitos y distinta del usuario.
+
+## learning: rutas, lecciones y avance
+
+Al arrancar se crean los tres cursos oficiales que falten, con sus lecciones, desde `src/main/resources/content/courses/`. Son los mismos archivos de `hub/content/courses/` en Django. Lo que ya existe no se reescribe, igual que `load_courses` sin `--force`. Una lección oficial cuya posición ocupa una lección propia no se crea, y queda un aviso en el log.
+
+- El slug de un curso oficial no cambia, y ninguna ruta local puede tomarlo (D4). Si una ruta local se llama igual que un curso, recibe `fundamentos-qa-2`.
+- El HTML de rutas y lecciones se sanea al guardar con la misma lista blanca que `nh3` (D5): `img` solo hacia `/privado/<sha256>/` y enlaces solo `http`, `https`, `mailto` o relativos. `body` es el texto plano y es lo que usa la búsqueda.
+- La posición de una lección es única en su ruta. El avance es uno por persona y lección, y nunca se borra: una lección con avance no se puede eliminar.
+
+| Método y ruta | Quién | Respuestas |
+|---|---|---|
+| `GET /api/v1/learning-paths` | Cualquier usuario autenticado | 200: catálogo con lecciones, completadas y porcentaje de quien consulta |
+| `GET /api/v1/learning-paths/{slug}` | Cualquier usuario autenticado | 200: portada con introducción, lecciones y avance; 404 |
+| `GET /api/v1/learning-paths/{slug}/lessons/{position}` | Cualquier usuario autenticado | 200: lección con número, total, anterior, siguiente y si está completada; 404 |
+| `POST /api/v1/learning-paths` | `add_learningpath` | 201; 400; 409 si el slug existe; 422 si es de un curso oficial |
+| `PUT /api/v1/learning-paths/{id}` | `change_learningpath` | 200; 404; 409; 422 si cambia el slug de un curso oficial |
+| `POST /api/v1/learning-paths/{id}/lessons` | `add_lesson` | 201; 404; 409 si la posición está ocupada |
+| `GET /api/v1/lessons` | Cualquier usuario autenticado | 200: todas las lecciones, con lo completado por quien consulta |
+| `PUT /api/v1/lessons/{id}` | `change_lesson` | 200; 404; 409 |
+| `POST /api/v1/lessons/{id}/completions` | Cualquier usuario autenticado | 200 (repetirlo no cambia nada); 404 |
+
+Lo que Django hace y aquí todavía no: las redirecciones `/qa/...` (D7) son del frontend, y mover una lección a otra ruta no está soportado. `mark_intact_lessons` no hace falta, porque la migración de datos de la fase 5 trae la marca oficial.

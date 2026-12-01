@@ -1234,3 +1234,38 @@ Hallazgos de `revision-codex-original-7.md` (Carlos aprobó corregir los 8):
 ### Observaciones
 - El entorno virtual se crea dentro de `backend/legacy-django/`; uno creado en la raíz anterior hay que volver a crearlo.
 - `import_docs` sigue leyendo `contenido-bn/` junto al repositorio. Desde la nueva carpeta la ruta es `..\..\..\contenido-bn\manifest.json`.
+
+## Migración, fase 1: proyecto Spring Boot y contexto iam (fuera del plan)
+- Fecha: 2026-11-30
+- Modelo / herramienta: Claude Opus 5.5 (Claude Code), a pedido de Rafael
+- Rama y pull request: `rafael`. Sin pull request.
+- Estado: En revisión
+
+### Qué se hizo
+- `backend/`: proyecto Spring Boot 4.1.2 con Java 25 (LTS) y Maven Wrapper, creado desde la plantilla learning-center-platform (DDD, CQRS, `Result`/`ApplicationError`, errores RFC 9457, i18n en/es, Swagger). Paquete `com.cicc.platform`.
+- Base de datos: PostgreSQL en `prod` y H2 (modo PostgreSQL) en `dev` y en las pruebas. Flyway crea el esquema (`V1__iam.sql`: `roles`, `users`, `user_roles`) y Hibernate solo lo valida.
+- Contexto `iam`:
+  - Los cuatro roles (`ROLE_PARTICIPANT`, `ROLE_EDITOR`, `ROLE_EVALUATOR`, `ROLE_ADMIN`) con la misma matriz de `hub/services/roles.py` y los mismos códigos de permiso. Se agregó `manage_users` para el Administrador.
+  - El rol y cada permiso son authorities del usuario; los endpoints usan `@PreAuthorize("hasAuthority(...)")`.
+  - Login con JWT en `POST /api/v1/tokens`. Usuario inexistente, contraseña incorrecta y cuenta inactiva responden el mismo 401, y el usuario inexistente también compara un hash para no delatarse por el tiempo de respuesta.
+  - Sin registro público (D11): `POST /api/v1/users` exige `manage_users`. El primer administrador se crea al arrancar con `CICC_ADMIN_USERNAME` y `CICC_ADMIN_PASSWORD`.
+  - `GET /api/v1/users/me` (perfil, roles y permisos, para el menú del frontend) y `PUT /api/v1/users/me/password` (D13).
+  - Política de contraseñas igual a la de Django: 8 caracteres o más, no solo dígitos, distinta del usuario.
+- Seguro por defecto: en `prod` no hay valores por defecto para la base ni para `JWT_SECRET`, y se rechazan una clave de menos de 32 caracteres y la clave de desarrollo.
+- Cambios a la plantilla: el 403 de `@PreAuthorize` ya no cae en el manejador genérico como 500, el 401 sin token responde con el mismo ProblemDetail, CORS se toma de `cicc.cors.allowed-origins`, y se quitaron de OpenAPI los dominios ficticios de la plantilla, sus `.md`, Docker y MySQL.
+- Integración continua: job `backend-java` (`./mvnw -B verify` con Temurin 25).
+- Documentación: `memoria/BACKEND.md`; estado de las fases en `memoria/migracion/PLAN-MIGRACION.md`.
+
+### Verificación (desde `backend/`, JDK Temurin 25.0.2)
+- `mvnw -B package` → `Tests run: 32, Failures: 0, Errors: 0, Skipped: 0` · `BUILD SUCCESS`. Las 32 pruebas son: contexto, matriz de roles (7), validación de commands (7), clave JWT (4) y API con MockMvc sobre H2 (13).
+- Manual con el JAR en perfil `dev` (puerto 8081): Flyway `Successfully applied 1 migration ... now at version v1`; `admin` inicia sesión y `/users/me` devuelve `ROLE_ADMIN` con 25 permisos; Swagger UI responde 200; sin token responde 401 en ProblemDetail; con `Accept-Language: es` sale "No se pudo autenticar: Invalid username or password".
+- Django: `manage.py test hub.tests.test_config` (lee `ci.yml`) → `Ran 43 tests` · `OK`.
+- No se ejecutó contra PostgreSQL ni en la integración continua de GitHub.
+
+### Preguntas para el arquitecto
+- Java 25 en lugar del 27 de la plantilla, por ser LTS para el servidor. Ver la pregunta 3 del plan.
+- Las de la sección 6 de `memoria/migracion/PLAN-MIGRACION.md`, sobre todo la compatibilidad con las contraseñas de Django.
+
+### Observaciones
+- Pendiente de esta fase: bloqueo de login (reemplazo de D14) y el endpoint para activar o desactivar cuentas.
+- Un token emitido antes de cambiar la contraseña sigue siendo válido hasta que vence (1 día). Si se desactiva la cuenta, deja de funcionar enseguida, porque cada petición vuelve a leer al usuario.

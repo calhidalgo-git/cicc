@@ -1,7 +1,8 @@
 """Importa documentación en Markdown como rutas de aprendizaje (cursos) para personas nuevas.
 
 El contenido real de la organización NO vive en el repositorio: se lee de una carpeta local y de
-un manifiesto JSON que también queda fuera del repositorio. Ver ``docs/IMPORTAR-DOCUMENTACION.md``.
+un manifiesto JSON que también queda fuera del repositorio.
+Ver ``memoria/IMPORTAR-DOCUMENTACION.md``.
 
 Protección del contenido:
 - Las contraseñas y claves que aparecen como ``Clave: valor`` o en columnas PASSWORD/CLAVE de una

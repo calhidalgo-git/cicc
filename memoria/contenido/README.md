@@ -1,6 +1,6 @@
 # Teoría de las páginas del menú
 
-Cada archivo de esta carpeta es la teoría de una opción del menú. El nombre del archivo es la
+Cada archivo de `backend/legacy-django/hub/content/pages/` es la teoría de una opción del menú. El nombre del archivo es la
 clave (`slug`) de la sección: `dashboard.md`, `library.md`, `glossary.html`… La lista completa está
 en `NAV` (`hub/permissions.py`). Usa un solo archivo por sección, `.md` o `.html`.
 

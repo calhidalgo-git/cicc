@@ -1203,3 +1203,34 @@ Hallazgos de `revision-codex-original-7.md` (Carlos aprobó corregir los 8):
 ### Observaciones
 - La detección de claves es por patrones. Las claves sin etiqueta se agregan a la lista `protect` del manifiesto.
 - Si se pierde `CICC_DATA_KEY`, las claves y las imágenes cifradas no se pueden recuperar.
+
+## Quitar las evaluaciones de practicantes y reestructurar el repositorio (fuera del plan)
+- Fecha: 2026-11-30
+- Modelo / herramienta: Claude Opus 5.5 (Claude Code), a pedido de Rafael
+- Rama y pull request: `rafael`. Sin pull request.
+- Estado: En revisión
+
+### Qué se hizo
+- Se revirtieron las dos entradas anteriores (pruebas de ingreso y de código para practicantes de Control de Calidad): se borraron los dos JSON, `hub/services/assessments.py`, el comando `load_assessments`, su llamada en `seed_demo` y `hub/tests/test_assessments_content.py`. En la base demo local se borraron las dos evaluaciones, sus 20 preguntas y 3 intentos de prueba.
+- El repositorio queda en tres carpetas, como pide `memoria/migracion/PLAN-MIGRACION.md` (fase 0):
+  - `backend/legacy-django/`: la app Django completa (`config/`, `hub/`, `templates/`, `static/`, `samples/`, `manage.py`, `pyproject.toml`, `requirements*.txt`, `START-DEMO.ps1`, `.env.example`). El proyecto Spring Boot se crea en `backend/`.
+  - `frontend/`: vacío, para el proyecto Angular.
+  - `memoria/`: todos los `.md`. `docs/arquitecto/` pasó a `memoria/arquitecto/` y los dos `.md` de `hub/content/pages/` a `memoria/contenido/`.
+  - En la raíz solo quedan `.github/`, `.gitignore` y `CLAUDE.md`, que ahora apunta a `memoria/AGENTS.md`.
+- Los archivos se movieron con `git mv` y conservan su historial.
+- `.github/workflows/ci.yml`: `working-directory: backend/legacy-django` para todos los pasos, y la caché de pip apunta a `backend/legacy-django/requirements-dev.txt`.
+- Pruebas: `test_config.py` y `test_section_pages.py` leían `.github/`, `README.md` y `_ejemplo.md` desde `BASE_DIR`; ahora los leen desde la raíz del repositorio y desde `memoria/`. Comprueban lo mismo que antes.
+- Documentos vigentes con las rutas nuevas: `memoria/AGENTS.md`, `memoria/README.md`, `memoria/IMPORTAR-DOCUMENTACION.md`, `memoria/INSTRUCCIONES-WINDOWS.md` y `memoria/contenido/README.md`. Las entradas anteriores de esta bitácora y los archivos de tareas no se tocaron, porque son registro histórico.
+- Nuevo: `memoria/migracion/PLAN-MIGRACION.md`, el plan para pasar a Spring Boot y Angular.
+
+### Verificación (desde `backend/legacy-django/`)
+- SQLite (`CICC_DEMO=1`): `System check identified no issues (0 silenced).` · `No changes detected` · `Ran 225 tests in 240.358s` · `OK`. Son 10 pruebas menos que antes por el archivo de pruebas que se quitó.
+- `ruff check .` → `All checks passed!` · `ruff format --check .` → `64 files already formatted`.
+- No se ejecutó en PostgreSQL ni en la integración continua de GitHub.
+
+### Preguntas para el arquitecto
+- La migración reemplaza D1, D12, D14 y D15. Las preguntas están en la sección 6 de `memoria/migracion/PLAN-MIGRACION.md`.
+
+### Observaciones
+- El entorno virtual se crea dentro de `backend/legacy-django/`; uno creado en la raíz anterior hay que volver a crearlo.
+- `import_docs` sigue leyendo `contenido-bn/` junto al repositorio. Desde la nueva carpeta la ruta es `..\..\..\contenido-bn\manifest.json`.

@@ -23,6 +23,8 @@ CONFIG_NAMES = {'DEBUG', 'QA_SQLITE', 'SHOW_DEMO_CREDENTIALS', 'DEFAULT_FROM_EMA
 # Claves ya publicadas en el repositorio (README de T01, pruebas de T02 y flujo de CI de T03).
 # Producción debe rechazarlas todas.
 HISTORICAL_README_SECRET = 'reemplazar-con-un-secreto-aleatorio'
+# Raíz del repositorio: el proyecto Django vive en backend/legacy-django/.
+REPO_ROOT = Path(settings.BASE_DIR).parent.parent
 PUBLISHED_TEST_SECRETS = (
     'clave-ficticia-de-prueba-' + 'x' * 40,
     'clave-ficticia-solo-para-la-integracion-continua-0123456789',
@@ -298,9 +300,7 @@ class SettingsByEnvironment(SimpleTestCase):
         self.assertGreaterEqual(len(key), 50)
 
     def test_ci_generates_the_secret_key_on_each_run(self):
-        workflow = (Path(settings.BASE_DIR) / '.github' / 'workflows' / 'ci.yml').read_text(
-            encoding='utf-8'
-        )
+        workflow = (REPO_ROOT / '.github' / 'workflows' / 'ci.yml').read_text(encoding='utf-8')
         self.assertNotIn('DJANGO_SECRET_KEY:', workflow)
         for key in PUBLISHED_TEST_SECRETS:
             self.assertNotIn(key, workflow)
@@ -309,12 +309,12 @@ class SettingsByEnvironment(SimpleTestCase):
         self.assertIn('::add-mask::', workflow)
 
     def test_readme_has_no_ci_badge_of_another_repository(self):
-        readme = (Path(settings.BASE_DIR) / 'README.md').read_text(encoding='utf-8')
+        readme = (REPO_ROOT / 'memoria' / 'README.md').read_text(encoding='utf-8')
         self.assertNotIn('badge.svg', readme)
         self.assertNotIn('github.com/', readme)
 
     def test_readme_does_not_publish_a_fixed_secret_key(self):
-        readme = (Path(settings.BASE_DIR) / 'README.md').read_text(encoding='utf-8')
+        readme = (REPO_ROOT / 'memoria' / 'README.md').read_text(encoding='utf-8')
         self.assertNotIn("DJANGO_SECRET_KEY='", readme)
         self.assertIn('secrets.token_urlsafe', readme)
 

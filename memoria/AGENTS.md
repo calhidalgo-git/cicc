@@ -1,11 +1,13 @@
 # Reglas para modelos que trabajan en CICC
 
-Este repositorio tiene un arquitecto. Tú eres un implementador: ejecutas **una tarea** de `docs/arquitecto/tareas/` exactamente como está escrita. Las decisiones de diseño ya están tomadas en `docs/arquitecto/ARQUITECTURA-OBJETIVO.md`; no las cambies.
+> El repositorio tiene tres carpetas: `backend/` (la app Django está en `backend/legacy-django/` y ahí se crea el proyecto Spring Boot), `frontend/` (Angular) y `memoria/` (documentación). Los comandos de Django se ejecutan desde `backend/legacy-django/`. La migración está descrita en `memoria/migracion/PLAN-MIGRACION.md`.
+
+Este repositorio tiene un arquitecto. Tú eres un implementador: ejecutas **una tarea** de `memoria/arquitecto/tareas/` exactamente como está escrita. Las decisiones de diseño ya están tomadas en `memoria/arquitecto/ARQUITECTURA-OBJETIVO.md`; no las cambies.
 
 ## Antes de empezar
 
-1. Lee `docs/arquitecto/ARQUITECTURA-OBJETIVO.md` completo.
-2. Abre `docs/arquitecto/PLAN.md` y toma la primera tarea en estado `Pendiente` cuyas dependencias estén en `Hecha`. No tomes otra.
+1. Lee `memoria/arquitecto/ARQUITECTURA-OBJETIVO.md` completo.
+2. Abre `memoria/arquitecto/PLAN.md` y toma la primera tarea en estado `Pendiente` cuyas dependencias estén en `Hecha`. No tomes otra.
 3. Lee el archivo de esa tarea completo, incluida la sección "Fuera de alcance".
 4. Ejecuta `git status`. Si hay cambios sin confirmar que no son tuyos, detente y avisa a Carlos; no los descartes ni los incluyas.
 
@@ -34,8 +36,8 @@ Una tarea está terminada solo si se cumple todo esto:
    - `python manage.py test hub`
    - `ruff check .` y `ruff format --check .` (desde la tarea T01)
 3. Agregaste pruebas para el comportamiento nuevo.
-4. Agregaste tu entrada en `docs/arquitecto/BITACORA.md` con el formato indicado allí, incluyendo la salida real de los comandos del punto 2. No escribas "pasa" sin haberlo ejecutado; si no pudiste ejecutar algo, dilo.
-5. Cambiaste el estado de la tarea en `docs/arquitecto/PLAN.md` a `En revisión`.
+4. Agregaste tu entrada en `memoria/arquitecto/BITACORA.md` con el formato indicado allí, incluyendo la salida real de los comandos del punto 2. No escribas "pasa" sin haberlo ejecutado; si no pudiste ejecutar algo, dilo.
+5. Cambiaste el estado de la tarea en `memoria/arquitecto/PLAN.md` a `En revisión`.
 
 ## Comandos de referencia (Windows PowerShell)
 

@@ -34,14 +34,14 @@ La detección es por patrones. Después de importar, revisa el resultado (ver «
 ## Pasos
 
 ```powershell
-cd cicc
+cd cicc\backend\legacy-django
 .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 $env:CICC_DEMO='1'                 # instalación local
 python manage.py generate_data_key # una sola vez: escribe CICC_DATA_KEY en .env
 python manage.py migrate
 python manage.py seed_demo         # solo en demo: usuarios y roles de ejemplo
-python manage.py import_docs ..\contenido-bn\manifest.json
+python manage.py import_docs ..\..\..\contenido-bn\manifest.json
 python manage.py runserver 127.0.0.1:8000
 ```
 
@@ -50,8 +50,8 @@ Los cursos aparecen en **Rutas de aprendizaje** (`/p/paths/`), en orden, y su te
 Para actualizar el contenido después de cambiar los documentos o el manifiesto:
 
 ```powershell
-python manage.py import_docs ..\contenido-bn\manifest.json            # solo agrega lo que falta
-python manage.py import_docs ..\contenido-bn\manifest.json --update   # reescribe lecciones existentes
+python manage.py import_docs ..\..\..\contenido-bn\manifest.json            # solo agrega lo que falta
+python manage.py import_docs ..\..\..\contenido-bn\manifest.json --update   # reescribe lecciones existentes
 ```
 
 Sin `--update` no se toca una lección que ya existe, aunque se haya editado en el administrador. Las imágenes y claves repetidas no se duplican. El progreso de las personas se conserva, porque las lecciones se actualizan en su lugar.

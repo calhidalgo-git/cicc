@@ -98,7 +98,7 @@ class BootstrapRoles(TestCase):
                 for action in ('view', 'add', 'change')
             }
             | {'view_sectionpage', 'change_sectionpage'}
-            # Credenciales cifradas del contenido importado (docs/IMPORTAR-DOCUMENTACION.md).
+            # Credenciales cifradas del contenido importado (memoria/IMPORTAR-DOCUMENTACION.md).
             | {'view_secret'},
         )
         self.assertEqual(

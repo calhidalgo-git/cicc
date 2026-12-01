@@ -1,7 +1,7 @@
 # CICC — Inicio en Windows
 
 1. Instala Python 3.12 desde python.org y activa la opción de añadir Python al PATH.
-2. Extrae CICC.zip en una carpeta de tu equipo. Abre PowerShell dentro de la carpeta `cicc` que contiene `manage.py`.
+2. Extrae CICC.zip en una carpeta de tu equipo. Abre PowerShell dentro de la carpeta `cicc\backend\legacy-django`, que contiene `manage.py`.
 3. Ejecuta `powershell -ExecutionPolicy Bypass -File .\START-DEMO.ps1`. El permiso de ejecución se aplica solamente a ese proceso.
 4. La primera ejecución necesita Internet para instalar librerías abiertas. Se crea un entorno virtual local, se aplican migraciones y se cargan datos ficticios en SQLite.
 5. Abre http://127.0.0.1:8000 e ingresa con `admin` / `DemoQA!2026`. Otros usuarios: `ana` (participante), `diego` (editor), `lucia` (evaluador), con la misma contraseña de demostración.

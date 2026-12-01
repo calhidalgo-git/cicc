@@ -7,6 +7,7 @@ from io import StringIO
 from pathlib import Path
 from unittest import mock
 
+from django.conf import settings
 from django.contrib.auth.models import User
 from django.core import serializers
 from django.core.management import call_command
@@ -271,7 +272,9 @@ class LoadPages(SectionPagesBase):
             self.load({'glossary.md': '## A', 'glossary.html': '<h2>B</h2>'})
 
     def test_example_file_in_the_project_parses(self):
-        content = pages_service.parse_page_file(pages_service.PAGES_DIR / '_ejemplo.md')
+        content = pages_service.parse_page_file(
+            Path(settings.BASE_DIR).parent.parent / 'memoria' / 'contenido' / '_ejemplo.md'
+        )
         self.assertTrue(content['title'])
         self.assertEqual(len(content['blocks']), 2)
 

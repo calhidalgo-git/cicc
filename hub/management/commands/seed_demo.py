@@ -195,10 +195,6 @@ class Command(BaseCommand):
         from hub.services.pages import load_pages
 
         load_pages()
-        # Evaluaciones oficiales (lo mismo que el comando load_assessments).
-        from hub.services.assessments import load_assessments
-
-        load_assessments()
         # Estos recursos abren su curso desde la biblioteca, como en la versión anterior.
         for title, slug in [
             ('Guía de pruebas batch y JCL', 'fundamentos-qa'),

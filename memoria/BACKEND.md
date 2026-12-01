@@ -130,3 +130,16 @@ Otros contextos registran lo que hace cada persona con `AuditContextFacade.recor
 | `GET /api/v1/resource-versions/{id}/file` | Cualquier usuario autenticado | 200 como adjunto, y queda en la auditoría «Descarga recurso N versión M»; 404 si no hay archivo o el recurso no está publicado |
 
 El vínculo automático de los recursos históricos con su curso (`link_legacy_resources`) no se portó: la migración de datos de la fase 5 trae `learning_path_id` ya puesto.
+
+## content: menú y teoría de cada sección
+
+- El menú son las mismas 26 secciones de `NAV` en Django, en el mismo orden. Las secciones con permiso (`GATES`) son: `questions` (`change_question`), `reports` (`view_reports`), `users`, `roles` y `settings` (`manage_users`, que reemplaza a `auth.view_user`, `auth.view_group` y `auth.change_group`), `audit` (`view_audit`) y `backups` (`export_backup`). Un participante ve 19.
+- Al arrancar se crea una página de teoría vacía por cada sección que no la tenga (`ensure_pages`). El Editor la escribe con `change_sectionpage`: título, introducción y bloques, todo en HTML saneado. Guardar reemplaza los bloques y deja el origen en `ADMIN`.
+
+| Método y ruta | Quién | Respuestas |
+|---|---|---|
+| `GET /api/v1/navigation` | Cualquier usuario autenticado | 200: las secciones que puede abrir, con nombre e icono |
+| `GET /api/v1/section-pages/{slug}` | Quien puede abrir esa sección | 200 con `empty` si no hay teoría; 403 si su rol no la abre; 404 si no es una sección del menú |
+| `PUT /api/v1/section-pages/{slug}` | `change_sectionpage` | 200; 400 si falta el título o un bloque no tiene título; 404 |
+
+Todavía no se porta la carga desde archivos de `hub/content/pages/` (`load_pages`): en el repositorio no hay ninguno, y la teoría se escribe desde la API.

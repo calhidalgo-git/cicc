@@ -1393,3 +1393,22 @@ Hallazgos de `revision-codex-original-7.md` (Carlos aprobó corregir los 8):
 
 ### Observaciones
 - Lo que queda pendiente del backend está al final de `memoria/BACKEND.md`.
+
+## Migración, fase 3: proyecto Angular y sistema de diseño (fuera del plan)
+- Fecha: 2026-11-30
+- Modelo / herramienta: Claude Opus 5.5 (Claude Code), a pedido de Rafael
+- Rama y pull request: `rafael`. Sin pull request.
+- Estado: En revisión
+
+### Qué se hizo
+- `frontend/`: Angular 22 con Angular Material y ngx-translate, con el estilo del repositorio learning-center (bounded contexts, entidades, assemblers, api y stores con signals). Se quitó `json-server`: se usa la API real con `proxy.conf.json`.
+- Contextos `iam` (login, token, interceptor y guardia), `content` (menú y teoría de las secciones) y `overview` (dashboard).
+- Sistema de diseño nuevo: cian y verde, tema claro y oscuro, menú lateral agrupado que se colapsa y pasa a panel en móvil, sin fuentes ni iconos externos. Detalle en `memoria/FRONTEND.md`.
+
+### Verificación
+- `ng build` (producción) → `Initial total 324.09 kB` (86.95 kB comprimido), sin advertencias después de subir a 6 kB el aviso de CSS por componente (el layout tenía 4.06 kB).
+- Con la API en `dev` y `ng serve`, recorrido en Chrome sin ventana (puppeteer-core): sin sesión `/dashboard` redirige a `/sign-in?returnUrl=%2Fdashboard`; con contraseña incorrecta se muestra «Usuario o contraseña incorrectos.»; con `admin` entra al dashboard con 26 secciones en el menú; `/glossary` muestra su teoría con el título «CICC · Glosario»; se probaron tema claro, oscuro y pantalla de 390 px. Único error de consola: el 401 de la contraseña incorrecta, que es el esperado.
+- Las primeras capturas mostraron el `primary-container` cian casi neón en tema claro. Se cambió por superficies con el primario mezclado al 12 % y un degradado de marca fijo.
+
+### Preguntas para el arquitecto
+- El plan pedía aprobar el sistema de diseño con Carlos antes de programar las vistas (sección 4). Las decisiones están en `memoria/FRONTEND.md`.

@@ -1,0 +1,108 @@
+<div class="page">
+  <header class="page-header hero">
+    <div>
+      <p class="eyebrow">{{ 'overview.eyebrow' | translate }}</p>
+      <h1 class="page-title">
+        {{ greeting() | translate }}@if (iamStore.currentUser(); as user) {, {{ user.firstName }}}
+      </h1>
+      <p class="page-subtitle">{{ 'overview.subtitle' | translate }}</p>
+    </div>
+  </header>
+
+  @if (store.error()) {
+    <div class="card empty-state" role="alert">
+      <p>{{ store.error()! | translate }}</p>
+      <button mat-flat-button type="button" (click)="store.loadDashboard()">
+        {{ 'overview.retry' | translate }}
+      </button>
+    </div>
+  } @else if (!store.dashboard()) {
+    <div class="loading"><mat-spinner diameter="40" /></div>
+  } @else {
+    @let d = store.dashboard()!;
+
+    <section class="kpis" [attr.aria-label]="'overview.figures' | translate">
+      <article class="card kpi">
+        <span class="kpi-icon" aria-hidden="true">▤</span>
+        <span class="kpi-value">{{ d.resourceCount }}</span>
+        <span class="kpi-label">{{ 'overview.kpi.resources' | translate }}</span>
+      </article>
+      <article class="card kpi">
+        <span class="kpi-icon" aria-hidden="true">▧</span>
+        <span class="kpi-value">{{ d.progressCount }}<small>/{{ d.lessonCount }}</small></span>
+        <span class="kpi-label">{{ 'overview.kpi.lessons' | translate }}</span>
+        <mat-progress-bar mode="determinate" [value]="d.progressPercent" />
+      </article>
+      <article class="card kpi">
+        <span class="kpi-icon" aria-hidden="true">◇</span>
+        <span class="kpi-value">{{ d.assessmentCount }}</span>
+        <span class="kpi-label">{{ 'overview.kpi.assessments' | translate }}</span>
+      </article>
+      <article class="card kpi">
+        <span class="kpi-icon" aria-hidden="true">◈</span>
+        <span class="kpi-value">{{ d.areaNames.length }}</span>
+        <span class="kpi-label">{{ 'overview.kpi.areas' | translate }}</span>
+        <span class="kpi-detail muted">{{ d.areaNames.join(' · ') }}</span>
+      </article>
+    </section>
+
+    <div class="columns">
+      <section>
+        <div class="section-heading">
+          <h2 class="section-title">{{ 'overview.paths' | translate }}</h2>
+          <a mat-button routerLink="/paths">{{ 'overview.see-all' | translate }}</a>
+        </div>
+        @if (d.paths.length === 0) {
+          <div class="card empty-state">{{ 'overview.no-paths' | translate }}</div>
+        } @else {
+          <div class="paths">
+            @for (path of d.paths; track path.id; let i = $index) {
+              <a class="card card-interactive path" routerLink="/paths" [style.--accent]="i % 3">
+                <span class="path-badge" aria-hidden="true">{{ path.title.charAt(0) }}</span>
+                <span class="chip">{{ path.area }}</span>
+                <h3 class="path-title">{{ path.title }}</h3>
+                <p class="path-description muted">{{ path.description }}</p>
+                <span class="path-meta">
+                  {{ 'overview.lesson-count' | translate: { count: path.lessonCount } }}
+                </span>
+              </a>
+            }
+          </div>
+        }
+      </section>
+
+      <aside class="side">
+        <section class="card challenge">
+          <p class="eyebrow">{{ 'overview.next-challenge' | translate }}</p>
+          @if (d.recommended; as next) {
+            <h2 class="challenge-title">{{ next.title }}</h2>
+            <p class="muted">
+              {{ next.area }} · {{ 'overview.question-count' | translate: { count: next.questionCount } }}
+            </p>
+            <a mat-flat-button routerLink="/assessments">{{ 'overview.go-assessments' | translate }}</a>
+          } @else {
+            <p class="muted">{{ 'overview.no-assessments' | translate }}</p>
+          }
+        </section>
+
+        <section class="card">
+          <h2 class="section-title">{{ 'overview.resources' | translate }}</h2>
+          @if (recentResources().length === 0) {
+            <p class="muted">{{ 'overview.no-resources' | translate }}</p>
+          } @else {
+            <ul class="resources">
+              @for (resource of recentResources(); track resource.id) {
+                <li>
+                  <a [routerLink]="resourceLink(resource)">
+                    <span class="resource-title">{{ resource.displayTitle }}</span>
+                    <span class="muted resource-meta">{{ resource.displayKind }} · {{ resource.area }}</span>
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+        </section>
+      </aside>
+    </div>
+  }
+</div>

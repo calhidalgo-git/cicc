@@ -1,0 +1,35 @@
+import { Routes } from '@angular/router';
+import { authGuard } from './iam/presentation/guards/auth.guard';
+
+const signIn = () =>
+  import('./iam/presentation/views/sign-in/sign-in').then((m) => m.SignIn);
+
+const layout = () =>
+  import('./shared/presentation/components/layout/layout').then((m) => m.Layout);
+
+const overviewRoutes = () =>
+  import('./overview/presentation/overview.routes').then((m) => m.overviewRoutes);
+
+const contentRoutes = () =>
+  import('./content/presentation/content.routes').then((m) => m.contentRoutes);
+
+const pageNotFound = () =>
+  import('./shared/presentation/views/page-not-found/page-not-found').then((m) => m.PageNotFound);
+
+const baseTitle = 'CICC';
+
+export const routes: Routes = [
+  { path: 'sign-in', loadComponent: signIn, title: `${baseTitle} · Iniciar sesión` },
+  { path: 'p/:slug', redirectTo: '/:slug' },
+  {
+    path: '',
+    loadComponent: layout,
+    canActivate: [authGuard],
+    children: [
+      { path: '', loadChildren: overviewRoutes },
+      { path: 'not-found', loadComponent: pageNotFound, title: `${baseTitle} · Página no encontrada` },
+      { path: '', loadChildren: contentRoutes },
+    ],
+  },
+  { path: '**', redirectTo: '/not-found' },
+];

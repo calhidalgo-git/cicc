@@ -1,0 +1,44 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+html {
+  color-scheme: light;
+  @include mat.theme((
+    color: (
+      primary: mat.$cyan-palette,
+      tertiary: mat.$spring-green-palette,
+    ),
+    typography: (
+      plain-family: 'Segoe UI Variable Text, Segoe UI, system-ui, -apple-system, Roboto, Helvetica Neue, Arial, sans-serif',
+      brand-family: 'Segoe UI Variable Display, Segoe UI, system-ui, -apple-system, Roboto, Helvetica Neue, Arial, sans-serif',
+      bold-weight: 650,
+      medium-weight: 550,
+      regular-weight: 400,
+    ),
+    density: 0,
+  ));
+
+  @include mat.button-overrides((
+    filled-container-shape: 12px,
+    outlined-container-shape: 12px,
+    text-container-shape: 12px,
+    protected-container-shape: 12px,
+  ));
+
+  @include mat.form-field-overrides((
+    outlined-container-shape: 12px,
+  ));
+}
+
+html.theme-dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: light-dark(#f3f6f8, var(--mat-sys-surface-container-lowest));
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-large);
+  margin: 0;
+  height: 100%;
+}

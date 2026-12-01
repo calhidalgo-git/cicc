@@ -1,0 +1,61 @@
+<div class="sign-in">
+  <section class="brand" aria-hidden="true">
+    <div class="brand-content">
+      <img src="cicc-logo.svg" alt="" class="brand-logo" />
+      <p class="brand-name">CICC</p>
+      <h1 class="brand-title">{{ 'iam.sign-in.tagline' | translate }}</h1>
+      <p class="brand-text">{{ 'iam.sign-in.description' | translate }}</p>
+      <ul class="brand-points">
+        <li>{{ 'iam.sign-in.point-learn' | translate }}</li>
+        <li>{{ 'iam.sign-in.point-practice' | translate }}</li>
+        <li>{{ 'iam.sign-in.point-certify' | translate }}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-tools">
+      <app-theme-toggle />
+      <app-language-switcher />
+    </div>
+
+    <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <img src="cicc-logo.svg" alt="CICC" class="form-logo" />
+      <h2 class="form-title">{{ 'iam.sign-in.title' | translate }}</h2>
+      <p class="muted form-subtitle">{{ 'iam.sign-in.subtitle' | translate }}</p>
+
+      @if (expired) {
+        <div class="notice">{{ 'iam.sign-in.expired' | translate }}</div>
+      }
+      @if (store.error()) {
+        <div class="notice notice-error" role="alert">{{ store.error()! | translate }}</div>
+      }
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'iam.sign-in.username' | translate }}</mat-label>
+        <input matInput formControlName="username" autocomplete="username" autofocus />
+        @if (isInvalidControl(form, 'username')) {
+          <mat-error>{{ 'iam.sign-in.error.username-required' | translate }}</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>{{ 'iam.sign-in.password' | translate }}</mat-label>
+        <input matInput type="password" formControlName="password" autocomplete="current-password" />
+        @if (isInvalidControl(form, 'password')) {
+          <mat-error>{{ 'iam.sign-in.error.password-required' | translate }}</mat-error>
+        }
+      </mat-form-field>
+
+      <button mat-flat-button type="submit" class="submit" [disabled]="store.loading()">
+        @if (store.loading()) {
+          <mat-spinner diameter="20" />
+        } @else {
+          {{ 'iam.sign-in.submit' | translate }}
+        }
+      </button>
+
+      <p class="muted help">{{ 'iam.sign-in.help' | translate }}</p>
+    </form>
+  </section>
+</div>

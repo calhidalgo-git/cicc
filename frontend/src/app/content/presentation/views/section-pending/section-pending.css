@@ -1,0 +1,29 @@
+.eyebrow {
+  display: inline-flex;
+  gap: var(--cicc-space-2);
+  align-items: center;
+  font: var(--mat-sys-label-large);
+  color: var(--mat-sys-primary);
+  margin: 0 0 var(--cicc-space-2);
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  padding: var(--cicc-space-7);
+}
+
+.migration {
+  margin-bottom: var(--cicc-space-5);
+}
+
+.theory {
+  display: grid;
+  gap: var(--cicc-space-5);
+  max-width: 860px;
+}
+
+.block + .block {
+  border-top: var(--cicc-border);
+  padding-top: var(--cicc-space-5);
+}

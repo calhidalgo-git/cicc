@@ -1,0 +1,93 @@
+{
+  "shell": {
+    "brand-subtitle": "Quality Control",
+    "menu": "Main menu",
+    "toggle-menu": "Show or hide the menu",
+    "search": "Search",
+    "search-placeholder": "Search resources, lessons, assessments…",
+    "theme-dark": "Use dark theme",
+    "theme-light": "Use light theme",
+    "language": "Language",
+    "sign-out": "Sign out",
+    "group": {
+      "start": "Start",
+      "learn": "Learn",
+      "knowledge": "Area knowledge",
+      "evaluate": "Evaluate",
+      "manage": "Manage"
+    }
+  },
+  "roles": {
+    "ROLE_PARTICIPANT": "Participant",
+    "ROLE_EDITOR": "Editor",
+    "ROLE_EVALUATOR": "Evaluator",
+    "ROLE_ADMIN": "Administrator"
+  },
+  "iam": {
+    "sign-in": {
+      "tagline": "Learn, practice and certify quality.",
+      "description": "The training center of the Quality Control Section: learning paths, library and assessments in one place.",
+      "point-learn": "Learning paths with your progress",
+      "point-practice": "Library and guides of the area",
+      "point-certify": "Assessments with instant results",
+      "title": "Sign in",
+      "subtitle": "Use the account an administrator gave you.",
+      "username": "Username",
+      "password": "Password",
+      "submit": "Sign in",
+      "expired": "Your session ended. Please sign in again.",
+      "help": "Forgot your password? Ask an administrator to reset it.",
+      "error": {
+        "invalid-credentials": "Wrong username or password.",
+        "unavailable": "Could not reach the server. Please try again.",
+        "username-required": "Enter your username.",
+        "password-required": "Enter your password."
+      }
+    }
+  },
+  "overview": {
+    "eyebrow": "Overview",
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "subtitle": "This is what CICC has for you to keep learning.",
+    "figures": "Main figures",
+    "kpi": {
+      "resources": "Resources in the library",
+      "lessons": "Lessons completed",
+      "assessments": "Assessments available",
+      "areas": "Areas with resources"
+    },
+    "paths": "Learning paths",
+    "see-all": "See all",
+    "lesson-count": "{{count}} lessons",
+    "question-count": "{{count}} questions",
+    "next-challenge": "Your next challenge",
+    "go-assessments": "Go to assessments",
+    "no-assessments": "There are no assessments yet.",
+    "no-paths": "There are no learning paths yet.",
+    "resources": "Published resources",
+    "no-resources": "There are no published resources yet.",
+    "retry": "Try again",
+    "error": {
+      "load-dashboard": "The overview could not be loaded."
+    }
+  },
+  "content": {
+    "migrating": "This section is moving to the new version of CICC. Meanwhile you can read its theory.",
+    "no-theory": "This section has no theory yet.",
+    "error": {
+      "load-page": "This section could not be loaded.",
+      "load-navigation": "The menu could not be loaded.",
+      "forbidden": "Your role cannot open this section.",
+      "not-found": "This section does not exist."
+    }
+  },
+  "page-not-found": {
+    "title": "Page not found",
+    "content": "The address you opened does not exist in CICC.",
+    "go-home": "Go to the overview"
+  }
+}

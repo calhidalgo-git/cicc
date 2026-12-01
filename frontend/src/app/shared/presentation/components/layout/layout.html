@@ -1,0 +1,88 @@
+<div class="shell" [class.collapsed]="collapsed()" [class.mobile-open]="mobileOpen()">
+  <aside class="sidebar" [attr.aria-label]="'shell.menu' | translate">
+    <a class="brand" routerLink="/dashboard" (click)="closeMobile()">
+      <img src="cicc-logo.svg" alt="" class="brand-logo" />
+      <span class="brand-text">
+        <strong>CICC</strong>
+        <small>{{ 'shell.brand-subtitle' | translate }}</small>
+      </span>
+    </a>
+
+    <nav class="nav">
+      @if (contentStore.loading()) {
+        <mat-progress-bar mode="indeterminate" />
+      }
+      @for (group of groups(); track group.key) {
+        <p class="nav-group">{{ 'shell.group.' + group.key | translate }}</p>
+        @for (section of group.sections; track section.slug) {
+          <a
+            class="nav-item"
+            [routerLink]="['/', section.slug]"
+            routerLinkActive="active"
+            [matTooltip]="collapsed() ? section.label : ''"
+            matTooltipPosition="right"
+            (click)="closeMobile()"
+          >
+            <span class="nav-icon" aria-hidden="true">{{ section.icon }}</span>
+            <span class="nav-label">{{ section.label }}</span>
+          </a>
+        }
+      }
+    </nav>
+  </aside>
+
+  <div class="scrim" (click)="closeMobile()"></div>
+
+  <div class="main">
+    <header class="topbar">
+      <button
+        mat-icon-button
+        type="button"
+        (click)="toggleSidebar()"
+        [attr.aria-label]="'shell.toggle-menu' | translate"
+      >
+        <span class="menu-icon" aria-hidden="true">☰</span>
+      </button>
+
+      <form class="search" role="search" (ngSubmit)="search()">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          name="q"
+          [(ngModel)]="query"
+          [placeholder]="'shell.search-placeholder' | translate"
+          [attr.aria-label]="'shell.search' | translate"
+        />
+      </form>
+
+      <div class="topbar-tools">
+        <app-theme-toggle />
+        <app-language-switcher />
+        @if (iamStore.currentUser(); as user) {
+          <button mat-button type="button" class="user" [matMenuTriggerFor]="userMenu">
+            <span class="avatar" aria-hidden="true">{{ user.initials }}</span>
+            <span class="user-name">{{ user.displayName }}</span>
+          </button>
+          <mat-menu #userMenu="matMenu" xPosition="before">
+            <div class="user-card" (click)="$event.stopPropagation()">
+              <strong>{{ user.displayName }}</strong>
+              <span class="muted">{{ user.username }}</span>
+              <span class="roles">
+                @for (role of user.roles; track role) {
+                  <span class="chip">{{ 'roles.' + role | translate }}</span>
+                }
+              </span>
+            </div>
+            <button mat-menu-item type="button" (click)="signOut()">
+              {{ 'shell.sign-out' | translate }}
+            </button>
+          </mat-menu>
+        }
+      </div>
+    </header>
+
+    <main class="content" id="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>

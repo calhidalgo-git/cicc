@@ -1,0 +1,93 @@
+{
+  "shell": {
+    "brand-subtitle": "Control de Calidad",
+    "menu": "Menú principal",
+    "toggle-menu": "Mostrar u ocultar el menú",
+    "search": "Buscar",
+    "search-placeholder": "Buscar recursos, lecciones, evaluaciones…",
+    "theme-dark": "Usar tema oscuro",
+    "theme-light": "Usar tema claro",
+    "language": "Idioma",
+    "sign-out": "Cerrar sesión",
+    "group": {
+      "start": "Inicio",
+      "learn": "Aprender",
+      "knowledge": "Conocimiento del área",
+      "evaluate": "Evaluar",
+      "manage": "Administrar"
+    }
+  },
+  "roles": {
+    "ROLE_PARTICIPANT": "Participante",
+    "ROLE_EDITOR": "Editor",
+    "ROLE_EVALUATOR": "Evaluador",
+    "ROLE_ADMIN": "Administrador"
+  },
+  "iam": {
+    "sign-in": {
+      "tagline": "Aprende, practica y certifica la calidad.",
+      "description": "El centro de formación de la Sección de Control de Calidad: rutas de aprendizaje, biblioteca y evaluaciones en un solo lugar.",
+      "point-learn": "Rutas de aprendizaje con tu avance",
+      "point-practice": "Biblioteca y guías del área",
+      "point-certify": "Evaluaciones con resultados al instante",
+      "title": "Iniciar sesión",
+      "subtitle": "Ingresa con la cuenta que te dio el administrador.",
+      "username": "Usuario",
+      "password": "Contraseña",
+      "submit": "Ingresar",
+      "expired": "Tu sesión terminó. Vuelve a ingresar.",
+      "help": "¿Olvidaste tu contraseña? Pide a un administrador que la restablezca.",
+      "error": {
+        "invalid-credentials": "Usuario o contraseña incorrectos.",
+        "unavailable": "No se pudo conectar con el servidor. Inténtalo de nuevo.",
+        "username-required": "Ingresa tu usuario.",
+        "password-required": "Ingresa tu contraseña."
+      }
+    }
+  },
+  "overview": {
+    "eyebrow": "Vista general",
+    "greeting": {
+      "morning": "Buenos días",
+      "afternoon": "Buenas tardes",
+      "evening": "Buenas noches"
+    },
+    "subtitle": "Esto es lo que tienes en CICC para seguir aprendiendo.",
+    "figures": "Cifras principales",
+    "kpi": {
+      "resources": "Recursos en la biblioteca",
+      "lessons": "Lecciones completadas",
+      "assessments": "Evaluaciones disponibles",
+      "areas": "Áreas con recursos"
+    },
+    "paths": "Rutas de aprendizaje",
+    "see-all": "Ver todas",
+    "lesson-count": "{{count}} lecciones",
+    "question-count": "{{count}} preguntas",
+    "next-challenge": "Tu próximo desafío",
+    "go-assessments": "Ir a evaluaciones",
+    "no-assessments": "Todavía no hay evaluaciones publicadas.",
+    "no-paths": "Todavía no hay rutas de aprendizaje.",
+    "resources": "Recursos publicados",
+    "no-resources": "Todavía no hay recursos publicados.",
+    "retry": "Reintentar",
+    "error": {
+      "load-dashboard": "No se pudo cargar la vista general."
+    }
+  },
+  "content": {
+    "migrating": "Esta sección se está pasando a la nueva versión de CICC. Mientras tanto puedes leer su teoría.",
+    "no-theory": "Esta sección todavía no tiene teoría escrita.",
+    "error": {
+      "load-page": "No se pudo cargar esta sección.",
+      "load-navigation": "No se pudo cargar el menú.",
+      "forbidden": "Tu rol no permite abrir esta sección.",
+      "not-found": "Esta sección no existe."
+    }
+  },
+  "page-not-found": {
+    "title": "Página no encontrada",
+    "content": "La dirección que abriste no existe en CICC.",
+    "go-home": "Ir a la vista general"
+  }
+}

@@ -1,0 +1,47 @@
+<div class="page">
+  <header class="page-header">
+    <p class="eyebrow">
+      <span aria-hidden="true">{{ section()?.icon }}</span>
+      {{ section()?.label ?? slug() }}
+    </p>
+    <h1 class="page-title">{{ store.page()?.title ?? section()?.label ?? slug() }}</h1>
+  </header>
+
+  @if (store.error()) {
+    <div class="card empty-state">
+      <h2 class="section-title">{{ store.error()! | translate }}</h2>
+      <a mat-flat-button routerLink="/dashboard">{{ 'page-not-found.go-home' | translate }}</a>
+    </div>
+  } @else if (!store.page()) {
+    <div class="loading"><mat-spinner diameter="36" /></div>
+  } @else {
+    <div class="notice migration">
+      <span aria-hidden="true">⟳</span>
+      <span>{{ 'content.migrating' | translate }}</span>
+    </div>
+
+    @if (store.page()!.empty) {
+      <div class="card empty-state">
+        <svg viewBox="0 0 120 90" aria-hidden="true">
+          <rect x="18" y="12" width="84" height="66" rx="10" fill="currentColor" opacity="0.08" />
+          <rect x="32" y="28" width="56" height="6" rx="3" fill="currentColor" opacity="0.3" />
+          <rect x="32" y="42" width="40" height="6" rx="3" fill="currentColor" opacity="0.2" />
+          <rect x="32" y="56" width="48" height="6" rx="3" fill="currentColor" opacity="0.2" />
+        </svg>
+        <p>{{ 'content.no-theory' | translate }}</p>
+      </div>
+    } @else {
+      <article class="card theory">
+        @if (store.page()!.introHtml) {
+          <div class="rich-text" [innerHTML]="store.page()!.introHtml"></div>
+        }
+        @for (block of store.page()!.blocks; track $index) {
+          <section class="block">
+            <h2 class="section-title">{{ block.title }}</h2>
+            <div class="rich-text" [innerHTML]="block.bodyHtml"></div>
+          </section>
+        }
+      </article>
+    }
+  }
+</div>

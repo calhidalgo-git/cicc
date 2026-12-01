@@ -190,3 +190,23 @@ Las claves y las imágenes que `import_docs` sacó de la documentación del áre
 | `GET /api/v1/private-assets/{sha256}` | Cualquier usuario autenticado | 200 con el contenido descifrado; 404 |
 
 Todavía no se portaron `import_docs` ni `generate_data_key`: la documentación del área se sigue importando con Django (ver `IMPORTAR-DOCUMENTACION.md`), y la migración de datos copia lo cifrado tal cual.
+
+## overview: búsqueda global, dashboard y respaldo
+
+Lecturas que combinan varios contextos a través de sus facades. Este paquete no tiene dominio propio.
+
+| Método y ruta | Quién | Respuestas |
+|---|---|---|
+| `GET /api/v1/search?q=` | Cualquier usuario autenticado | 200 con recursos publicados, lecciones, rutas, teoría de las secciones que la persona puede abrir y evaluaciones. Sin texto, todo vacío |
+| `GET /api/v1/dashboard` | Cualquier usuario autenticado | 200: total de recursos, lecciones completadas, evaluaciones, lecciones, áreas con recursos publicados, próxima evaluación sugerida (la primera no aprobada) y rutas |
+| `POST /api/v1/backups` | `export_backup` | 200 con `cicc-content-backup.json`, que queda en la auditoría |
+
+El respaldo trae las mismas 11 tablas que `backup_json()` en Django y en el mismo orden: recursos, versiones, rutas, lecciones, páginas, bloques, evaluaciones, preguntas, avance, intentos y auditoría. Las personas van por nombre de usuario, no por id. No incluye contraseñas, datos protegidos ni adjuntos. Restaurar desde este JSON todavía no está hecho; en el servidor, el respaldo completo es el de PostgreSQL (T10).
+
+## Pendiente del backend (después de la fase 2)
+
+- Bloqueo de login tras 5 fallos (reemplazo de D14) y el endpoint para activar o desactivar cuentas.
+- Restaurar un respaldo JSON.
+- `load_pages` (teoría desde archivos), `import_docs` y `generate_data_key`.
+- Mover una lección a otra ruta.
+- Probar todo contra PostgreSQL y en la integración continua de GitHub.

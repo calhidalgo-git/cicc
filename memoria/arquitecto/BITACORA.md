@@ -1374,3 +1374,22 @@ Hallazgos de `revision-codex-original-7.md` (Carlos aprobó corregir los 8):
 ### Observaciones
 - `import_docs` y `generate_data_key` siguen en Django. Si se portan, `VaultService.protect` y `storeAsset` ya hacen la parte de cifrado.
 - Una imagen dentro del HTML no puede mandar el token JWT. El frontend debe descargarla con el token y mostrarla como `blob:` (anotado en `memoria/BACKEND.md`).
+
+## Migración, fase 2: búsqueda global, dashboard y respaldo (fuera del plan)
+- Fecha: 2026-11-30
+- Modelo / herramienta: Claude Opus 5.5 (Claude Code), a pedido de Rafael
+- Rama y pull request: `rafael`. Sin pull request.
+- Estado: En revisión
+
+### Qué se hizo
+- `overview`: búsqueda global y dashboard con las mismas reglas de Django, armados con facades nuevos de `library` y `learning` y con los de `content` y `assessment`.
+- Respaldo JSON (`export_backup`, auditado): las 11 tablas de `BACKUP_MODELS` en el mismo orden, con las personas por nombre de usuario y sin contraseñas ni datos protegidos.
+- Con esto la fase 2 queda en revisión: los seis contextos del plan (`library`, `learning`, `content`, `assessment`, `vault` y `audit`) tienen API y pruebas.
+
+### Verificación (desde `backend/`, JDK Temurin 25.0.2)
+- `mvnw -B verify` → `Tests run: 113, Failures: 0, Errors: 0, Skipped: 0` · `BUILD SUCCESS`. Nuevas: `OverviewApiTest` (2) y `BackupApiTest` (2).
+- La primera corrida de `BackupApiTest` falló por un error de la prueba, no del respaldo: buscaba el texto `"users"` en todo el JSON, y la página de la sección `users` lo contiene. La prueba ya comprueba la lista exacta de tablas.
+- No se ejecutó contra PostgreSQL ni en la integración continua de GitHub.
+
+### Observaciones
+- Lo que queda pendiente del backend está al final de `memoria/BACKEND.md`.

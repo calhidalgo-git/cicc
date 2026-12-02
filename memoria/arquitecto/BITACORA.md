@@ -1412,3 +1412,23 @@ Hallazgos de `revision-codex-original-7.md` (Carlos aprobó corregir los 8):
 
 ### Preguntas para el arquitecto
 - El plan pedía aprobar el sistema de diseño con Carlos antes de programar las vistas (sección 4). Las decisiones están en `memoria/FRONTEND.md`.
+
+## Migración, fase 1: bloqueo de inicio de sesión y activación de cuentas (fuera del plan)
+- Fecha: 2026-12-02
+- Modelo / herramienta: Claude Opus 5.5 (Claude Code), a pedido de Rafael
+- Rama y pull request: `rafael`. Sin pull request.
+- Estado: En revisión
+
+### Qué se hizo
+- Bloqueo de inicio de sesión en la API, en reemplazo de `django-axes` (D14): 5 fallos por usuario y dirección bloquean 15 minutos, aun con la contraseña correcta; un inicio correcto reinicia el contador. Agregado `LoginFailure` en `iam`, tabla `login_failures` (Flyway V8, reversible con `DROP TABLE`) y respuesta 429 (`TOO_MANY_REQUESTS`) con los minutos que faltan, en inglés y español.
+- `PUT /api/v1/users/{id}/activation` (`manage_users`): activa o desactiva una cuenta. Reactivar levanta el bloqueo. Un administrador no puede desactivarse a sí mismo (422).
+- Auditoría de acceso, como pedía T08: inicio correcto, intento fallido, bloqueo, cambio de contraseña y activación o desactivación de cuentas. Del intento fallido solo se guarda el usuario escrito, recortado.
+- `Clock` como bean en `shared` para leer la hora en los servicios.
+
+### Verificación (desde `backend/`, JDK Temurin 25.0.2)
+- `mvnw -o verify` → `Tests run: 126, Failures: 0, Errors: 0, Skipped: 0` · `BUILD SUCCESS`. Nuevas: `LoginFailureTest` (4) y `AccountSecurityApiTest` (9). El vencimiento del bloqueo se prueba moviendo `locked_until` en la base, sin esperar.
+- No se ejecutó contra PostgreSQL ni en la integración continua de GitHub.
+
+### Observaciones
+- El login de Angular muestra hoy «Usuario o contraseña incorrectos.» para cualquier error. Cuando se retome el frontend, debe mostrar el mensaje del 429 (el campo `detail` ya viene traducido).
+- En `prod`, `server.forward-headers-strategy=framework` hace que la dirección salga de `X-Forwarded-For`. Solo es seguro detrás del proxy de T09; anotado en `BACKEND.md`.

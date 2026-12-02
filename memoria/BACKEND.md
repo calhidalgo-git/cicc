@@ -73,15 +73,29 @@ Endpoints:
 
 | Método y ruta | Quién | Respuestas |
 |---|---|---|
-| `POST /api/v1/tokens` | Público | 200 con token, roles y permisos; 400 si falta un dato; 401 si el usuario no existe, la contraseña es incorrecta o la cuenta está inactiva (siempre el mismo mensaje) |
+| `POST /api/v1/tokens` | Público | 200 con token, roles y permisos; 400 si falta un dato; 401 si el usuario no existe, la contraseña es incorrecta o la cuenta está inactiva (siempre el mismo mensaje); 429 si ese usuario está bloqueado desde esa dirección (`details` trae los minutos que faltan) |
 | `POST /api/v1/users` | `manage_users` | 201; 400 si falla la política de contraseñas o el rol no existe; 409 si el usuario ya existe |
 | `GET /api/v1/users` | `manage_users` | 200 |
 | `GET /api/v1/users/{id}` | `manage_users` | 200 o 404 |
+| `PUT /api/v1/users/{id}/activation` con `{"active": false}` | `manage_users` | 200; 400 sin `active`; 404; 422 si el administrador intenta desactivarse a sí mismo. Queda en la auditoría «Activa cuenta X» o «Desactiva cuenta X» |
 | `GET /api/v1/users/me` | Cualquier usuario autenticado | 200 con roles y permisos; el frontend arma el menú con esto |
 | `PUT /api/v1/users/me/password` | Cualquier usuario autenticado | 204; 400 si la contraseña actual está mal o la nueva no cumple la política |
 | `GET /api/v1/roles` | `manage_users` | 200 con los cuatro roles y sus permisos |
 
 No hay registro público: las cuentas las crea un administrador (D11). La política de contraseñas es la misma de los validadores de Django: al menos 8 caracteres, no solo dígitos y distinta del usuario.
+
+Las cuentas no se borran: se desactivan, para no perder su avance, sus intentos ni su auditoría. Una cuenta inactiva no inicia sesión, y sus tokens dejan de servir en la siguiente petición porque el filtro JWT revisa la cuenta cada vez.
+
+### Bloqueo de inicio de sesión (reemplazo de D14)
+
+Hace lo mismo que `django-axes` en T08: 5 fallos del mismo usuario desde la misma dirección bloquean esa combinación 15 minutos, aun con la contraseña correcta. Un inicio correcto borra el contador, y un fallo más antiguo que el bloqueo se olvida. Los usuarios que no existen también se bloquean, para que la respuesta no revele cuáles existen.
+
+- Los fallos se guardan en la tabla `login_failures` (V8), así que el bloqueo sobrevive a un reinicio.
+- Se ajusta con `cicc.login.max-failures` y `cicc.login.lock-minutes` en `application.properties`.
+- Para desbloquear antes de tiempo, un administrador vuelve a activar la cuenta (`PUT /api/v1/users/{id}/activation` con `{"active": true}`): eso borra sus fallos desde cualquier dirección.
+- Detrás de un proxy, la dirección del cliente sale de `X-Forwarded-For` solo porque el perfil `prod` tiene `server.forward-headers-strategy=framework`. Si la API se publica sin proxy, hay que quitar ese ajuste, porque si no cualquiera podría inventar su dirección y saltarse el bloqueo.
+
+En la auditoría quedan «Inicio de sesión» (con la persona), «Intento fallido de inicio de sesión: X» e «Inicio de sesión bloqueado: X» (sin persona, con el usuario escrito recortado a 50 caracteres; nunca la contraseña) y «Cambio de contraseña».
 
 ## learning: rutas, lecciones y avance
 
@@ -205,7 +219,6 @@ El respaldo trae las mismas 11 tablas que `backup_json()` en Django y en el mism
 
 ## Pendiente del backend (después de la fase 2)
 
-- Bloqueo de login tras 5 fallos (reemplazo de D14) y el endpoint para activar o desactivar cuentas.
 - Restaurar un respaldo JSON.
 - `load_pages` (teoría desde archivos), `import_docs` y `generate_data_key`.
 - Mover una lección a otra ruta.

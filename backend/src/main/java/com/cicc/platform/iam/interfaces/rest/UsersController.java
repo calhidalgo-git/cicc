@@ -1,15 +1,19 @@
 package com.cicc.platform.iam.interfaces.rest;
 
+import com.cicc.platform.audit.interfaces.acl.AuditContextFacade;
 import com.cicc.platform.iam.application.commandservices.UserCommandService;
 import com.cicc.platform.iam.application.queryservices.UserQueryService;
+import com.cicc.platform.iam.domain.model.aggregates.User;
 import com.cicc.platform.iam.domain.model.queries.GetAllUsersQuery;
 import com.cicc.platform.iam.domain.model.queries.GetUserByIdQuery;
 import com.cicc.platform.iam.domain.model.queries.GetUserByUsernameQuery;
 import com.cicc.platform.iam.interfaces.rest.resources.ChangePasswordResource;
 import com.cicc.platform.iam.interfaces.rest.resources.CreateUserResource;
+import com.cicc.platform.iam.interfaces.rest.resources.UserActivationResource;
 import com.cicc.platform.iam.interfaces.rest.resources.UserResource;
 import com.cicc.platform.iam.interfaces.rest.transform.ChangePasswordCommandFromResourceAssembler;
 import com.cicc.platform.iam.interfaces.rest.transform.CreateUserCommandFromResourceAssembler;
+import com.cicc.platform.iam.interfaces.rest.transform.SetUserActiveCommandFromResourceAssembler;
 import com.cicc.platform.iam.interfaces.rest.transform.UserResourceFromEntityAssembler;
 import com.cicc.platform.shared.application.result.ApplicationError;
 import com.cicc.platform.shared.application.result.Result;
@@ -45,10 +49,13 @@ import java.util.List;
 public class UsersController {
     private final UserQueryService userQueryService;
     private final UserCommandService userCommandService;
+    private final AuditContextFacade auditContextFacade;
 
-    public UsersController(UserQueryService userQueryService, UserCommandService userCommandService) {
+    public UsersController(UserQueryService userQueryService, UserCommandService userCommandService,
+                           AuditContextFacade auditContextFacade) {
         this.userQueryService = userQueryService;
         this.userCommandService = userCommandService;
+        this.auditContextFacade = auditContextFacade;
     }
 
     @PostMapping
@@ -153,10 +160,55 @@ public class UsersController {
                 authentication.getName(), changePasswordResource);
         var result = userCommandService.handle(changePasswordCommand);
         return switch (result) {
-            case Result.Success<?, ApplicationError> _ -> ResponseEntity.noContent().build();
+            case Result.Success<?, ApplicationError> _ -> {
+                auditContextFacade.record(authentication.getName(), "Cambio de contraseña");
+                yield ResponseEntity.noContent().build();
+            }
             case Result.Failure<?, ApplicationError> failure ->
                     ProblemDetailFromApplicationErrorAssembler.toResponseFromApplicationError(failure.error());
         };
+    }
+
+    @PutMapping(value = "/{userId}/activation", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasAuthority('manage_users')")
+    @Operation(
+        summary = "Activate or deactivate a user",
+        description = "An inactive user cannot sign in, and the tokens already issued stop working. "
+                + "Reactivating also lifts a sign-in lock. Accounts are never deleted. Requires the manage_users permission.",
+        security = @SecurityRequirement(name = "bearerAuth")
+    )
+    @ApiResponses(value = {
+            @ApiResponse(
+                responseCode = "200",
+                description = "User updated",
+                content = @Content(schema = @Schema(implementation = UserResource.class))
+            ),
+            @ApiResponse(responseCode = "400", description = "active is missing"),
+            @ApiResponse(responseCode = "401", description = "Unauthorized - JWT token required or invalid"),
+            @ApiResponse(responseCode = "403", description = "Forbidden - manage_users permission required"),
+            @ApiResponse(responseCode = "404", description = "User not found"),
+            @ApiResponse(responseCode = "422", description = "An administrator cannot deactivate their own account")
+    })
+    public ResponseEntity<?> setUserActive(
+            Authentication authentication,
+            @PathVariable
+            @Parameter(description = "Unique user identifier", example = "2", required = true)
+            Long userId,
+            @RequestBody UserActivationResource userActivationResource,
+            @RequestHeader(value = "Accept-Language", required = false) String acceptLanguage
+    ) {
+        var command = SetUserActiveCommandFromResourceAssembler.toCommandFromResource(
+                userId, userActivationResource, authentication.getName());
+        var result = userCommandService.handle(command);
+        if (result instanceof Result.Success<User, ApplicationError> success) {
+            var action = success.value().isActive() ? "Activa cuenta %s" : "Desactiva cuenta %s";
+            auditContextFacade.record(authentication.getName(), action.formatted(success.value().getUsername()));
+        }
+        return ResponseEntityAssembler.toResponseEntityFromResult(
+                result,
+                UserResourceFromEntityAssembler::toResourceFromEntity,
+                HttpStatus.OK
+        );
     }
 
     @GetMapping(value = "/{userId}")

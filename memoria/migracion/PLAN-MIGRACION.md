@@ -93,9 +93,9 @@ Cada fase es una o varias tareas con su propio archivo en `memoria/arquitecto/ta
 
 ### Pendiente de la fase 1
 
-- **Bloqueo de login (reemplazo de D14):** 5 fallos por usuario e IP bloquean 15 minutos. Falta implementarlo; hoy el login responde 401 sin límite de intentos.
+- **Bloqueo de login (reemplazo de D14):** hecho el 2-12-2026. 5 fallos por usuario e IP bloquean 15 minutos (ver `BACKEND.md`).
 - **Contraseñas de Django:** depende de la pregunta 2 de la sección 6.
-- **Activar y desactivar cuentas:** el modelo ya tiene `active` y el login la respeta, pero todavía no hay endpoint para cambiarla.
+- **Activar y desactivar cuentas:** hecho el 2-12-2026 con `PUT /api/v1/users/{id}/activation`.
 
 ## 6. Preguntas para Carlos
 

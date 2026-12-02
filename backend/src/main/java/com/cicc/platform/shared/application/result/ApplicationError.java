@@ -64,9 +64,6 @@ public record ApplicationError(
     }
 
     /**
-     * Unexpected error: something went wrong that shouldn't have
-     */
-    /**
      * The caller could not be authenticated (wrong or missing credentials).
      *
      * @param reason why authentication failed; never says whether the user exists
@@ -92,6 +89,22 @@ public record ApplicationError(
                 reason);
     }
 
+    /**
+     * The caller made too many failed attempts and must wait before trying again.
+     *
+     * @param minutes whole minutes left until the caller can try again
+     * @return a TOO_MANY_REQUESTS error whose details are the minutes left
+     */
+    public static ApplicationError tooManyRequests(long minutes) {
+        return new ApplicationError(
+                "TOO_MANY_REQUESTS",
+                "Too many failed attempts",
+                Long.toString(minutes));
+    }
+
+    /**
+     * Unexpected error: something went wrong that shouldn't have
+     */
     public static ApplicationError unexpected(String context, String reason) {
         return new ApplicationError(
                 "UNEXPECTED_ERROR",

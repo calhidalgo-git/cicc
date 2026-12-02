@@ -98,6 +98,27 @@ public class User extends AbstractDomainAggregateRoot<User> {
     }
 
     /**
+     * Let the user sign in again.
+     *
+     * @return the user, active
+     */
+    public User activate() {
+        this.active = true;
+        return this;
+    }
+
+    /**
+     * Stop the user from signing in. Tokens already issued stop working too, because the
+     * request filter checks the account on every request.
+     *
+     * @return the user, inactive
+     */
+    public User deactivate() {
+        this.active = false;
+        return this;
+    }
+
+    /**
      * Get every permission granted by the roles of the user.
      *
      * @return the union of the permissions of all roles

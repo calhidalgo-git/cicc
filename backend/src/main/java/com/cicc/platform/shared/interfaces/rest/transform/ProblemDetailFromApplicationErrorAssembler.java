@@ -80,6 +80,7 @@ public final class ProblemDetailFromApplicationErrorAssembler {
             case "BUSINESS_RULE_VIOLATION" -> "Business Rule Violation";
             case "UNAUTHORIZED" -> "Unauthorized";
             case "FORBIDDEN" -> "Forbidden";
+            case "TOO_MANY_REQUESTS" -> "Too Many Requests";
             case String s when s.endsWith("_NOT_FOUND") -> "Resource Not Found";
             case String s when s.endsWith("_CONFLICT") -> "Resource Conflict";
             default -> status instanceof HttpStatus httpStatus ? httpStatus.getReasonPhrase() : "Error";
@@ -168,6 +169,7 @@ public final class ProblemDetailFromApplicationErrorAssembler {
             case "VALIDATION_ERROR" -> HttpStatus.BAD_REQUEST;
             case "UNAUTHORIZED" -> HttpStatus.UNAUTHORIZED;
             case "FORBIDDEN" -> HttpStatus.FORBIDDEN;
+            case "TOO_MANY_REQUESTS" -> HttpStatus.TOO_MANY_REQUESTS;
             case String s when s.endsWith("_NOT_FOUND") -> HttpStatus.NOT_FOUND;
             case "BUSINESS_RULE_VIOLATION" -> HttpStatusCode.valueOf(422);
             case String s when s.endsWith("_CONFLICT") -> HttpStatus.CONFLICT;

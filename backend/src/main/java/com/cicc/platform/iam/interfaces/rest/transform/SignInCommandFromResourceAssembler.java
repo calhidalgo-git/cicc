@@ -11,9 +11,10 @@ public class SignInCommandFromResourceAssembler {
      * Converts the incoming sign-in resource to an application command.
      *
      * @param signInResource sign-in payload from REST API
+     * @param clientAddress address of the client that sends the request
      * @return sign-in command consumed by the application layer
      */
-    public static SignInCommand toCommandFromResource(SignInResource signInResource) {
-        return new SignInCommand(signInResource.username(), signInResource.password());
+    public static SignInCommand toCommandFromResource(SignInResource signInResource, String clientAddress) {
+        return new SignInCommand(signInResource.username(), signInResource.password(), clientAddress);
     }
 }

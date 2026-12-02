@@ -86,6 +86,16 @@
       "not-found": "This section does not exist."
     }
   },
+  "rich-content": {
+    "secret-reveal": "🔒 View protected data",
+    "secret-forbidden": "You do not have permission to view this data",
+    "secret-loading": "Loading protected data…",
+    "secret-retry": "Could not reveal it. Please try again.",
+    "secret-copy": "Copy",
+    "secret-copied": "Copied",
+    "secret-copy-error": "Could not copy",
+    "image-unavailable": "Image unavailable"
+  },
   "page-not-found": {
     "title": "Page not found",
     "content": "The address you opened does not exist in CICC.",

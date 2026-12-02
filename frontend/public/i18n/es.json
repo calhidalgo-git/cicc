@@ -86,6 +86,16 @@
       "not-found": "Esta sección no existe."
     }
   },
+  "rich-content": {
+    "secret-reveal": "🔒 Ver dato protegido",
+    "secret-forbidden": "Sin permiso para ver este dato",
+    "secret-loading": "Cargando dato protegido…",
+    "secret-retry": "No se pudo revelar. Inténtalo de nuevo.",
+    "secret-copy": "Copiar",
+    "secret-copied": "Copiado",
+    "secret-copy-error": "No se pudo copiar",
+    "image-unavailable": "Imagen no disponible"
+  },
   "page-not-found": {
     "title": "Página no encontrada",
     "content": "La dirección que abriste no existe en CICC.",

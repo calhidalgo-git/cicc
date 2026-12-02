@@ -33,12 +33,12 @@
     } @else {
       <article class="card theory">
         @if (store.page()!.introHtml) {
-          <div class="rich-text" [innerHTML]="store.page()!.introHtml"></div>
+          <app-rich-content [html]="store.page()!.introHtml" />
         }
         @for (block of store.page()!.blocks; track $index) {
           <section class="block">
             <h2 class="section-title">{{ block.title }}</h2>
-            <div class="rich-text" [innerHTML]="block.bodyHtml"></div>
+            <app-rich-content [html]="block.bodyHtml" />
           </section>
         }
       </article>

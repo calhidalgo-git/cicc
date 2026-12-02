@@ -4,7 +4,7 @@ Es el frontend nuevo de CICC (fases 3 y 4 de [migracion/PLAN-MIGRACION.md](migra
 
 ## Arrancar en desarrollo
 
-1. Levanta la API: desde `backend/`, `.\mvnw.cmd spring-boot:run` (puerto 8080, usuario `admin` / `DemoQA!2026`).
+1. Levanta la API: desde `backend/`, en la misma consola de PowerShell define `$env:CICC_DATA_KEY` con la misma clave Fernet usada para cifrar el contenido importado y ejecuta `.\mvnw.cmd spring-boot:run` (puerto 8080, usuario `admin` / `DemoQA!2026`). Sin esa variable no se pueden leer las imágenes ni revelar los datos protegidos. No generes una clave nueva ni la guardes en el repositorio.
 2. Desde `frontend/`: `npm install` la primera vez y después `npm start`. Se abre en `http://localhost:4200`. `proxy.conf.json` pasa `/api` al puerto 8080, así que no hace falta CORS en desarrollo.
 
 Hace falta Node 22.22.3 o 24.15 en adelante. `npm run build` deja la versión de producción en `dist/cicc-frontend/`. En el servidor se publica detrás del mismo proxy que la API, con `/api` apuntando al backend.

@@ -5,10 +5,11 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslatePipe } from '@ngx-translate/core';
 import { ContentStore } from '../../../application/content.store';
+import { RichContent } from '../../../../shared/presentation/components/rich-content/rich-content';
 
 @Component({
   selector: 'app-section-pending',
-  imports: [RouterLink, MatButtonModule, MatProgressSpinnerModule, TranslatePipe],
+  imports: [RouterLink, MatButtonModule, MatProgressSpinnerModule, TranslatePipe, RichContent],
   templateUrl: './section-pending.html',
   styleUrl: './section-pending.css',
 })

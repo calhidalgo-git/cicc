@@ -1476,7 +1476,7 @@ Hallazgos de `revision-codex-original-7.md` (Carlos aprobó corregir los 8):
 - Django, con `CICC_DEMO=1`: `manage.py check` → `System check identified no issues (0 silenced).`; `makemigrations --check --dry-run` → `No changes detected`; `manage.py test hub` → `Ran 228 tests` · `OK`; `ruff check .` → `All checks passed!`; `ruff format --check .` → `67 files already formatted`.
 - Frontend: `ng build` sin errores (`Initial total 324.53 kB`).
 - Ensayo de la fase 5 con la base demo: 14 de 14 conteos iguales; inicio de sesión con contraseña de Django, imágenes y claves comprobados (ver `migracion/MIGRACION-DE-DATOS.md`).
-- No se corrió contra PostgreSQL: el job nuevo no se ha ejecutado, y el PostgreSQL local pide una contraseña que no está en el repositorio.
+- PostgreSQL 17.6 local, con tres bases de prueba vacías: `mvnw -o verify` → `Tests run: 149, Failures: 0, Errors: 0, Skipped: 0` · `BUILD SUCCESS`; Flyway aplicó V1 a V9, y la restauración y la migración corrieron en sus propias bases de PostgreSQL. El job de GitHub todavía no se ha ejecutado.
 
 ### Preguntas para el arquitecto
 - Contraseñas (pregunta 2 del plan): la API acepta el hash de Django. ¿Se mantiene así o cada persona restablece la suya?

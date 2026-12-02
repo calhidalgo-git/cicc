@@ -260,10 +260,23 @@ Las contraseñas de Django (`pbkdf2_sha256$…`) sirven en la API, y en el prime
 ## Integración continua
 
 - `backend-java`: la suite sobre H2.
-- `backend-java-postgres`: la misma suite sobre PostgreSQL 16, con `SPRING_DATASOURCE_*` apuntando al servicio del job. `BackupRestoreApiTest` y `DjangoBundleImportTest` usan su propia H2 a propósito, porque reemplazan el contenido.
+- `backend-java-postgres`: la misma suite sobre PostgreSQL 16, con `SPRING_DATASOURCE_*` apuntando al servicio del job. `BackupRestoreApiTest` y `DjangoBundleImportTest` reemplazan el contenido, así que usan su propia base: H2 por defecto, o la de `CICC_TEST_RESTORE_DB_URL` y `CICC_TEST_MIGRATION_DB_URL`.
+
+Para correr la suite contra un PostgreSQL local, crea tres bases vacías y define estas variables (la contraseña, solo en la sesión):
+
+```powershell
+$env:SPRING_DATASOURCE_URL = "jdbc:postgresql://localhost:5432/cicc_api_test"
+$env:CICC_TEST_RESTORE_DB_URL = "jdbc:postgresql://localhost:5432/cicc_restore_test"
+$env:CICC_TEST_MIGRATION_DB_URL = "jdbc:postgresql://localhost:5432/cicc_migration_test"
+$env:SPRING_DATASOURCE_USERNAME = "postgres"
+$env:SPRING_DATASOURCE_PASSWORD = "..."
+.\mvnw.cmd verify
+```
+
+El 2-12-2026 pasaron las 149 pruebas sobre PostgreSQL 17.6, con las 9 migraciones de Flyway.
 
 ## Pendiente del backend
 
-- Correr la suite contra PostgreSQL. El job de la integración continua está listo, pero todavía no se ejecutó, y en esta máquina el PostgreSQL 17 instalado pide una contraseña que no está en el repositorio.
+- Que el job `backend-java-postgres` corra en GitHub (localmente ya pasa sobre PostgreSQL 17.6).
 - Las respuestas de Carlos (sección 6 del plan), sobre todo la 2 (contraseñas) y la 3 (Java 25 en el servidor).
 - Fase 6: el corte.

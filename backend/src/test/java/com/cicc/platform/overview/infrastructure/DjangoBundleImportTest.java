@@ -26,7 +26,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * import replaces the content.
  */
 @SpringBootTest(properties = {
-        "spring.datasource.url=jdbc:h2:mem:cicc-migration;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1",
+        "spring.datasource.url=${CICC_TEST_MIGRATION_DB_URL:jdbc:h2:mem:cicc-migration;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1}",
         "cicc.storage.dir=target/test-storage-migration"
 })
 @AutoConfigureMockMvc

@@ -29,7 +29,7 @@ jobs:
 
   backend-java-postgres:
     # La misma suite de la API contra PostgreSQL 16, como en el servidor. Flyway crea el esquema.
-    # BackupRestoreApiTest usa su propia base H2 a propósito: restaurar reemplaza el contenido.
+    # BackupRestoreApiTest y DjangoBundleImportTest reemplazan el contenido: cada una usa su propia base.
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -53,6 +53,8 @@ jobs:
       SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/cicc_api
       SPRING_DATASOURCE_USERNAME: cicc
       SPRING_DATASOURCE_PASSWORD: cicc-ci-ficticia
+      CICC_TEST_RESTORE_DB_URL: jdbc:postgresql://localhost:5432/cicc_restore_test
+      CICC_TEST_MIGRATION_DB_URL: jdbc:postgresql://localhost:5432/cicc_migration_test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -60,6 +62,12 @@ jobs:
           distribution: temurin
           java-version: '25'
           cache: maven
+      - name: Bases aisladas para restaurar y migrar
+        env:
+          PGPASSWORD: cicc-ci-ficticia
+        run: |
+          psql -h localhost -U cicc -d cicc_api -c "CREATE DATABASE cicc_restore_test"
+          psql -h localhost -U cicc -d cicc_api -c "CREATE DATABASE cicc_migration_test"
       - name: Probar contra PostgreSQL
         run: ./mvnw -B verify
 

@@ -33,7 +33,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * content that the other tests use. One test walks the whole cycle, in order.
  */
 @SpringBootTest(properties = {
-        "spring.datasource.url=jdbc:h2:mem:cicc-restore;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1",
+        "spring.datasource.url=${CICC_TEST_RESTORE_DB_URL:jdbc:h2:mem:cicc-restore;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1}",
         "cicc.storage.dir=target/test-storage-restore"
 })
 @AutoConfigureMockMvc

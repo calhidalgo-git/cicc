@@ -43,6 +43,15 @@ public class VaultService {
     }
 
     /**
+     * Same as {@link #protect(String, String)}, and says whether the secret is new.
+     */
+    public Stored<Secret> protectTracked(String value, String context) {
+        var existing = secretRepository.findByFingerprint(dataCipher.fingerprint(value));
+        return existing.map(secret -> new Stored<>(secret, false))
+                .orElseGet(() -> new Stored<>(protect(value, context), true));
+    }
+
+    /**
      * The secret and its decrypted value.
      */
     public Result<RevealedSecret, ApplicationError> reveal(Long secretId) {
@@ -67,6 +76,15 @@ public class VaultService {
             var path = fileStorageService.store("assets", key, dataCipher.encrypt(content));
             return privateAssetRepository.save(new PrivateAsset(key, contentType, path, content.length));
         });
+    }
+
+    /**
+     * Same as {@link #storeAsset(byte[], String)}, and says whether the asset is new.
+     */
+    public Stored<PrivateAsset> storeAssetTracked(byte[] content, String contentType) {
+        var existing = privateAssetRepository.findByKey(sha256(content));
+        return existing.map(asset -> new Stored<>(asset, false))
+                .orElseGet(() -> new Stored<>(storeAsset(content, contentType), true));
     }
 
     /**
@@ -100,5 +118,11 @@ public class VaultService {
     }
 
     public record AssetContent(String contentType, byte[] bytes) {
+    }
+
+    /**
+     * A stored item and whether this call created it.
+     */
+    public record Stored<T>(T item, boolean created) {
     }
 }

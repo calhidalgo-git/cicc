@@ -119,6 +119,28 @@ Al arrancar se crean los tres cursos oficiales que falten, con sus lecciones, de
 
 Lo que Django hace y aquí todavía no: las redirecciones `/qa/...` (D7) son del frontend, y mover una lección a otra ruta no está soportado. `mark_intact_lessons` no hace falta, porque la migración de datos de la fase 5 trae la marca oficial.
 
+### Importar la documentación del área (aula virtual)
+
+Reemplaza a `manage.py import_docs`, con el mismo manifiesto y las mismas reglas (ver `IMPORTAR-DOCUMENTACION.md`): cada curso del manifiesto es una ruta, cada `.md` una lección, las claves se cifran y se reemplazan por `⟦secreto:N⟧`, y las imágenes se cifran y quedan como `<img src="/privado/<sha256>/">`. El Markdown se convierte con commonmark (tablas GFM) en lugar de `markdown` de Python. Todo o nada: ante cualquier error no se guarda nada en la base.
+
+Se ejecuta al arrancar la aplicación con estos argumentos:
+
+```powershell
+$env:CICC_DATA_KEY = '...'   # la misma de backend/legacy-django/.env
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.arguments=--cicc.import.manifest=..\..\contenido-bn\manifest.json --cicc.import.exit=true"
+```
+
+| Argumento | Uso |
+|---|---|
+| `--cicc.import.manifest=<ruta>` | Obligatorio. Sin él, la aplicación arranca sin importar nada |
+| `--cicc.import.source=<carpeta>` | Reemplaza el `source` del manifiesto. Un `source` relativo se lee desde la carpeta del manifiesto |
+| `--cicc.import.update=true` | Reescribe las rutas y lecciones que ya existen, en su lugar, así que el avance se conserva |
+| `--cicc.import.exit=true` | Detiene la aplicación al terminar; sale con código 1 si falló |
+
+Con el contenido BN en la base de desarrollo (2-12-2026) se crearon 11 rutas, 138 lecciones, 31 datos protegidos y 796 imágenes cifradas, sin ninguna imagen faltante: los mismos números que la importación de Django.
+
+Una diferencia a propósito: `\|` y `\<` que deja pandoc se le pasan a commonmark, que los muestra como `|` dentro de una tabla y como `<` literal. Django los quitaba antes de convertir, y eso partía la celda o borraba el texto entre `<` y `>`.
+
 ## audit: registro de acciones
 
 Otros contextos registran lo que hace cada persona con `AuditContextFacade.record(usuario, acción)`, igual que `log()` en Django: descargas, evaluaciones, exportaciones y consultas de datos protegidos. Los registros no se editan. Si se borra la cuenta, el registro queda sin usuario.
@@ -203,7 +225,7 @@ Las claves y las imágenes que `import_docs` sacó de la documentación del áre
 | `POST /api/v1/secrets/{id}/revelations` | `view_secret` | 200 `{value}`; 403; 404; 500 si falta la clave o no es la que cifró el dato |
 | `GET /api/v1/private-assets/{sha256}` | Cualquier usuario autenticado | 200 con el contenido descifrado; 404 |
 
-Todavía no se portaron `import_docs` ni `generate_data_key`: la documentación del área se sigue importando con Django (ver `IMPORTAR-DOCUMENTACION.md`), y la migración de datos copia lo cifrado tal cual.
+La documentación del área se importa con la API (ver «Importar la documentación del área» en learning). Todavía no se portó `generate_data_key`: la clave se genera con Django una sola vez, y la migración de datos copia lo cifrado tal cual.
 
 ## overview: búsqueda global, dashboard y respaldo
 
@@ -214,12 +236,20 @@ Lecturas que combinan varios contextos a través de sus facades. Este paquete no
 | `GET /api/v1/search?q=` | Cualquier usuario autenticado | 200 con recursos publicados, lecciones, rutas, teoría de las secciones que la persona puede abrir y evaluaciones. Sin texto, todo vacío |
 | `GET /api/v1/dashboard` | Cualquier usuario autenticado | 200: total de recursos, lecciones completadas, evaluaciones, lecciones, áreas con recursos publicados, próxima evaluación sugerida (la primera no aprobada) y rutas |
 | `POST /api/v1/backups` | `export_backup` | 200 con `cicc-content-backup.json`, que queda en la auditoría |
+| `POST /api/v1/backups/restorations` (multipart `file`) | `export_backup` | 200 con las filas restauradas por tabla; 400 si no es un respaldo de CICC o nombra personas sin cuenta; 409 si la base ya tiene avance o intentos. Queda en la auditoría «Restauración respaldo de contenido: N filas» |
 
-El respaldo trae las mismas 11 tablas que `backup_json()` en Django y en el mismo orden: recursos, versiones, rutas, lecciones, páginas, bloques, evaluaciones, preguntas, avance, intentos y auditoría. Las personas van por nombre de usuario, no por id. No incluye contraseñas, datos protegidos ni adjuntos. Restaurar desde este JSON todavía no está hecho; en el servidor, el respaldo completo es el de PostgreSQL (T10).
+El respaldo trae las mismas 11 tablas que `backup_json()` en Django y en el mismo orden: recursos, versiones, rutas, lecciones, páginas, bloques, evaluaciones, preguntas, avance, intentos y auditoría. Las personas van por nombre de usuario, no por id. No incluye contraseñas, datos protegidos ni adjuntos. En el servidor, el respaldo completo sigue siendo el de PostgreSQL (T10).
+
+Restaurar el JSON:
+
+- Solo en una base sin avance ni intentos, o sea, una instalación nueva. Así nunca se pisan los datos de las personas.
+- El contenido (recursos, versiones, rutas, lecciones, teoría, evaluaciones y preguntas) se reemplaza por el del respaldo con los mismos ids, incluidos los cursos oficiales y las páginas vacías que se crean al arrancar.
+- Las personas van por nombre de usuario. Quien tenga avance o intentos en el respaldo debe tener cuenta antes de restaurar; si falta alguna, no se restaura nada y el error dice cuáles faltan. En la auditoría y en la teoría, una persona que no existe queda vacía.
+- La auditoría del respaldo se agrega a la que ya hay, con ids nuevos. Los contadores de id siguen después de lo restaurado.
+- Los adjuntos de las versiones no vienen en el respaldo: copia `private_storage/` aparte. Tampoco vienen los datos protegidos (`secrets`, `private_assets`), así que las marcas `⟦secreto:N⟧` y las imágenes de las lecciones importadas necesitan la base o la importación de origen.
 
 ## Pendiente del backend (después de la fase 2)
 
-- Restaurar un respaldo JSON.
-- `load_pages` (teoría desde archivos), `import_docs` y `generate_data_key`.
+- `load_pages` (teoría desde archivos) y `generate_data_key`.
 - Mover una lección a otra ruta.
 - Probar todo contra PostgreSQL y en la integración continua de GitHub.

@@ -1432,3 +1432,27 @@ Hallazgos de `revision-codex-original-7.md` (Carlos aprobó corregir los 8):
 ### Observaciones
 - El login de Angular muestra hoy «Usuario o contraseña incorrectos.» para cualquier error. Cuando se retome el frontend, debe mostrar el mensaje del 429 (el campo `detail` ya viene traducido).
 - En `prod`, `server.forward-headers-strategy=framework` hace que la dirección salga de `X-Forwarded-For`. Solo es seguro detrás del proxy de T09; anotado en `BACKEND.md`.
+
+## Migración: importación de la documentación y restauración del respaldo en la API (fuera del plan)
+- Fecha: 2026-12-02
+- Modelo / herramienta: Claude Opus 5.5 (Claude Code), a pedido de Rafael
+- Rama y pull request: `rafael`. Sin pull request.
+- Estado: En revisión
+
+### Qué se hizo
+- `import_docs` portado a la API, en el contexto `learning`: manifiesto, orden de los archivos, claves cifradas con `⟦secreto:N⟧`, imágenes cifradas en `/privado/<sha256>/`, `--update` y todo o nada. Se ejecuta al arrancar con `--cicc.import.manifest`. Dependencia nueva: `org.commonmark:commonmark` y `commonmark-ext-gfm-tables` 0.24.0, en lugar de `markdown` de Python.
+- `POST /api/v1/backups/restorations`: restaura el respaldo JSON en una instalación nueva, con las reglas de `BACKEND.md`.
+- `VaultService`: `protectTracked` y `storeAssetTracked`, que dicen si el dato o la imagen son nuevos.
+
+### Verificación (desde `backend/`, JDK Temurin 25.0.2)
+- `mvnw -o verify` → `Tests run: 140, Failures: 0, Errors: 0, Skipped: 0` · `BUILD SUCCESS`. Nuevas: `CommonMarkDocumentConverterTest` (7), `DocsImportTest` (5) y `BackupRestoreApiTest` (2, en su propia base H2).
+- Importación real del contenido BN en la base de desarrollo: 11 rutas, 138 lecciones, 31 datos protegidos y 796 imágenes, sin imágenes faltantes. Son los mismos conteos de la base demo de Django.
+- Con la API levantada se revisó por HTTP: 14 rutas en el catálogo (3 oficiales y 11 BN), 1 081 imágenes referenciadas en las lecciones BN, 66 marcas de secreto, ningún valor de `protect` en claro, y `GET /api/v1/private-assets/{sha}` devuelve el PNG descifrado.
+- No se ejecutó contra PostgreSQL ni en la integración continua de GitHub.
+
+### Observaciones
+- El frontend todavía no reemplaza `/privado/<sha256>/` por un `blob:` descargado con el token, ni muestra `⟦secreto:N⟧` como botón. Sin eso, las imágenes y las claves de las lecciones importadas no se ven en Angular.
+- La nueva dependencia commonmark requiere la aprobación de Carlos (pregunta 4 del plan).
+
+### Preguntas para el arquitecto
+- La restauración reemplaza el contenido y se niega si hay avance o intentos. ¿Basta para el uso previsto (instalación nueva) o se quiere también fusionar con una base en uso?

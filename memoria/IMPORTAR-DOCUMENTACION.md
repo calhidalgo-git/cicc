@@ -31,7 +31,19 @@ La detección es por patrones. Después de importar, revisa el resultado (ver «
 
 **Si pierdes `CICC_DATA_KEY` no se pueden recuperar las claves ni las imágenes.** Guárdala en un lugar seguro, separado del respaldo de la base.
 
-## Pasos
+## Pasos con la API nueva (Spring Boot)
+
+Desde `cicc\backend`, con la misma `CICC_DATA_KEY` del `.env` de Django, para que lo cifrado sea el mismo:
+
+```powershell
+$env:JAVA_HOME = "$env:USERPROFILE\.jdks\temurin-25.0.2"
+$env:CICC_DATA_KEY = '...'
+.\mvnw.cmd spring-boot:run "-Dspring-boot.run.arguments=--cicc.import.manifest=..\..\contenido-bn\manifest.json --cicc.import.exit=true"
+```
+
+Para reescribir las lecciones existentes, agrega `--cicc.import.update=true`. El resumen sale en el log («Documentación importada. Rutas creadas: …») y cada imagen faltante sale como advertencia. Detalle en `BACKEND.md`.
+
+## Pasos con Django (mientras exista)
 
 ```powershell
 cd cicc\backend\legacy-django

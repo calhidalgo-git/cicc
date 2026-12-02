@@ -1,6 +1,6 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
-import { IamApi } from '../infrastructure/iam-api';
+import { IamApi, SignInError } from '../infrastructure/iam-api';
 import { TokenStorage } from '../infrastructure/token-storage';
 import { User } from '../domain/model/user.entity';
 
@@ -19,6 +19,12 @@ export class IamStore {
   readonly loading = this.#loadingSignal.asReadonly();
   readonly #errorSignal = signal<string | null>(null);
   readonly error = this.#errorSignal.asReadonly();
+  readonly #errorParamsSignal = signal<Record<string, unknown>>({});
+  readonly errorParams = this.#errorParamsSignal.asReadonly();
+  readonly #lockedSignal = signal<boolean>(false);
+  /** True while the API keeps this username locked after too many failures. */
+  readonly locked = this.#lockedSignal.asReadonly();
+  #unlockTimer?: ReturnType<typeof setTimeout>;
 
   constructor() {
     if (this.#tokenSignal()) {
@@ -31,8 +37,10 @@ export class IamStore {
   }
 
   signIn(username: string, password: string, returnUrl: string): void {
+    if (this.#lockedSignal()) return;
     this.#loadingSignal.set(true);
     this.#errorSignal.set(null);
+    this.#errorParamsSignal.set({});
     this.#iamApi.signIn(username, password).subscribe({
       next: ({ user, token }) => {
         this.#tokenStorage.set(token);
@@ -42,7 +50,12 @@ export class IamStore {
         this.#router.navigateByUrl(returnUrl || '/dashboard').then();
       },
       error: (err: Error) => {
-        this.#errorSignal.set(`iam.sign-in.error.${err.message}`);
+        const reason = err instanceof SignInError ? err.reason : 'unavailable';
+        this.#errorSignal.set(`iam.sign-in.error.${reason}`);
+        if (err instanceof SignInError && reason === 'locked') {
+          this.#errorParamsSignal.set({ minutes: err.minutes });
+          this.#lockFor(err.minutes);
+        }
         this.#loadingSignal.set(false);
       },
     });
@@ -57,6 +70,19 @@ export class IamStore {
     this.#tokenStorage.clear();
     this.#tokenSignal.set(null);
     this.#currentUserSignal.set(null);
+  }
+
+  #lockFor(minutes: number): void {
+    clearTimeout(this.#unlockTimer);
+    this.#lockedSignal.set(true);
+    this.#unlockTimer = setTimeout(
+      () => {
+        this.#lockedSignal.set(false);
+        this.#errorSignal.set(null);
+        this.#errorParamsSignal.set({});
+      },
+      minutes * 60_000,
+    );
   }
 
   #loadCurrentUser(): void {

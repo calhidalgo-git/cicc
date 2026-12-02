@@ -49,7 +49,19 @@ Diferencia deliberada con el estilo del curso: los textos de la interfaz van con
 |---|---|
 | `/sign-in` | Panel de marca y formulario, con errores en español y aviso de sesión vencida |
 | `/dashboard` | Saludo, cifras (recursos, lecciones completadas, evaluaciones y áreas), rutas, próximo desafío y recursos publicados |
+| `/paths` | Catálogo de rutas por área, con búsqueda, filtro de área y avance total y por ruta |
+| `/paths/:slug` | Portada: introducción, lecciones con ✓ y botón Empezar, Continuar o Repasar |
+| `/paths/:slug/lessons/:position` | Lección con imágenes cifradas y claves protegidas, anterior y siguiente, y «Marcar como completada», que actualiza el avance sin recargar |
 | `/<sección>` | Las demás secciones del menú, mientras se migran: su teoría (`/section-pages`) y un aviso de que están en migración |
 | `/p/<sección>` | Redirige a `/<sección>`, para no romper los enlaces de Django |
 
-Las pantallas propias de cada sección se hacen en la fase 4.
+Las pantallas propias de cada sección se hacen en la fase 4 ([migracion/FASE4-FRONTEND.md](migracion/FASE4-FRONTEND.md)). El contexto `learning/` tiene las rutas y las lecciones.
+
+## Contenido de las lecciones
+
+`app-rich-content` muestra el HTML de la API:
+
+- Las imágenes `/privado/<sha256>/` se descargan con el token (4 a la vez) y se muestran como `blob:`.
+- `⟦secreto:N⟧` se cambia por un botón para revelar la clave, solo para quien tiene `view_secret`.
+- Los enlaces `#ancla` de los documentos importados desplazan la página hasta el encabezado, que se busca por su texto porque el saneador quita los `id`. Sin esto, la `<base href="/">` llevaba al dashboard.
+- Los enlaces largos se cortan (`overflow-wrap: anywhere`) y las imágenes no pasan del ancho de la tarjeta.

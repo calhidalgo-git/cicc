@@ -71,6 +71,8 @@ El commit `53b71c5` funciona y sus pruebas pasan, pero tiene tres problemas visi
 
 ### F4-02. Login: mensaje de bloqueo
 
+> **Hecha** por Claude Code el 2-12-2026, junto con F4-03 y F4-04 (pedido de Rafael). Sigue con F4-05.
+
 `POST /api/v1/tokens` responde **429** después de 5 fallos (usuario e IP) durante 15 minutos, con `code: "TOO_MANY_REQUESTS"`, `details` igual a los minutos que faltan y `detail` ya traducido. Hoy el login muestra «Usuario o contraseña incorrectos» para todo. Muestra el `detail` del 429 y deshabilita el botón «Entrar» hasta que pasen esos minutos. 401 sigue con el mensaje actual.
 
 ### F4-03. Rutas de aprendizaje (`/paths`) y portada de una ruta (`/paths/:slug`)

@@ -1,0 +1,79 @@
+<div class="page">
+  @if (store.error()) {
+    <div class="card empty-state" role="alert">
+      <p>{{ store.error()! | translate }}</p>
+      <a mat-flat-button routerLink="/paths">{{ 'learning.back-to-catalog' | translate }}</a>
+    </div>
+  } @else if (!store.path() || store.path()!.slug !== slug()) {
+    <div class="loading"><mat-spinner diameter="40" /></div>
+  } @else {
+    @let path = store.path()!;
+    <nav class="breadcrumbs" [attr.aria-label]="'learning.breadcrumbs' | translate">
+      <a routerLink="/paths">{{ 'learning.catalog.title' | translate }}</a>
+      <span aria-hidden="true">›</span>
+      <span>{{ path.title }}</span>
+    </nav>
+
+    <header class="page-header cover">
+      <div class="cover-text">
+        <div class="chips">
+          <span class="chip">{{ path.area }}</span>
+          @if (path.official) {
+            <span class="chip chip-accent">{{ 'learning.official' | translate }}</span>
+          }
+        </div>
+        <h1 class="page-title">{{ path.title }}</h1>
+        @if (path.description) {
+          <p class="page-subtitle">{{ path.description }}</p>
+        }
+      </div>
+      <div class="card cover-progress">
+        <p class="cover-percent">{{ path.percent }}%</p>
+        <mat-progress-bar mode="determinate" [value]="path.percent" />
+        <p class="muted">
+          {{ 'learning.progress' | translate: { done: path.completedCount, total: path.lessons.length } }}
+        </p>
+        @if (path.nextLesson; as next) {
+          <a mat-flat-button [routerLink]="['/paths', path.slug, 'lessons', next.position]">
+            @if (path.completedCount === 0) {
+              {{ 'learning.start' | translate }}
+            } @else if (path.percent === 100) {
+              {{ 'learning.review' | translate }}
+            } @else {
+              {{ 'learning.continue' | translate }}
+            }
+          </a>
+        }
+      </div>
+    </header>
+
+    <div class="layout">
+      @if (path.introHtml) {
+        <article class="card intro">
+          <app-rich-content [html]="path.introHtml" />
+        </article>
+      }
+
+      <section class="card lessons" [class.full]="!path.introHtml">
+        <h2 class="section-title">{{ 'learning.lessons' | translate }}</h2>
+        @if (path.lessons.length === 0) {
+          <p class="muted">{{ 'learning.no-lessons' | translate }}</p>
+        } @else {
+          <ol class="lesson-list">
+            @for (lesson of path.lessons; track lesson.id; let i = $index) {
+              <li>
+                <a [routerLink]="['/paths', path.slug, 'lessons', lesson.position]" [class.completed]="lesson.completed">
+                  <span class="lesson-number" aria-hidden="true">{{ lesson.completed ? '✓' : i + 1 }}</span>
+                  <span class="lesson-title">{{ lesson.title }}</span>
+                  @if (lesson.completed) {
+                    <span class="visually-hidden">{{ 'learning.completed' | translate }}</span>
+                  }
+                </a>
+              </li>
+            }
+          </ol>
+        }
+      </section>
+    </div>
+  }
+</div>

@@ -1511,3 +1511,28 @@ Hallazgos de `revision-codex-original-7.md` (Carlos aprobó corregir los 8):
 ### Qué se hizo
 - `memoria/migracion/FASE4-FRONTEND.md`: doce tareas en orden (F4-01 a F4-12), con los endpoints, los campos que devuelve cada uno, los permisos, los criterios de terminado y la verificación. Primero van las imágenes cifradas y las claves, porque todas las pantallas de contenido las usan.
 - No se cambió código.
+
+## Migración, fase 4: F4-02, F4-03 y F4-04 (fuera del plan)
+- Fecha: 2026-12-02
+- Modelo / herramienta: Claude Opus 5.5 (Claude Code), a pedido de Rafael. F4-01 y F4-01b las hizo GitHub Copilot.
+- Rama y pull request: `rafael`. Sin pull request.
+- Estado: En revisión
+
+### Qué se hizo
+- F4-02: el 429 del login muestra «Vuelve a intentarlo en N minutos» y deshabilita «Entrar» hasta que pase el bloqueo.
+- F4-03 y F4-04: contexto `learning/` con el catálogo de rutas, la portada y la lección; completar una lección actualiza la lección, la ruta y el catálogo sin recargar.
+- Encontrado al probar en el navegador y corregido en `app-rich-content` y `styles.css`:
+  - los enlaces del índice de los documentos (`#ancla`) sacaban de la lección hacia `/dashboard#…`;
+  - los enlaces largos y el buscador de la cabecera desbordaban la página a 390 px.
+- Las tarjetas de rutas del dashboard abren su ruta.
+
+### Verificación
+- `ng build` sin errores ni advertencias (`Initial total 325.79 kB`). `ng test`: `Test Files 3 passed`, `Tests 13 passed`; nuevas: `learning.store.spec.ts` (4), `iam-api.spec.ts` (3) y la del ancla en `rich-content.spec.ts`.
+- Recorrido con Chrome sin ventana (Playwright) contra la API de desarrollo:
+  - catálogo con 14 rutas en 3 áreas; la búsqueda «cobol» deja 1 y el filtro Distribuido deja 3;
+  - la lección 1 de `bn-03` carga sus 107 imágenes, sin ninguna que se salga, también a 390 px;
+  - con `admin` la clave se revela y aparece «Copiar»; con `alumno` el botón dice «Sin permiso» y está deshabilitado;
+  - completar sube la ruta de 0 % a 50 %;
+  - 5 fallos de login muestran el bloqueo de 15 minutos;
+  - sin desborde a 390 px en tema claro ni oscuro, y sin errores en la consola.
+- Quedó en la base de desarrollo: `alumno` tiene completada la lección 1 de `bn-03-inicio-de-dia`.

@@ -92,6 +92,15 @@ export class RichContent implements AfterViewChecked, OnDestroy {
       return;
     }
 
+    const anchor = target.closest<HTMLAnchorElement>('a[href^="#"]');
+    if (anchor && this.contentRef().nativeElement.contains(anchor)) {
+      // In-page links of the imported documents. With <base href="/"> the browser would leave
+      // the page, and the sanitizer removes the ids, so the heading is found by its text.
+      event.preventDefault();
+      this.#scrollToAnchor(anchor);
+      return;
+    }
+
     const button = target.closest<HTMLButtonElement>(
       'button[data-secret-id], button[data-copy-secret]',
     );
@@ -105,6 +114,41 @@ export class RichContent implements AfterViewChecked, OnDestroy {
     }
 
     this.#copySecret(button);
+  }
+
+  #scrollToAnchor(anchor: HTMLAnchorElement): void {
+    const content = this.contentRef().nativeElement;
+    let wanted = '';
+    try {
+      wanted = decodeURIComponent((anchor.getAttribute('href') ?? '').slice(1));
+    } catch {
+      wanted = (anchor.getAttribute('href') ?? '').slice(1);
+    }
+    const linkText = RichContent.slugify(anchor.textContent ?? '');
+    const candidates = [
+      ...content.querySelectorAll<HTMLElement>('[id], h2, h3, h4, p > strong:only-child'),
+    ].filter((element) => element !== anchor && !anchor.contains(element));
+    const target =
+      candidates.find((element) => element.id === wanted) ??
+      candidates.find((element) => RichContent.slugify(element.textContent ?? '') === wanted) ??
+      candidates.find((element) => {
+        const slug = RichContent.slugify(element.textContent ?? '');
+        return slug !== '' && (slug === linkText || linkText.endsWith(slug));
+      });
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /**
+   * The identifier pandoc gives a heading: lowercase, punctuation removed, spaces as hyphens and
+   * nothing before the first letter.
+   */
+  static slugify(text: string): string {
+    return text
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}\s_.-]/gu, '')
+      .trim()
+      .replace(/\s+/g, '-')
+      .replace(/^[^\p{L}]+/u, '');
   }
 
   #replaceSecretMarkers(content: HTMLElement): void {

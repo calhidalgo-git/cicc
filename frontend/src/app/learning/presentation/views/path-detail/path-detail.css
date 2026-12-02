@@ -1,0 +1,116 @@
+.loading {
+  display: grid;
+  place-items: center;
+  padding: var(--cicc-space-7);
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cicc-space-2);
+  align-items: center;
+  margin-bottom: var(--cicc-space-4);
+  font: var(--mat-sys-label-large);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.breadcrumbs a {
+  color: var(--mat-sys-primary);
+  text-decoration: none;
+}
+
+.cover {
+  display: grid;
+  grid-template-columns: 1fr minmax(240px, 300px);
+  gap: var(--cicc-space-5);
+  align-items: start;
+}
+
+.chips {
+  display: flex;
+  gap: var(--cicc-space-2);
+  margin-bottom: var(--cicc-space-3);
+}
+
+.cover-progress {
+  display: grid;
+  gap: var(--cicc-space-3);
+  background: var(--cicc-soft-primary);
+}
+
+.cover-progress p {
+  margin: 0;
+}
+
+.cover-percent {
+  font: var(--mat-sys-headline-medium);
+  font-weight: 700;
+  color: var(--mat-sys-primary);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+  gap: var(--cicc-space-5);
+  align-items: start;
+}
+
+.intro {
+  max-width: 75ch;
+}
+
+.lessons.full {
+  grid-column: 1 / -1;
+  max-width: 720px;
+}
+
+.lesson-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--cicc-space-1);
+}
+
+.lesson-list a {
+  display: flex;
+  gap: var(--cicc-space-3);
+  align-items: center;
+  padding: var(--cicc-space-2) var(--cicc-space-3);
+  border-radius: var(--cicc-radius-sm);
+  color: inherit;
+  text-decoration: none;
+  transition: background var(--cicc-transition);
+}
+
+.lesson-list a:hover {
+  background: var(--cicc-soft-primary);
+}
+
+.lesson-number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: var(--cicc-border);
+  font: var(--mat-sys-label-medium);
+}
+
+.completed .lesson-number {
+  background: var(--mat-sys-tertiary);
+  border-color: var(--mat-sys-tertiary);
+  color: var(--mat-sys-on-tertiary);
+}
+
+.lesson-title {
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .cover,
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

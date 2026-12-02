@@ -42,7 +42,8 @@
         "invalid-credentials": "Usuario o contraseña incorrectos.",
         "unavailable": "No se pudo conectar con el servidor. Inténtalo de nuevo.",
         "username-required": "Ingresa tu usuario.",
-        "password-required": "Ingresa tu contraseña."
+        "password-required": "Ingresa tu contraseña.",
+        "locked": "Demasiados intentos fallidos. Vuelve a intentarlo en {{minutes}} minutos."
       }
     }
   },
@@ -100,5 +101,47 @@
     "title": "Página no encontrada",
     "content": "La dirección que abriste no existe en CICC.",
     "go-home": "Ir a la vista general"
+  },
+  "learning": {
+    "retry": "Reintentar",
+    "official": "Oficial",
+    "completed": "Completada",
+    "progress": "{{done}} de {{total}} lecciones",
+    "lessons": "Lecciones",
+    "no-lessons": "Esta ruta todavía no tiene lecciones.",
+    "start": "Empezar",
+    "continue": "Continuar",
+    "review": "Repasar",
+    "breadcrumbs": "Ubicación",
+    "back-to-catalog": "Volver a las rutas",
+    "back-to-path": "Volver a la ruta",
+    "lesson-of": "Lección {{number}} de {{total}}",
+    "path-progress": "Avance de la ruta",
+    "empty-lesson": "Esta lección todavía no tiene contenido.",
+    "pager": "Navegación entre lecciones",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "mark-completed": "Marcar como completada",
+    "area": {
+      "other": "Otras"
+    },
+    "catalog": {
+      "eyebrow": "Aprender",
+      "title": "Rutas de aprendizaje",
+      "subtitle": "Cursos ordenados por área. Tu avance se guarda lección por lección.",
+      "my-progress": "Mi avance en todas las rutas",
+      "search": "Buscar una ruta",
+      "area": "Filtrar por área",
+      "clear": "Limpiar",
+      "no-results": "Ninguna ruta coincide con la búsqueda."
+    },
+    "error": {
+      "load-paths": "No se pudieron cargar las rutas. Inténtalo de nuevo.",
+      "load-path": "No se pudo cargar la ruta.",
+      "load-lesson": "No se pudo cargar la lección.",
+      "complete": "No se pudo guardar tu avance. Inténtalo de nuevo.",
+      "forbidden": "No tienes permiso para esta sección.",
+      "not-found": "No encontramos esa ruta o lección."
+    }
   }
 }

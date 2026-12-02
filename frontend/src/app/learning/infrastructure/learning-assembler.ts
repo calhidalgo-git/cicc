@@ -1,0 +1,80 @@
+import { BaseAssembler } from '../../shared/infrastructure/base-assembler';
+import { LearningPath } from '../domain/model/learning-path.entity';
+import { LearningPathDetail } from '../domain/model/learning-path-detail.entity';
+import { Lesson } from '../domain/model/lesson.entity';
+import {
+  LearningPathDetailResource,
+  LearningPathResource,
+  LearningPathsResponse,
+  LessonDetailResource,
+} from './learning-response';
+
+export class LearningPathAssembler
+  implements BaseAssembler<LearningPath, LearningPathResource, LearningPathsResponse>
+{
+  toEntitiesFromResponse(response: LearningPathsResponse): LearningPath[] {
+    return response.paths.map((resource) => this.toEntityFromResource(resource));
+  }
+
+  toEntityFromResource(resource: LearningPathResource): LearningPath {
+    return new LearningPath({
+      id: resource.id,
+      slug: resource.slug,
+      title: resource.title,
+      area: resource.area,
+      description: resource.description,
+      position: resource.position,
+      official: resource.official,
+      topic: resource.topic ?? null,
+      lessonCount: resource.lessonCount,
+      completedCount: resource.completedCount,
+      percent: resource.percent,
+    });
+  }
+
+  toResourceFromEntity(entity: LearningPath): LearningPathResource {
+    return {
+      id: entity.id,
+      slug: entity.slug,
+      title: entity.title,
+      area: entity.area,
+      description: entity.description,
+      position: entity.position,
+      official: entity.official,
+      topic: entity.topic,
+      lessonCount: entity.lessonCount,
+      completedCount: entity.completedCount,
+      percent: entity.percent,
+    };
+  }
+
+  toDetailFromResource(resource: LearningPathDetailResource): LearningPathDetail {
+    return new LearningPathDetail({
+      id: resource.id,
+      slug: resource.slug,
+      title: resource.title,
+      area: resource.area,
+      description: resource.description,
+      introHtml: resource.introHtml ?? '',
+      official: resource.official,
+      topic: resource.topic ?? null,
+      lessons: [...resource.lessons].sort((a, b) => a.position - b.position),
+    });
+  }
+
+  toLessonFromResource(resource: LessonDetailResource): Lesson {
+    return new Lesson({
+      id: resource.id,
+      learningPathSlug: resource.learningPathSlug,
+      learningPathTitle: resource.learningPathTitle,
+      position: resource.position,
+      number: resource.number,
+      total: resource.total,
+      title: resource.title,
+      bodyHtml: resource.bodyHtml ?? '',
+      completed: resource.completed,
+      previousPosition: resource.previousPosition ?? null,
+      nextPosition: resource.nextPosition ?? null,
+    });
+  }
+}

@@ -1,0 +1,86 @@
+.loading {
+  display: grid;
+  place-items: center;
+  padding: var(--cicc-space-7);
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cicc-space-2);
+  align-items: center;
+  margin-bottom: var(--cicc-space-3);
+  font: var(--mat-sys-label-large);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.breadcrumbs a {
+  color: var(--mat-sys-primary);
+  text-decoration: none;
+}
+
+.progress-row {
+  display: flex;
+  gap: var(--cicc-space-3);
+  align-items: center;
+  max-width: 860px;
+  margin-bottom: var(--cicc-space-5);
+}
+
+.progress-row mat-progress-bar {
+  flex: 1;
+}
+
+.lesson {
+  max-width: 860px;
+}
+
+.lesson-header {
+  margin-bottom: var(--cicc-space-5);
+  padding-bottom: var(--cicc-space-4);
+  border-bottom: var(--cicc-border);
+}
+
+.eyebrow {
+  margin: 0 0 var(--cicc-space-2);
+  font: var(--mat-sys-label-large);
+  color: var(--mat-sys-primary);
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--cicc-space-3);
+  align-items: center;
+  max-width: 860px;
+  margin-top: var(--cicc-space-5);
+}
+
+.pager > :first-child {
+  justify-self: start;
+}
+
+.pager > :last-child {
+  justify-self: end;
+}
+
+.complete {
+  min-width: 200px;
+}
+
+.notice-error {
+  max-width: 860px;
+  margin-top: var(--cicc-space-4);
+}
+
+@media (max-width: 600px) {
+  .pager {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .complete {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+  }
+}

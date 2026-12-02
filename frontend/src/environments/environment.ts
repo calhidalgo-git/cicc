@@ -8,4 +8,6 @@ export const environment = {
   platformProviderNavigationEndpointPath: '/navigation',
   platformProviderSectionPagesEndpointPath: '/section-pages',
   platformProviderDashboardEndpointPath: '/dashboard',
+  platformProviderLearningPathsEndpointPath: '/learning-paths',
+  platformProviderLessonsEndpointPath: '/lessons',
 };

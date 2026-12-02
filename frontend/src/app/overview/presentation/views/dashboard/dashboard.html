@@ -57,7 +57,7 @@
         } @else {
           <div class="paths">
             @for (path of d.paths; track path.id; let i = $index) {
-              <a class="card card-interactive path" routerLink="/paths" [style.--accent]="i % 3">
+              <a class="card card-interactive path" [routerLink]="['/paths', path.slug]" [style.--accent]="i % 3">
                 <span class="path-badge" aria-hidden="true">{{ path.title.charAt(0) }}</span>
                 <span class="chip">{{ path.area }}</span>
                 <h3 class="path-title">{{ path.title }}</h3>

@@ -42,7 +42,8 @@
         "invalid-credentials": "Wrong username or password.",
         "unavailable": "Could not reach the server. Please try again.",
         "username-required": "Enter your username.",
-        "password-required": "Enter your password."
+        "password-required": "Enter your password.",
+        "locked": "Too many failed sign-ins. Try again in {{minutes}} minutes."
       }
     }
   },
@@ -100,5 +101,47 @@
     "title": "Page not found",
     "content": "The address you opened does not exist in CICC.",
     "go-home": "Go to the overview"
+  },
+  "learning": {
+    "retry": "Retry",
+    "official": "Official",
+    "completed": "Completed",
+    "progress": "{{done}} of {{total}} lessons",
+    "lessons": "Lessons",
+    "no-lessons": "This path has no lessons yet.",
+    "start": "Start",
+    "continue": "Continue",
+    "review": "Review",
+    "breadcrumbs": "Location",
+    "back-to-catalog": "Back to the paths",
+    "back-to-path": "Back to the path",
+    "lesson-of": "Lesson {{number}} of {{total}}",
+    "path-progress": "Progress of the path",
+    "empty-lesson": "This lesson has no content yet.",
+    "pager": "Lesson navigation",
+    "previous": "Previous",
+    "next": "Next",
+    "mark-completed": "Mark as completed",
+    "area": {
+      "other": "Other"
+    },
+    "catalog": {
+      "eyebrow": "Learn",
+      "title": "Learning paths",
+      "subtitle": "Courses by area. Your progress is saved lesson by lesson.",
+      "my-progress": "My progress in every path",
+      "search": "Search a path",
+      "area": "Filter by area",
+      "clear": "Clear",
+      "no-results": "No path matches the search."
+    },
+    "error": {
+      "load-paths": "The paths could not be loaded. Try again.",
+      "load-path": "The path could not be loaded.",
+      "load-lesson": "The lesson could not be loaded.",
+      "complete": "Your progress could not be saved. Try again.",
+      "forbidden": "You do not have permission for this section.",
+      "not-found": "We could not find that path or lesson."
+    }
   }
 }

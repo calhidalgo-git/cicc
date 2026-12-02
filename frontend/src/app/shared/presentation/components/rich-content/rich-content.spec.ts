@@ -61,6 +61,28 @@ describe('RichContent', () => {
     vi.unstubAllGlobals();
   });
 
+  it('keeps in-page links inside the lesson and scrolls to the heading', () => {
+    const scrolled: string[] = [];
+    const original = Element.prototype.scrollIntoView;
+    // jsdom has no scrollIntoView: record which element the component scrolls to.
+    Element.prototype.scrollIntoView = function (this: Element) {
+      scrolled.push(this.textContent ?? '');
+    };
+    fixture.componentRef.setInput(
+      'html',
+      '<p><a href="#ejecución-del-paso-dos">b) Ejecución del paso dos</a></p><p>Texto</p><h3>Ejecución del paso DOS</h3>',
+    );
+    fixture.detectChanges();
+
+    const link = fixture.nativeElement.querySelector('a') as HTMLAnchorElement;
+    const click = new MouseEvent('click', { bubbles: true, cancelable: true });
+    link.dispatchEvent(click);
+
+    Element.prototype.scrollIntoView = original;
+    expect(click.defaultPrevented).toBe(true);
+    expect(scrolled).toEqual(['Ejecución del paso DOS']);
+  });
+
   it('renders content with the rich-text styles', () => {
     fixture.componentRef.setInput('html', '<p>Contenido de prueba</p>');
     fixture.detectChanges();

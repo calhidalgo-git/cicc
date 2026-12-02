@@ -1,0 +1,100 @@
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { TestBed } from '@angular/core/testing';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { LearningStore } from './learning.store';
+
+const path = (slug: string, completedCount: number) => ({
+  id: slug === 'ruta-a' ? 1 : 2,
+  slug,
+  title: `Ruta ${slug}`,
+  area: 'Mainframe',
+  description: 'Ruta ficticia',
+  position: slug === 'ruta-a' ? 1 : 2,
+  official: false,
+  topic: 'mainframe',
+  lessonCount: 2,
+  completedCount,
+  percent: completedCount * 50,
+});
+
+const lesson = (position: number, completed: boolean) => ({
+  id: 10 + position,
+  learningPathSlug: 'ruta-a',
+  learningPathTitle: 'Ruta ruta-a',
+  position,
+  number: position,
+  total: 2,
+  title: `Lección ${position}`,
+  bodyHtml: '<p>Texto ficticio</p>',
+  body: 'Texto ficticio',
+  completed,
+  previousPosition: position === 1 ? null : 1,
+  nextPosition: position === 1 ? 2 : null,
+});
+
+describe('LearningStore', () => {
+  let store: LearningStore;
+  let http: HttpTestingController;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting()],
+    });
+    store = TestBed.inject(LearningStore);
+    http = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => http.verify());
+
+  it('loads the catalog in order and computes the total progress', () => {
+    store.loadPaths();
+    http.expectOne('/api/v1/learning-paths').flush([path('ruta-b', 0), path('ruta-a', 1)]);
+    expect(store.paths().map((item) => item.slug)).toEqual(['ruta-a', 'ruta-b']);
+    expect(store.pathsLoaded()).toBe(true);
+    expect(store.totalPercent()).toBe(25);
+  });
+
+  it('loads a lesson together with its path, and completing it updates lesson, path and catalog', () => {
+    store.loadPaths();
+    http.expectOne('/api/v1/learning-paths').flush([path('ruta-a', 0), path('ruta-b', 0)]);
+
+    store.loadLesson('ruta-a', 1);
+    http.expectOne('/api/v1/learning-paths/ruta-a/lessons/1').flush(lesson(1, false));
+    http.expectOne('/api/v1/learning-paths/ruta-a').flush({
+      ...path('ruta-a', 0),
+      introHtml: '',
+      lessons: [
+        { id: 12, position: 2, title: 'Lección 2', completed: false },
+        { id: 11, position: 1, title: 'Lección 1', completed: false },
+      ],
+    });
+    expect(store.path()!.lessons.map((item) => item.position)).toEqual([1, 2]);
+    expect(store.path()!.nextLesson!.position).toBe(1);
+
+    store.completeLesson(store.lesson()!);
+    const request = http.expectOne('/api/v1/lessons/11/completions');
+    expect(request.request.method).toBe('POST');
+    request.flush({ lessonId: 11, completed: true });
+
+    expect(store.lesson()!.completed).toBe(true);
+    expect(store.path()!.percent).toBe(50);
+    expect(store.path()!.nextLesson!.position).toBe(2);
+    expect(store.paths().find((item) => item.slug === 'ruta-a')!.percent).toBe(50);
+    expect(store.paths().find((item) => item.slug === 'ruta-b')!.percent).toBe(0);
+  });
+
+  it('does not send a completed lesson again', () => {
+    store.loadLesson('ruta-a', 2);
+    http.expectOne('/api/v1/learning-paths/ruta-a/lessons/2').flush(lesson(2, true));
+    http.expectOne('/api/v1/learning-paths/ruta-a').flush({ ...path('ruta-a', 2), introHtml: '', lessons: [] });
+    store.completeLesson(store.lesson()!);
+    http.expectNone('/api/v1/lessons/12/completions');
+  });
+
+  it('translates a missing path into a not-found message', () => {
+    store.loadPath('no-existe');
+    http.expectOne('/api/v1/learning-paths/no-existe').flush({}, { status: 404, statusText: 'Not Found' });
+    expect(store.error()).toBe('learning.error.not-found');
+  });
+});

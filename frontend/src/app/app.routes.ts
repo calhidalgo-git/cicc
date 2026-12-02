@@ -10,6 +10,9 @@ const layout = () =>
 const overviewRoutes = () =>
   import('./overview/presentation/overview.routes').then((m) => m.overviewRoutes);
 
+const learningRoutes = () =>
+  import('./learning/presentation/learning.routes').then((m) => m.learningRoutes);
+
 const contentRoutes = () =>
   import('./content/presentation/content.routes').then((m) => m.contentRoutes);
 
@@ -28,6 +31,7 @@ export const routes: Routes = [
     children: [
       { path: '', loadChildren: overviewRoutes },
       { path: 'not-found', loadComponent: pageNotFound, title: `${baseTitle} · Página no encontrada` },
+      { path: '', loadChildren: learningRoutes },
       { path: '', loadChildren: contentRoutes },
     ],
   },

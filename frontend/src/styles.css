@@ -176,6 +176,21 @@ a {
   overflow-x: auto;
 }
 
+/* Long addresses and words wrap instead of widening the page. */
+.rich-text {
+  overflow-wrap: anywhere;
+}
+
+/* Headings reached from the index of a document are not hidden under the top bar. */
+.rich-text :is(h2, h3, h4, p) {
+  scroll-margin-top: calc(var(--cicc-topbar-height) + var(--cicc-space-4));
+}
+
+/* Comfortable reading width for long lessons; images, tables and code use the whole card. */
+.reading .rich-text > :not(img, table, pre, figure) {
+  max-width: 75ch;
+}
+
 .rich-text img {
   max-width: 100%;
   height: auto;

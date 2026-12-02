@@ -28,7 +28,7 @@
         <div class="notice">{{ 'iam.sign-in.expired' | translate }}</div>
       }
       @if (store.error()) {
-        <div class="notice notice-error" role="alert">{{ store.error()! | translate }}</div>
+        <div class="notice notice-error" role="alert">{{ store.error()! | translate: store.errorParams() }}</div>
       }
 
       <mat-form-field appearance="outline">
@@ -47,7 +47,7 @@
         }
       </mat-form-field>
 
-      <button mat-flat-button type="submit" class="submit" [disabled]="store.loading()">
+      <button mat-flat-button type="submit" class="submit" [disabled]="store.loading() || store.locked()">
         @if (store.loading()) {
           <mat-spinner diameter="20" />
         } @else {

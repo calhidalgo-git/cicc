@@ -50,6 +50,25 @@ Todas las pantallas de lecciones y teoría lo necesitan, por eso va primero.
 
 **Terminado cuando:** con `admin`, la lección 1 de `bn-03-inicio-de-dia` muestra todas sus capturas (más de 100) y una lección con claves deja revelar y copiar una (para encontrarla, `GET /api/v1/search?q=secreto` devuelve las lecciones que tienen marcas `⟦secreto:N⟧`); con `alumno` las imágenes se ven y las claves aparecen bloqueadas.
 
+#### F4-01b. Correcciones a F4-01 (revisión del 2-12-2026)
+
+El commit `53b71c5` funciona y sus pruebas pasan, pero tiene tres problemas visibles. Corrígelos en un commit `Fase 4: F4-01b` antes de F4-02:
+
+1. **El CSS del componente no se aplica.** Angular limita el CSS de cada componente a su plantilla (en el build queda `.rich-content-secret-button[_ngcontent-%COMP%]`). Los botones de clave, el botón «Copiar», el fondo de carga y el aviso «Imagen no disponible» se crean por código, no llevan esa marca y salen sin estilo. En `rich-content.ts` pon `encapsulation: ViewEncapsulation.None` y prefija todas las reglas de `rich-content.css` con `.rich-content` para que no afecten al resto de la página.
+2. **La teoría perdió sus estilos.** `section-pending` usaba `<div class="rich-text">`, que tiene estilos globales en `src/styles.css` (encabezados, interlineado, código, tablas). El contenedor de `rich-content.html` solo tiene `class="rich-content"`. Ponle `class="rich-text rich-content"`.
+3. **Las imágenes anchas se salen de la pantalla.** Las capturas de las lecciones miden hasta unos 6 pulgadas y no hay límite de ancho. Agrega a `src/styles.css`:
+
+   ```css
+   .rich-text img {
+     max-width: 100%;
+     height: auto;
+   }
+   ```
+
+   Y para las tablas anchas en móvil, que se desplacen dentro de su contenedor en lugar de ensanchar la página (por ejemplo, `display: block; overflow-x: auto;` en `.rich-text table`).
+
+**Terminado cuando:** `npm run build` no falla; en el CSS compilado las reglas `.rich-content-…` ya no llevan `[_ngcontent-…]`; con `admin`, el botón «🔒 Ver dato protegido» se ve con fondo y borde, y una captura ancha no supera el ancho de la tarjeta a 390 px. Agrega al `spec` una prueba de que el contenedor tiene las clases `rich-text` y `rich-content`.
+
 ### F4-02. Login: mensaje de bloqueo
 
 `POST /api/v1/tokens` responde **429** después de 5 fallos (usuario e IP) durante 15 minutos, con `code: "TOO_MANY_REQUESTS"`, `details` igual a los minutos que faltan y `detail` ya traducido. Hoy el login muestra «Usuario o contraseña incorrectos» para todo. Muestra el `detail` del 429 y deshabilita el botón «Entrar» hasta que pasen esos minutos. 401 sigue con el mensaje actual.

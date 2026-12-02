@@ -16,7 +16,7 @@ public final class SectionPagePersistenceAssembler {
                 .map(block -> new SectionBlock(block.getId(), block.getTitle(), block.getBodyHtml(), block.getPosition()))
                 .toList();
         return SectionPage.reconstitute(entity.getId(), entity.getSlug(), entity.getTitle(), new SafeHtml(entity.getIntroHtml()),
-                entity.getIntro(), entity.getOrigin(), entity.getUpdatedByUserId(), entity.getUpdatedAt(), blocks);
+                entity.getIntro(), entity.getOrigin(), entity.getSourceHash(), entity.getUpdatedByUserId(), entity.getUpdatedAt(), blocks);
     }
 
     /**
@@ -28,6 +28,7 @@ public final class SectionPagePersistenceAssembler {
         entity.setIntroHtml(page.getIntroHtml().html());
         entity.setIntro(page.getIntro());
         entity.setOrigin(page.getOrigin());
+        entity.setSourceHash(page.getSourceHash());
         entity.setUpdatedByUserId(page.getUpdatedByUserId());
         entity.getBlocks().clear();
         for (var block : page.getBlocks()) {

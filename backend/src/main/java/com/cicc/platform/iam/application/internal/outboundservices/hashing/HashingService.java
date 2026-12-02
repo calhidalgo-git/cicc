@@ -21,4 +21,13 @@ public interface HashingService {
      */
     boolean matches(CharSequence rawPassword, String encodedPassword);
 
+    /**
+     * Whether a stored password should be encoded again, for example one migrated from Django.
+     *
+     * @param encodedPassword encoded password representation
+     * @return {@code true} to save it again with the current encoding
+     */
+    default boolean upgradeEncoding(String encodedPassword) {
+        return false;
+    }
 }

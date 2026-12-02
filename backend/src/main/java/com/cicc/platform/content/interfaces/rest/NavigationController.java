@@ -38,7 +38,7 @@ public class NavigationController {
             @RequestHeader(value = "Accept-Language", required = false) String acceptLanguage) {
         var authorities = authentication.getAuthorities().stream().map(GrantedAuthority::getAuthority).toList();
         var sections = Sections.visibleTo(authorities).stream()
-                .map(section -> new SectionResource(section.slug(), section.label(), section.icon()))
+                .map(section -> new SectionResource(section.slug(), section.label(), section.icon(), section.group(), section.parent()))
                 .toList();
         return ResponseEntity.ok(sections);
     }

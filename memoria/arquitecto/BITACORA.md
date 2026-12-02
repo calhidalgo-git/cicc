@@ -1456,3 +1456,28 @@ Hallazgos de `revision-codex-original-7.md` (Carlos aprobó corregir los 8):
 
 ### Preguntas para el arquitecto
 - La restauración reemplaza el contenido y se niega si hay avance o intentos. ¿Basta para el uso previsto (instalación nueva) o se quiere también fusionar con una base en uso?
+
+## Migración: menú, pendientes del backend y migración de datos (fuera del plan)
+- Fecha: 2026-12-02
+- Modelo / herramienta: Claude Opus 5.5 (Claude Code), a pedido de Rafael
+- Rama y pull request: `rafael`. Sin pull request.
+- Estado: En revisión
+
+### Qué se hizo
+- Menú: la navegación trae `group` y `parent`. «Conocimiento del área», sus temas y «Mapa de componentes» cuelgan de «Biblioteca» (pedido de Rafael). El frontend los dibuja debajo de Biblioteca y los pliega.
+- Mover una lección a otra ruta (`PUT /api/v1/lessons/{id}/learning-path`), con su avance. Las oficiales no se mueven.
+- `load_pages` en la API (archivos en `content/pages/`, Flyway V9 con `source_hash`) y `--cicc.generate-data-key=true`.
+- Fase 5: `manage.py export_migration` en Django y `--cicc.migrate.bundle` en la API. La API acepta el hash de Django y lo pasa a BCrypt en el primer inicio de sesión.
+- Corregido: la restauración del respaldo fallaba cuando un recurso abría una ruta (orden de inserción).
+- Integración continua: job `backend-java-postgres`, con la suite de la API sobre PostgreSQL 16.
+
+### Verificación
+- API: `mvnw -o verify` → `Tests run: 149, Failures: 0, Errors: 0, Skipped: 0` · `BUILD SUCCESS`.
+- Django, con `CICC_DEMO=1`: `manage.py check` → `System check identified no issues (0 silenced).`; `makemigrations --check --dry-run` → `No changes detected`; `manage.py test hub` → `Ran 228 tests` · `OK`; `ruff check .` → `All checks passed!`; `ruff format --check .` → `67 files already formatted`.
+- Frontend: `ng build` sin errores (`Initial total 324.53 kB`).
+- Ensayo de la fase 5 con la base demo: 14 de 14 conteos iguales; inicio de sesión con contraseña de Django, imágenes y claves comprobados (ver `migracion/MIGRACION-DE-DATOS.md`).
+- No se corrió contra PostgreSQL: el job nuevo no se ha ejecutado, y el PostgreSQL local pide una contraseña que no está en el repositorio.
+
+### Preguntas para el arquitecto
+- Contraseñas (pregunta 2 del plan): la API acepta el hash de Django. ¿Se mantiene así o cada persona restablece la suya?
+- Reubicar «Conocimiento del área» dentro de Biblioteca cambia el mapa de pantallas de `DISEÑO.md`. ¿Lo apruebas?

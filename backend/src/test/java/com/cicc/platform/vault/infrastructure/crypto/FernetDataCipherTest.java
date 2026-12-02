@@ -19,6 +19,16 @@ class FernetDataCipherTest {
     private static final byte[] IV = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
 
     @Test
+    void newKeysAreValidAndDifferent() {
+        var key = FernetDataCipher.newKey();
+        assertThat(key).hasSize(44).endsWith("=").doesNotContain("+").doesNotContain("/");
+        assertThat(FernetDataCipher.newKey()).isNotEqualTo(key);
+        var cipher = new FernetDataCipher(key);
+        var token = cipher.encrypt("dato".getBytes(StandardCharsets.UTF_8));
+        assertThat(new String(cipher.decrypt(token), StandardCharsets.UTF_8)).isEqualTo("dato");
+    }
+
+    @Test
     void decryptsTheTokenOfTheSpecification() {
         var cipher = new FernetDataCipher(KEY);
         assertThat(new String(cipher.decrypt(TOKEN.getBytes(StandardCharsets.US_ASCII)), StandardCharsets.UTF_8)).isEqualTo("hello");

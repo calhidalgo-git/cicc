@@ -9,6 +9,8 @@ export interface SectionResource extends BaseResource {
   slug: string;
   label: string;
   icon: string;
+  group: string;
+  parent: string | null;
 }
 
 export interface SectionPageResource {

@@ -268,3 +268,45 @@
     display: none;
   }
 }
+
+.nav-toggle {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 1.1rem;
+  line-height: 1;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.nav-toggle:hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.nav-toggle.open {
+  transform: rotate(90deg);
+}
+
+.nav-children {
+  margin-left: 1.1rem;
+  padding-left: 0.5rem;
+  border-left: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.nav-child {
+  font-size: 0.92em;
+}
+
+.collapsed .nav-toggle {
+  display: none;
+}
+
+.collapsed .nav-children {
+  margin-left: 0;
+  padding-left: 0;
+  border-left: 0;
+}

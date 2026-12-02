@@ -26,6 +26,7 @@ public class SectionPage extends AbstractDomainAggregateRoot<SectionPage> {
     private SafeHtml introHtml;
     private String intro;
     private PageOrigin origin;
+    private String sourceHash;
     private Long updatedByUserId;
     private Date updatedAt;
     private List<SectionBlock> blocks;
@@ -44,11 +45,13 @@ public class SectionPage extends AbstractDomainAggregateRoot<SectionPage> {
         page.introHtml = SafeHtml.empty();
         page.intro = "";
         page.origin = PageOrigin.EMPTY;
+        page.sourceHash = "";
         return page;
     }
 
     public static SectionPage reconstitute(Long id, String slug, String title, SafeHtml introHtml, String intro,
-                                           PageOrigin origin, Long updatedByUserId, Date updatedAt, List<SectionBlock> blocks) {
+                                           PageOrigin origin, String sourceHash, Long updatedByUserId, Date updatedAt,
+                                           List<SectionBlock> blocks) {
         var page = new SectionPage();
         page.id = id;
         page.slug = slug;
@@ -56,6 +59,7 @@ public class SectionPage extends AbstractDomainAggregateRoot<SectionPage> {
         page.introHtml = introHtml;
         page.intro = intro;
         page.origin = origin;
+        page.sourceHash = sourceHash == null ? "" : sourceHash;
         page.updatedByUserId = updatedByUserId;
         page.updatedAt = updatedAt;
         page.blocks = new ArrayList<>(blocks);
@@ -87,6 +91,49 @@ public class SectionPage extends AbstractDomainAggregateRoot<SectionPage> {
     /**
      * Whether there is no theory to show.
      */
+    /**
+     * Whether a file of theory should be loaded on this page, like load_pages in Django: a page
+     * edited by the Editor is kept unless {@code force}, and a file that did not change since the
+     * last load is not written again.
+     *
+     * @param hash SHA-256 of the file
+     * @param force true to replace also the edited pages
+     * @return true when the file should be loaded
+     */
+    public boolean acceptsFile(String hash, boolean force) {
+        if (force) {
+            return true;
+        }
+        if (origin == PageOrigin.ADMIN) {
+            return false;
+        }
+        return !(origin == PageOrigin.FILE && hash.equals(sourceHash));
+    }
+
+    /**
+     * Replaces the theory with the content of a file. The origin becomes FILE.
+     *
+     * @param title the title, or the name in the menu when the file has none
+     * @param introHtml the introduction
+     * @param blocks title and HTML of each block, in order
+     * @param hash SHA-256 of the file
+     * @return the page
+     */
+    public SectionPage loadFromFile(String title, String introHtml, List<String[]> blocks, String hash) {
+        this.title = title;
+        this.introHtml = new SafeHtml(introHtml);
+        this.intro = this.introHtml.text();
+        this.origin = PageOrigin.FILE;
+        this.sourceHash = hash;
+        this.updatedByUserId = null;
+        var newBlocks = new ArrayList<SectionBlock>();
+        for (int i = 0; i < blocks.size(); i++) {
+            newBlocks.add(new SectionBlock(null, blocks.get(i)[0], blocks.get(i)[1], i + 1));
+        }
+        this.blocks = newBlocks;
+        return this;
+    }
+
     public boolean isEmpty() {
         return introHtml.isEmpty() && blocks.isEmpty();
     }

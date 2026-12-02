@@ -32,6 +32,18 @@ public class FernetDataCipher implements DataCipher {
     private final String key;
     private final SecureRandom random = new SecureRandom();
 
+    /**
+     * A new key, like {@code Fernet.generate_key()} in Python and {@code generate_data_key} in
+     * Django: 32 random bytes (16 to sign and 16 to encrypt) in URL-safe base64.
+     *
+     * @return the key, ready for CICC_DATA_KEY
+     */
+    public static String newKey() {
+        var key = new byte[32];
+        new SecureRandom().nextBytes(key);
+        return Base64.getUrlEncoder().encodeToString(key);
+    }
+
     public FernetDataCipher(@Value("${cicc.data-key:}") String key) {
         this.key = key == null ? "" : key.strip();
     }

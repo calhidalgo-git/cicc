@@ -19,6 +19,7 @@ import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -56,6 +57,24 @@ public class ContentBackupRestorer {
 
     static final String AUDIT_TABLE = "audit_records";
 
+    /**
+     * Order to insert, parents before the tables that point to them. The file keeps the order of
+     * Django, where resources come before the paths they may open.
+     */
+    private static final List<String> DEPENDENCY_ORDER = List.of(
+            "learning_paths", "lessons", "resources", "resource_versions", "section_pages", "section_blocks",
+            "assessments", "questions", "progress_records", "attempts", "audit_records", "secrets", "private_assets");
+
+    /** The audit table: it is added to, never replaced. */
+    public static final String AUDIT = AUDIT_TABLE;
+
+    /**
+     * @return the content tables, parents first
+     */
+    public static List<String> contentTables() {
+        return CONTENT_TABLES;
+    }
+
     /** Username columns of the backup and the id column they become. */
     private static final Map<String, String> USERNAME_COLUMNS = Map.of(
             "username", "user_id",
@@ -79,38 +98,57 @@ public class ContentBackupRestorer {
      * @throws TargetNotEmptyException when the database already has progress or attempts
      */
     public Map<String, Integer> restore(InputStream content) {
-        var tables = readTables(content);
+        var tables = readTables(content, "cicc-content-backup", ContentBackupExporter.TABLES);
+        return replace(tables, ContentBackupExporter.TABLES, CONTENT_TABLES, () -> { });
+    }
+
+    /**
+     * Replaces the given tables with the rows of a backup or of a migration bundle, in one
+     * transaction. Only on a database without progress or attempts.
+     *
+     * @param tables rows per table, with people by username
+     * @param order tables to insert, parents first
+     * @param replaced tables whose current rows are deleted first, parents first
+     * @param beforeInsert runs inside the transaction before anything is deleted, for example to
+     *                     create the accounts of a migration
+     * @return rows inserted per table
+     */
+    public Map<String, Integer> replace(Map<String, List<Map<String, Object>>> tables, List<String> order,
+                                        List<String> replaced, Runnable beforeInsert) {
         for (var table : PERSON_TABLES) {
             var count = jdbcTemplate.queryForObject("select count(*) from " + table, Integer.class);
             if (count != null && count > 0) {
                 throw new TargetNotEmptyException();
             }
         }
-        var userIds = new HashMap<String, Long>();
-        jdbcTemplate.query("select id, username from users", row -> {
-            userIds.put(row.getString("username"), row.getLong("id"));
-        });
-        var missing = new TreeSet<String>();
-        for (var table : PERSON_TABLES) {
-            for (var row : tables.get(table)) {
-                var username = row.get("username");
-                if (username == null || !userIds.containsKey(username.toString())) {
-                    missing.add(String.valueOf(username));
-                }
-            }
-        }
-        if (!missing.isEmpty()) {
-            throw new InvalidBackupException("Faltan estas cuentas, créalas antes de restaurar: " + String.join(", ", missing));
-        }
+        var insertOrder = byDependency(order);
+        var deleteOrder = byDependency(replaced).reversed();
         try {
             return transactionTemplate.execute(status -> {
-                for (var table : CONTENT_TABLES.reversed()) {
+                beforeInsert.run();
+                var userIds = new HashMap<String, Long>();
+                jdbcTemplate.query("select id, username from users", row -> {
+                    userIds.put(row.getString("username"), row.getLong("id"));
+                });
+                var missing = new TreeSet<String>();
+                for (var table : PERSON_TABLES) {
+                    for (var row : tables.getOrDefault(table, List.of())) {
+                        var username = row.get("username");
+                        if (username == null || !userIds.containsKey(username.toString())) {
+                            missing.add(String.valueOf(username));
+                        }
+                    }
+                }
+                if (!missing.isEmpty()) {
+                    throw new InvalidBackupException("Faltan estas cuentas, créalas antes de restaurar: " + String.join(", ", missing));
+                }
+                for (var table : deleteOrder) {
                     jdbcTemplate.update("delete from " + table);
                 }
                 var restored = new LinkedHashMap<String, Integer>();
-                for (var table : ContentBackupExporter.TABLES) {
+                for (var table : insertOrder) {
                     var keepIds = !AUDIT_TABLE.equals(table);
-                    restored.put(table, insertRows(table, tables.get(table), userIds, keepIds));
+                    restored.put(table, insertRows(table, tables.getOrDefault(table, List.of()), userIds, keepIds));
                     if (keepIds) {
                         restartIdentity(table);
                     }
@@ -123,21 +161,60 @@ public class ContentBackupRestorer {
         }
     }
 
-    private Map<String, List<Map<String, Object>>> readTables(InputStream content) {
-        Map<String, Object> backup;
+    private static List<String> byDependency(List<String> tables) {
+        return tables.stream()
+                .sorted(Comparator.comparingInt(table -> {
+                    var index = DEPENDENCY_ORDER.indexOf(table);
+                    return index < 0 ? DEPENDENCY_ORDER.size() : index;
+                }))
+                .toList();
+    }
+
+    /**
+     * Reads and checks a JSON file with {@code format}, {@code version} 1 and {@code tables}.
+     *
+     * @param content the JSON
+     * @param format the expected format
+     * @param names the tables it must have
+     * @return rows per table, with lower-case column names
+     */
+    public Map<String, List<Map<String, Object>>> readTables(InputStream content, String format, List<String> names) {
+        return tablesOf(readJson(content), format, names);
+    }
+
+    /**
+     * Reads a JSON object.
+     *
+     * @param content the JSON
+     * @return the object
+     */
+    public Map<String, Object> readJson(InputStream content) {
         try {
-            backup = jsonMapper.readValue(content, Map.class);
+            return jsonMapper.readValue(content, Map.class);
         } catch (JacksonException e) {
             throw new InvalidBackupException("El archivo no es un JSON válido.");
         }
-        if (!"cicc-content-backup".equals(backup.get("format")) || !Integer.valueOf(1).equals(backup.get("version"))) {
-            throw new InvalidBackupException("El archivo no es un respaldo de contenido de CICC (formato cicc-content-backup, versión 1).");
+    }
+
+    /**
+     * The tables of an object already read, after checking its format.
+     *
+     * @param backup the object
+     * @param format the expected format
+     * @param names the tables it must have
+     * @return rows per table, with lower-case column names
+     */
+    public Map<String, List<Map<String, Object>>> tablesOf(Map<String, Object> backup, String format, List<String> names) {
+        if (!format.equals(backup.get("format")) || !Integer.valueOf(1).equals(backup.get("version"))) {
+            throw new InvalidBackupException(
+                    "El archivo no es un %s de CICC (formato %s, versión 1).".formatted(
+                            "cicc-content-backup".equals(format) ? "respaldo de contenido" : "paquete de migración", format));
         }
         if (!(backup.get("tables") instanceof Map<?, ?> rawTables)) {
             throw new InvalidBackupException("Al respaldo le falta «tables».");
         }
         var tables = new LinkedHashMap<String, List<Map<String, Object>>>();
-        for (var table : ContentBackupExporter.TABLES) {
+        for (var table : names) {
             if (!(rawTables.get(table) instanceof List<?> rows)) {
                 throw new InvalidBackupException("Al respaldo le falta la tabla " + table + ".");
             }

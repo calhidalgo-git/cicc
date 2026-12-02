@@ -12,31 +12,18 @@ import { IamStore } from '../../../../iam/application/iam.store';
 import { ContentStore } from '../../../../content/application/content.store';
 import { Section } from '../../../../content/domain/model/section.entity';
 
-interface NavigationGroup {
-  key: string;
-  sections: Section[];
+interface NavigationEntry {
+  section: Section;
+  children: Section[];
 }
 
-const GROUPS: Record<string, string> = {
-  dashboard: 'start',
-  search: 'start',
-  library: 'learn',
-  videos: 'learn',
-  links: 'learn',
-  paths: 'learn',
-  lessons: 'learn',
-  assessments: 'evaluate',
-  results: 'evaluate',
-  questions: 'evaluate',
-  reports: 'manage',
-  users: 'manage',
-  roles: 'manage',
-  settings: 'manage',
-  audit: 'manage',
-  backups: 'manage',
-};
+interface NavigationGroup {
+  key: string;
+  entries: NavigationEntry[];
+}
 
-const GROUP_ORDER = ['start', 'learn', 'knowledge', 'evaluate', 'manage'];
+/** The API says the block of each entry and the entry it hangs from (the knowledge hangs from the library). */
+const GROUP_ORDER = ['start', 'learn', 'evaluate', 'manage'];
 
 @Component({
   selector: 'app-layout',
@@ -62,19 +49,35 @@ export class Layout {
   #router = inject(Router);
   readonly collapsed = signal(localStorage.getItem('cicc.sidebar') === 'collapsed');
   readonly mobileOpen = signal(false);
+  readonly expanded = signal<Set<string>>(new Set(JSON.parse(localStorage.getItem('cicc.nav.expanded') ?? '[]')));
   query = '';
 
   readonly groups = computed<NavigationGroup[]>(() => {
-    const grouped = new Map<string, Section[]>();
-    for (const section of this.contentStore.sections()) {
-      const key = GROUPS[section.slug] ?? 'knowledge';
-      grouped.set(key, [...(grouped.get(key) ?? []), section]);
+    const sections = this.contentStore.sections();
+    const slugs = new Set(sections.map((section) => section.slug));
+    const grouped = new Map<string, NavigationEntry[]>();
+    for (const section of sections) {
+      if (section.parent && slugs.has(section.parent)) continue;
+      const entry = { section, children: sections.filter((child) => child.parent === section.slug) };
+      grouped.set(section.group, [...(grouped.get(section.group) ?? []), entry]);
     }
-    return GROUP_ORDER.filter((key) => grouped.has(key)).map((key) => ({
-      key,
-      sections: grouped.get(key)!,
-    }));
+    return GROUP_ORDER.filter((key) => grouped.has(key)).map((key) => ({ key, entries: grouped.get(key)! }));
   });
+
+  isExpanded(entry: NavigationEntry): boolean {
+    const url = this.#router.url.split('?')[0];
+    return this.expanded().has(entry.section.slug) || entry.children.some((child) => url === '/' + child.slug);
+  }
+
+  toggleChildren(slug: string, event: Event): void {
+    event.preventDefault();
+    event.stopPropagation();
+    const next = new Set(this.expanded());
+    if (next.has(slug)) next.delete(slug);
+    else next.add(slug);
+    this.expanded.set(next);
+    localStorage.setItem('cicc.nav.expanded', JSON.stringify([...next]));
+  }
 
   toggleSidebar(): void {
     if (window.matchMedia('(max-width: 900px)').matches) {

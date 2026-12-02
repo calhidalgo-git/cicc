@@ -23,7 +23,7 @@ import java.util.Map;
 @Component
 public class ContentBackupExporter {
     /** Same order as BACKUP_MODELS in hub/views/management.py. */
-    static final List<String> TABLES = List.of(
+    public static final List<String> TABLES = List.of(
             "resources", "resource_versions", "learning_paths", "lessons", "section_pages", "section_blocks",
             "assessments", "questions", "progress_records", "attempts", "audit_records");
 

@@ -14,6 +14,8 @@ export class SectionAssembler implements BaseAssembler<Section, SectionResource,
       slug: resource.slug,
       label: resource.label,
       icon: resource.icon,
+      group: resource.group,
+      parent: resource.parent,
     });
   }
 
@@ -23,6 +25,8 @@ export class SectionAssembler implements BaseAssembler<Section, SectionResource,
       slug: entity.slug,
       label: entity.label,
       icon: entity.icon,
+      group: entity.group,
+      parent: entity.parent,
     } as SectionResource;
   }
 

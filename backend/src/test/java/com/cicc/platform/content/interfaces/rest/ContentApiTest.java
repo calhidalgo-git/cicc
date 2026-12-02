@@ -32,13 +32,20 @@ class ContentApiTest {
     private MockMvc mockMvc;
 
     @Test
-    void theMenuHasTheSame26SectionsAsDjangoInTheSameOrder() {
+    void theMenuHasThe26SectionsOfDjangoWithTheKnowledgeInsideTheLibrary() {
         assertThat(Sections.all()).hasSize(26);
         assertThat(Sections.all().get(0).slug()).isEqualTo("dashboard");
-        assertThat(Sections.all().get(1).slug()).isEqualTo("knowledge");
-        assertThat(Sections.all().get(11).slug()).isEqualTo("search");
-        assertThat(Sections.all().get(12).slug()).isEqualTo("library");
+        assertThat(Sections.all().get(1).slug()).isEqualTo("search");
+        assertThat(Sections.all().get(2).slug()).isEqualTo("library");
+        assertThat(Sections.all().get(3).slug()).isEqualTo("knowledge");
+        assertThat(Sections.all().get(12).slug()).isEqualTo("components");
         assertThat(Sections.all().get(25).slug()).isEqualTo("backups");
+        assertThat(Sections.all().stream().filter(section -> "library".equals(section.parent())))
+                .extracting(section -> section.slug())
+                .containsExactly("knowledge", "environment", "mainframe", "distributed", "lifecycle", "tools",
+                        "procedures", "incidents", "glossary", "components");
+        assertThat(Sections.all()).allSatisfy(section ->
+                assertThat(section.group()).isIn("start", "learn", "evaluate", "manage"));
     }
 
     @Test

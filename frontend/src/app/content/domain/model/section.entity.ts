@@ -5,12 +5,23 @@ export class Section implements BaseEntity {
   #slug: string;
   #label: string;
   #icon: string;
+  #group: string;
+  #parent: string | null;
 
-  constructor(section: { id: number; slug: string; label: string; icon: string }) {
+  constructor(section: {
+    id: number;
+    slug: string;
+    label: string;
+    icon: string;
+    group?: string;
+    parent?: string | null;
+  }) {
     this.#id = section.id;
     this.#slug = section.slug;
     this.#label = section.label;
     this.#icon = section.icon;
+    this.#group = section.group ?? 'learn';
+    this.#parent = section.parent ?? null;
   }
 
   get id(): number {
@@ -43,5 +54,21 @@ export class Section implements BaseEntity {
 
   set icon(value: string) {
     this.#icon = value;
+  }
+
+  get group(): string {
+    return this.#group;
+  }
+
+  set group(value: string) {
+    this.#group = value;
+  }
+
+  get parent(): string | null {
+    return this.#parent;
+  }
+
+  set parent(value: string | null) {
+    this.#parent = value;
   }
 }

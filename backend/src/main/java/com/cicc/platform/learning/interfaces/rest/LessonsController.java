@@ -7,6 +7,7 @@ import com.cicc.platform.learning.application.queryservices.LearningPathQuerySer
 import com.cicc.platform.learning.application.queryservices.LessonQueryService;
 import com.cicc.platform.learning.application.queryservices.ProgressQueryService;
 import com.cicc.platform.learning.domain.model.aggregates.LearningPath;
+import com.cicc.platform.learning.domain.model.commands.MoveLessonCommand;
 import com.cicc.platform.learning.domain.model.commands.CompleteLessonCommand;
 import com.cicc.platform.learning.domain.model.queries.GetAllLearningPathsQuery;
 import com.cicc.platform.learning.domain.model.queries.GetAllLessonsQuery;
@@ -15,6 +16,7 @@ import com.cicc.platform.learning.domain.model.valueobjects.LessonId;
 import com.cicc.platform.learning.interfaces.rest.resources.LessonCompletionResource;
 import com.cicc.platform.learning.interfaces.rest.resources.LessonListItemResource;
 import com.cicc.platform.learning.interfaces.rest.resources.LessonResource;
+import com.cicc.platform.learning.interfaces.rest.resources.MoveLessonResource;
 import com.cicc.platform.learning.interfaces.rest.resources.UpdateLessonResource;
 import com.cicc.platform.learning.interfaces.rest.transform.LessonCommandFromResourceAssembler;
 import com.cicc.platform.learning.interfaces.rest.transform.LessonResourceFromEntityAssembler;
@@ -111,6 +113,30 @@ public class LessonsController {
         var result = lessonCommandService.handle(LessonCommandFromResourceAssembler.toCommandFromResource(lessonId, resource));
         return ResponseEntityAssembler.toResponseEntityFromResult(result,
                 LessonResourceFromEntityAssembler::toResourceFromEntity, HttpStatus.OK);
+    }
+
+    @PutMapping(value = "/{lessonId}/learning-path", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasAuthority('change_lesson')")
+    @Operation(summary = "Move lesson to another path",
+            description = "The progress of the people goes with the lesson. An official lesson stays in its course. Requires change_lesson.",
+            security = @SecurityRequirement(name = "bearerAuth"))
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Lesson moved",
+                    content = @Content(schema = @Schema(implementation = LessonResource.class))),
+            @ApiResponse(responseCode = "400", description = "Invalid input data"),
+            @ApiResponse(responseCode = "403", description = "Forbidden - change_lesson permission required"),
+            @ApiResponse(responseCode = "404", description = "Lesson or path not found"),
+            @ApiResponse(responseCode = "409", description = "Position already used in the destination path"),
+            @ApiResponse(responseCode = "422", description = "Official lessons stay in their course")
+    })
+    public ResponseEntity<?> moveLesson(
+            @PathVariable @Parameter(description = "Lesson id", example = "12", required = true) Long lessonId,
+            @RequestBody MoveLessonResource resource
+    ) {
+        var command = new MoveLessonCommand(
+                lessonId, resource.learningPathId(), resource.position() == null ? 0 : resource.position());
+        return ResponseEntityAssembler.toResponseEntityFromResult(
+                lessonCommandService.handle(command), LessonResourceFromEntityAssembler::toResourceFromEntity, HttpStatus.OK);
     }
 
     @PostMapping("/{lessonId}/completions")

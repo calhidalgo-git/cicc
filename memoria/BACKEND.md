@@ -115,9 +115,10 @@ Al arrancar se crean los tres cursos oficiales que falten, con sus lecciones, de
 | `POST /api/v1/learning-paths/{id}/lessons` | `add_lesson` | 201; 404; 409 si la posición está ocupada |
 | `GET /api/v1/lessons` | Cualquier usuario autenticado | 200: todas las lecciones, con lo completado por quien consulta |
 | `PUT /api/v1/lessons/{id}` | `change_lesson` | 200; 404; 409 |
+| `PUT /api/v1/lessons/{id}/learning-path` con `{learningPathId, position}` | `change_lesson` | 200: la lección pasa a otra ruta con su avance; 404 si no existe la lección o la ruta; 409 si la posición está ocupada; 422 si es una lección oficial, que siempre se queda en su curso |
 | `POST /api/v1/lessons/{id}/completions` | Cualquier usuario autenticado | 200 (repetirlo no cambia nada); 404 |
 
-Lo que Django hace y aquí todavía no: las redirecciones `/qa/...` (D7) son del frontend, y mover una lección a otra ruta no está soportado. `mark_intact_lessons` no hace falta, porque la migración de datos de la fase 5 trae la marca oficial.
+Lo que Django hace y aquí no: las redirecciones `/qa/...` (D7) son del frontend. `mark_intact_lessons` no hace falta, porque la migración de datos de la fase 5 trae la marca oficial.
 
 ### Importar la documentación del área (aula virtual)
 
@@ -169,7 +170,7 @@ El vínculo automático de los recursos históricos con su curso (`link_legacy_r
 
 ## content: menú y teoría de cada sección
 
-- El menú son las mismas 26 secciones de `NAV` en Django, en el mismo orden. Las secciones con permiso (`GATES`) son: `questions` (`change_question`), `reports` (`view_reports`), `users`, `roles` y `settings` (`manage_users`, que reemplaza a `auth.view_user`, `auth.view_group` y `auth.change_group`), `audit` (`view_audit`) y `backups` (`export_backup`). Un participante ve 19.
+- El menú son las mismas 26 secciones de `NAV` en Django. Cada una trae `group` (`start`, `learn`, `evaluate` o `manage`) y `parent`. «Conocimiento del área», sus ocho temas y «Mapa de componentes» cuelgan de «Biblioteca» (`parent: "library"`) y van justo después de ella, como pidió Rafael el 2-12-2026. El frontend los dibuja debajo de Biblioteca y los pliega. Las secciones con permiso (`GATES`) son: `questions` (`change_question`), `reports` (`view_reports`), `users`, `roles` y `settings` (`manage_users`, que reemplaza a `auth.view_user`, `auth.view_group` y `auth.change_group`), `audit` (`view_audit`) y `backups` (`export_backup`). Un participante ve 19.
 - Al arrancar se crea una página de teoría vacía por cada sección que no la tenga (`ensure_pages`). El Editor la escribe con `change_sectionpage`: título, introducción y bloques, todo en HTML saneado. Guardar reemplaza los bloques y deja el origen en `ADMIN`.
 
 | Método y ruta | Quién | Respuestas |
@@ -178,7 +179,7 @@ El vínculo automático de los recursos históricos con su curso (`link_legacy_r
 | `GET /api/v1/section-pages/{slug}` | Quien puede abrir esa sección | 200 con `empty` si no hay teoría; 403 si su rol no la abre; 404 si no es una sección del menú |
 | `PUT /api/v1/section-pages/{slug}` | `change_sectionpage` | 200; 400 si falta el título o un bloque no tiene título; 404 |
 
-Todavía no se porta la carga desde archivos de `hub/content/pages/` (`load_pages`): en el repositorio no hay ninguno, y la teoría se escribe desde la API.
+La teoría también se carga desde archivos, como `load_pages`: al arrancar se leen `src/main/resources/content/pages/<sección>.md` o `.html`, con el formato de `memoria/contenido/README.md`. Una página editada por el Editor no se toca, salvo con `--cicc.pages.force=true`, y un archivo que no cambió no se vuelve a escribir (Flyway V9 agrega `source_hash`). Hoy esa carpeta no tiene archivos, igual que en Django.
 
 ## assessment: evaluaciones, banco de preguntas, intentos y Excel
 
@@ -225,7 +226,9 @@ Las claves y las imágenes que `import_docs` sacó de la documentación del áre
 | `POST /api/v1/secrets/{id}/revelations` | `view_secret` | 200 `{value}`; 403; 404; 500 si falta la clave o no es la que cifró el dato |
 | `GET /api/v1/private-assets/{sha256}` | Cualquier usuario autenticado | 200 con el contenido descifrado; 404 |
 
-La documentación del área se importa con la API (ver «Importar la documentación del área» en learning). Todavía no se portó `generate_data_key`: la clave se genera con Django una sola vez, y la migración de datos copia lo cifrado tal cual.
+La documentación del área se importa con la API (ver «Importar la documentación del área» en learning).
+
+Para una instalación nueva, `--cicc.generate-data-key=true` imprime una `CICC_DATA_KEY` nueva y cierra la aplicación, como `generate_data_key --print`. Nunca cambia la clave en uso: si ya hay una, avisa que no se reemplace. Si el servidor ya tiene datos de Django, usa la misma clave de su `.env`.
 
 ## overview: búsqueda global, dashboard y respaldo
 
@@ -248,8 +251,19 @@ Restaurar el JSON:
 - La auditoría del respaldo se agrega a la que ya hay, con ids nuevos. Los contadores de id siguen después de lo restaurado.
 - Los adjuntos de las versiones no vienen en el respaldo: copia `private_storage/` aparte. Tampoco vienen los datos protegidos (`secrets`, `private_assets`), así que las marcas `⟦secreto:N⟧` y las imágenes de las lecciones importadas necesitan la base o la importación de origen.
 
-## Pendiente del backend (después de la fase 2)
+## Migración de datos desde Django (fase 5)
 
-- `load_pages` (teoría desde archivos) y `generate_data_key`.
-- Mover una lección a otra ruta.
-- Probar todo contra PostgreSQL y en la integración continua de GitHub.
+Detalle y pasos en `migracion/MIGRACION-DE-DATOS.md`. En resumen: `manage.py export_migration <carpeta>` en Django y `--cicc.migrate.bundle=<carpeta>` en la API, sobre una base nueva y con la misma `CICC_DATA_KEY`.
+
+Las contraseñas de Django (`pbkdf2_sha256$…`) sirven en la API, y en el primer inicio de sesión correcto se vuelven a guardar con BCrypt. Esto deja abierta la pregunta 2 del plan: si Carlos prefiere que cada persona restablezca su contraseña, basta con no copiar el hash.
+
+## Integración continua
+
+- `backend-java`: la suite sobre H2.
+- `backend-java-postgres`: la misma suite sobre PostgreSQL 16, con `SPRING_DATASOURCE_*` apuntando al servicio del job. `BackupRestoreApiTest` y `DjangoBundleImportTest` usan su propia H2 a propósito, porque reemplazan el contenido.
+
+## Pendiente del backend
+
+- Correr la suite contra PostgreSQL. El job de la integración continua está listo, pero todavía no se ejecutó, y en esta máquina el PostgreSQL 17 instalado pide una contraseña que no está en el repositorio.
+- Las respuestas de Carlos (sección 6 del plan), sobre todo la 2 (contraseñas) y la 3 (Java 25 en el servidor).
+- Fase 6: el corte.

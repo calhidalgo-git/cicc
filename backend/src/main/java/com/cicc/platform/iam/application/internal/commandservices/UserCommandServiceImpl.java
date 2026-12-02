@@ -93,6 +93,10 @@ public class UserCommandServiceImpl implements UserCommandService {
         if (failure.isPresent()) {
             loginFailureRepository.deleteByUsernameAndClientAddress(username, clientAddress);
         }
+        if (hashingService.upgradeEncoding(user.get().getPassword())) {
+            // A password migrated from Django is saved again with BCrypt.
+            userRepository.save(user.get().changePassword(hashingService.encode(command.password())));
+        }
         var token = tokenService.generateToken(user.get().getUsername());
         return Result.success(ImmutablePair.of(user.get(), token));
     }

@@ -32,6 +32,9 @@ public class SectionPagePersistenceEntity extends AuditableAbstractPersistenceEn
     @Column(name = "origin", nullable = false, length = 10)
     private PageOrigin origin;
 
+    @Column(name = "source_hash", nullable = false, length = 64)
+    private String sourceHash = "";
+
     @Column(name = "updated_by_user_id")
     private Long updatedByUserId;
 

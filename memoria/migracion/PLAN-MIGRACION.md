@@ -88,13 +88,13 @@ Cada fase es una o varias tareas con su propio archivo en `memoria/arquitecto/ta
 | 2 | Migrar los contextos `library`, `learning`, `content`, `assessment`, `vault` y `audit`, uno por tarea | Cada endpoint tiene pruebas y cubre lo que hacía la vista Django | En revisión (30-11-2026), ver `BACKEND.md` |
 | 3 | Crear el proyecto Angular y el sistema de diseño nuevo | Login, menú y dashboard funcionando contra la API | En revisión (30-11-2026), ver `FRONTEND.md` |
 | 4 | Migrar las pantallas, una sección por tarea | Cada pantalla de `DISEÑO.md` existe en Angular | Pendiente |
-| 5 | Script de migración de datos y ensayo con una copia de la base | Mismos conteos de usuarios, progreso, intentos y auditoría en ambas bases | Pendiente |
+| 5 | Script de migración de datos y ensayo con una copia de la base | Mismos conteos de usuarios, progreso, intentos y auditoría en ambas bases | En revisión (2-12-2026): ensayo con la base demo, 14 de 14 conteos iguales, ver `MIGRACION-DE-DATOS.md` |
 | 6 | Corte: despliegue nuevo, borrar `backend/legacy-django/` y poner al día la documentación | La app nueva reemplaza a la anterior en el servidor interno | Pendiente |
 
 ### Pendiente de la fase 1
 
 - **Bloqueo de login (reemplazo de D14):** hecho el 2-12-2026. 5 fallos por usuario e IP bloquean 15 minutos (ver `BACKEND.md`).
-- **Contraseñas de Django:** depende de la pregunta 2 de la sección 6.
+- **Contraseñas de Django:** la API ya acepta el hash de Django y lo pasa a BCrypt al entrar (2-12-2026). Si Carlos elige que cada persona la restablezca (pregunta 2), solo cambia la migración.
 - **Activar y desactivar cuentas:** hecho el 2-12-2026 con `PUT /api/v1/users/{id}/activation`.
 
 ## 6. Preguntas para Carlos

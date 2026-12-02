@@ -88,6 +88,23 @@ public class Lesson extends AbstractDomainAggregateRoot<Lesson> {
      *
      * @return true when it has an official mark
      */
+    /**
+     * Moves the lesson to another path. An official lesson never leaves its course, because the
+     * seeding of the official courses would create it again there.
+     *
+     * @param learningPathId the destination path
+     * @param position the position there
+     * @return the lesson in its new path
+     */
+    public Lesson moveTo(LearningPathId learningPathId, int position) {
+        if (isOfficial()) {
+            throw new IllegalStateException("An official lesson stays in its course");
+        }
+        this.learningPathId = learningPathId;
+        this.position = position;
+        return this;
+    }
+
     public boolean isOfficial() {
         return officialKey != null;
     }

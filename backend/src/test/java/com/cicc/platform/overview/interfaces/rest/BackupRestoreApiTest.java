@@ -89,6 +89,15 @@ class BackupRestoreApiTest {
         mockMvc.perform(post("/api/v1/attempts/%d/submissions".formatted(attemptId)).header("Authorization", bearer(participant)))
                 .andExpect(status().isOk());
 
+        // A resource that opens a path: in the file resources come before the paths.
+        var pathId = jdbcTemplate.queryForObject("select id from learning_paths where slug = 'fundamentos-qa'", Long.class);
+        mockMvc.perform(post("/api/v1/resources")
+                        .header("Authorization", bearer(tokenFor(mockMvc, "ROLE_EDITOR")))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"title\": \"Abre el curso\", \"area\": \"Transversal\", \"description\": \"x\", \"learningPathId\": %d}"
+                                .formatted(pathId)))
+                .andExpect(status().isCreated());
+
         var backup = mockMvc.perform(post("/api/v1/backups").header("Authorization", bearer(admin)))
                 .andReturn().getResponse().getContentAsByteArray();
         var lessonsInBackup = count("select count(*) from lessons");
@@ -117,6 +126,7 @@ class BackupRestoreApiTest {
         assertThat(jdbcTemplate.queryForObject("select title from lessons where id = ?", String.class, lessonId))
                 .isNotEqualTo("Cambiado después del respaldo");
         assertThat(count("select count(*) from questions where assessment_id = ?", examId)).isEqualTo(1);
+        assertThat(count("select count(*) from resources where learning_path_id = ?", pathId)).isEqualTo(1);
         // The audit of the backup is added to the one there was, plus the restore itself.
         assertThat(count("select count(*) from audit_records")).isGreaterThan(auditBefore);
         assertThat(count("select count(*) from audit_records where action like 'Restauración respaldo de contenido: %'")).isEqualTo(1);

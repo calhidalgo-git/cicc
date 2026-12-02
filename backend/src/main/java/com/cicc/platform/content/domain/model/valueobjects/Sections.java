@@ -6,7 +6,8 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * The menu of CICC: NAV and GATES of hub/permissions.py, in the same order. The Django gates on
+ * The menu of CICC: the 26 entries of NAV and the GATES of hub/permissions.py. The knowledge of the
+ * area and the map of components hang from the library, so they come right after it. The Django gates on
  * users, groups and settings (auth.view_user, auth.view_group, auth.change_group) become
  * manage_users, the permission of the administrator in the new API.
  */
@@ -24,7 +25,10 @@ public final class Sections {
 
     static {
         var items = new ArrayList<Section>();
-        items.add(section("dashboard", "Vista general", "◈"));
+        items.add(section("dashboard", "Vista general", "◈", "start", null));
+        items.add(section("search", "Búsqueda global", "⌕", "start", null));
+        items.add(section("library", "Biblioteca", "▤", "learn", null));
+        // The knowledge of the area hangs from the library (decided by Rafael on 2-12-2026).
         for (var module : new String[][]{
                 {"knowledge", "Conocimiento del área"},
                 {"environment", "Ambiente de certificación"},
@@ -35,32 +39,30 @@ public final class Sections {
                 {"procedures", "Procedimientos de certificación"},
                 {"incidents", "Incidentes y soluciones"},
                 {"glossary", "Glosario"}}) {
-            items.add(section(module[0], module[1], "▤"));
+            items.add(section(module[0], module[1], "▤", "learn", "library"));
         }
-        items.add(section("components", "Mapa de componentes", "⌘"));
-        items.add(section("search", "Búsqueda global", "⌕"));
-        items.add(section("library", "Biblioteca", "▤"));
-        items.add(section("videos", "Videoteca", "▷"));
-        items.add(section("links", "Enlaces útiles", "↗"));
-        items.add(section("paths", "Rutas de aprendizaje", "⌘"));
-        items.add(section("lessons", "Mis lecciones", "▧"));
-        items.add(section("assessments", "Evaluaciones", "◇"));
-        items.add(section("results", "Mis resultados", "✓"));
-        items.add(section("questions", "Banco de preguntas", "⊞"));
-        items.add(section("reports", "Reportes", "▥"));
-        items.add(section("users", "Usuarios", "♧"));
-        items.add(section("roles", "Roles y permisos", "⚿"));
-        items.add(section("settings", "Configuración", "⚙"));
-        items.add(section("audit", "Auditoría", "≡"));
-        items.add(section("backups", "Respaldos", "↺"));
+        items.add(section("components", "Mapa de componentes", "⌘", "learn", "library"));
+        items.add(section("videos", "Videoteca", "▷", "learn", null));
+        items.add(section("links", "Enlaces útiles", "↗", "learn", null));
+        items.add(section("paths", "Rutas de aprendizaje", "⌘", "learn", null));
+        items.add(section("lessons", "Mis lecciones", "▧", "learn", null));
+        items.add(section("assessments", "Evaluaciones", "◇", "evaluate", null));
+        items.add(section("results", "Mis resultados", "✓", "evaluate", null));
+        items.add(section("questions", "Banco de preguntas", "⊞", "evaluate", null));
+        items.add(section("reports", "Reportes", "▥", "manage", null));
+        items.add(section("users", "Usuarios", "♧", "manage", null));
+        items.add(section("roles", "Roles y permisos", "⚿", "manage", null));
+        items.add(section("settings", "Configuración", "⚙", "manage", null));
+        items.add(section("audit", "Auditoría", "≡", "manage", null));
+        items.add(section("backups", "Respaldos", "↺", "manage", null));
         ALL = List.copyOf(items);
     }
 
     private Sections() {
     }
 
-    private static Section section(String slug, String label, String icon) {
-        return new Section(slug, label, icon, GATES.get(slug));
+    private static Section section(String slug, String label, String icon, String group, String parent) {
+        return new Section(slug, label, icon, GATES.get(slug), group, parent);
     }
 
     public static List<Section> all() {

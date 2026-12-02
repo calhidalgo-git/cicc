@@ -10,6 +10,9 @@ import com.cicc.platform.shared.application.result.ApplicationError;
 import com.cicc.platform.shared.application.result.Result;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import com.cicc.platform.content.domain.model.commands.LoadSectionPagesCommand;
+import com.cicc.platform.content.domain.model.valueobjects.PageOrigin;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Slf4j
@@ -45,5 +48,32 @@ public class SectionPageCommandServiceImpl implements SectionPageCommandService 
             }
         }
         return created;
+    }
+
+    @Override
+    @Transactional
+    public LoadSummary handle(LoadSectionPagesCommand command) {
+        handle(new SeedSectionPagesCommand());
+        int loaded = 0;
+        var kept = new java.util.ArrayList<String>();
+        var unknown = new java.util.ArrayList<String>();
+        for (var file : command.files()) {
+            var section = Sections.bySlug(file.slug());
+            if (section.isEmpty()) {
+                unknown.add(file.fileName());
+                continue;
+            }
+            var page = sectionPageRepository.findBySlug(file.slug()).orElseThrow();
+            if (!page.acceptsFile(file.hash(), command.force())) {
+                if (page.getOrigin() == PageOrigin.ADMIN) {
+                    kept.add(file.slug());
+                }
+                continue;
+            }
+            var title = file.title().isBlank() ? section.get().label() : file.title();
+            sectionPageRepository.save(page.loadFromFile(title, file.introHtml(), file.blocks(), file.hash()));
+            loaded++;
+        }
+        return new LoadSummary(loaded, kept, unknown);
     }
 }

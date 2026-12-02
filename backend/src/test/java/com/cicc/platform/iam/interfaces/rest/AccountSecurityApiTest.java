@@ -195,4 +195,17 @@ class AccountSecurityApiTest {
         setActive(adminToken, userId, "{}").andExpect(status().isBadRequest());
         setActive(adminToken, 999999, "{\"active\": false}").andExpect(status().isNotFound());
     }
+
+    @Test
+    void passwordMigratedFromDjangoWorksAndIsSavedAgainWithBCrypt() throws Exception {
+        createUser(signIn("admin", ADMIN_PASSWORD), "migrada.uno");
+        // pbkdf2_sha256 of "Migrada2026!" with salt "salfijo123" and 1000 iterations, as Django stores it.
+        jdbcTemplate.update("update users set password = ? where username = ?",
+                "pbkdf2_sha256$1000$salfijo123$jMfx3ufxgikAaNJ3efK4G9aSV44rFzIfsFDqU5J+1rk=", "migrada.uno");
+        attempt("migrada.uno", "otra-clave-1", "10.6.0.1").andExpect(status().isUnauthorized());
+        signIn("migrada.uno", "Migrada2026!");
+        assertThat(jdbcTemplate.queryForObject("select password from users where username = ?", String.class, "migrada.uno"))
+                .startsWith("$2");
+        signIn("migrada.uno", "Migrada2026!");
+    }
 }

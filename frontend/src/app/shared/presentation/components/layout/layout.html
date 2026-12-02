@@ -14,18 +14,47 @@
       }
       @for (group of groups(); track group.key) {
         <p class="nav-group">{{ 'shell.group.' + group.key | translate }}</p>
-        @for (section of group.sections; track section.slug) {
+        @for (entry of group.entries; track entry.section.slug) {
           <a
             class="nav-item"
-            [routerLink]="['/', section.slug]"
+            [routerLink]="['/', entry.section.slug]"
             routerLinkActive="active"
-            [matTooltip]="collapsed() ? section.label : ''"
+            [matTooltip]="collapsed() ? entry.section.label : ''"
             matTooltipPosition="right"
             (click)="closeMobile()"
           >
-            <span class="nav-icon" aria-hidden="true">{{ section.icon }}</span>
-            <span class="nav-label">{{ section.label }}</span>
+            <span class="nav-icon" aria-hidden="true">{{ entry.section.icon }}</span>
+            <span class="nav-label">{{ entry.section.label }}</span>
+            @if (entry.children.length) {
+              <button
+                type="button"
+                class="nav-toggle"
+                [class.open]="isExpanded(entry)"
+                [attr.aria-expanded]="isExpanded(entry)"
+                [attr.aria-label]="'shell.toggle-children' | translate"
+                (click)="toggleChildren(entry.section.slug, $event)"
+              >
+                ›
+              </button>
+            }
           </a>
+          @if (entry.children.length && isExpanded(entry)) {
+            <div class="nav-children">
+              @for (child of entry.children; track child.slug) {
+                <a
+                  class="nav-item nav-child"
+                  [routerLink]="['/', child.slug]"
+                  routerLinkActive="active"
+                  [matTooltip]="collapsed() ? child.label : ''"
+                  matTooltipPosition="right"
+                  (click)="closeMobile()"
+                >
+                  <span class="nav-icon" aria-hidden="true">{{ child.icon }}</span>
+                  <span class="nav-label">{{ child.label }}</span>
+                </a>
+              }
+            </div>
+          }
         }
       }
     </nav>

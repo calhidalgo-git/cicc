@@ -2,6 +2,7 @@ package com.cicc.platform.learning.application.internal.commandservices;
 
 import com.cicc.platform.learning.application.commandservices.LessonCommandService;
 import com.cicc.platform.learning.domain.model.aggregates.Lesson;
+import com.cicc.platform.learning.domain.model.commands.MoveLessonCommand;
 import com.cicc.platform.learning.domain.model.commands.CreateLessonCommand;
 import com.cicc.platform.learning.domain.model.commands.UpdateLessonCommand;
 import com.cicc.platform.learning.domain.model.valueobjects.LearningPathId;
@@ -59,6 +60,32 @@ public class LessonCommandServiceImpl implements LessonCommandService {
         } catch (RuntimeException e) {
             log.error("Could not update lesson {}: {}", command.lessonId(), e.getMessage());
             return Result.failure(ApplicationError.unexpected("update-lesson", "The lesson could not be saved"));
+        }
+    }
+
+    @Override
+    public Result<Lesson, ApplicationError> handle(MoveLessonCommand command) {
+        var existing = lessonRepository.findById(command.lessonId());
+        if (existing.isEmpty()) {
+            return Result.failure(ApplicationError.notFound("Lesson", command.lessonId().toString()));
+        }
+        if (learningPathRepository.findById(command.learningPathId()).isEmpty()) {
+            return Result.failure(ApplicationError.notFound("LearningPath", command.learningPathId().toString()));
+        }
+        var lesson = existing.get();
+        if (lesson.isOfficial()) {
+            return Result.failure(ApplicationError.businessRuleViolation(
+                    "official-lesson", "An official lesson stays in its course"));
+        }
+        var target = new LearningPathId(command.learningPathId());
+        if (lessonRepository.existsByLearningPathIdAndPositionAndIdIsNot(target, command.position(), lesson.getId())) {
+            return Result.failure(ApplicationError.conflict("Lesson", "Position %d is already used in this path".formatted(command.position())));
+        }
+        try {
+            return Result.success(lessonRepository.save(lesson.moveTo(target, command.position())));
+        } catch (RuntimeException e) {
+            log.error("Could not move lesson {}: {}", command.lessonId(), e.getMessage());
+            return Result.failure(ApplicationError.unexpected("move-lesson", "The lesson could not be saved"));
         }
     }
 }

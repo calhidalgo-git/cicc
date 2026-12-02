@@ -27,6 +27,42 @@ jobs:
       - name: Compilar y probar
         run: ./mvnw -B verify
 
+  backend-java-postgres:
+    # La misma suite de la API contra PostgreSQL 16, como en el servidor. Flyway crea el esquema.
+    # BackupRestoreApiTest usa su propia base H2 a propósito: restaurar reemplaza el contenido.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: cicc
+          POSTGRES_PASSWORD: cicc-ci-ficticia
+          POSTGRES_DB: cicc_api
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cicc"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    # Valores ficticios, solo para esta prueba. Las variables reemplazan la base H2 del perfil test.
+    env:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/cicc_api
+      SPRING_DATASOURCE_USERNAME: cicc
+      SPRING_DATASOURCE_PASSWORD: cicc-ci-ficticia
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Probar contra PostgreSQL
+        run: ./mvnw -B verify
+
   estilo:
     runs-on: ubuntu-latest
     steps:

@@ -6,7 +6,7 @@ import { environment } from '../../../environments/environment';
 import { Section } from '../domain/model/section.entity';
 import { SectionPage } from '../domain/model/section-page.entity';
 import { SectionAssembler } from './section-assembler';
-import { SectionPageResource } from './sections-response';
+import { SectionPageResource, SectionResource } from './sections-response';
 
 @Injectable({
   providedIn: 'root',
@@ -17,7 +17,7 @@ export class ContentApi extends BaseApi {
 
   getSections(): Observable<Section[]> {
     return this.http
-      .get<{ slug: string; label: string; icon: string }[]>(
+      .get<Omit<SectionResource, 'id'>[]>(
         `${this.#baseUrl}${environment.platformProviderNavigationEndpointPath}`,
       )
       .pipe(

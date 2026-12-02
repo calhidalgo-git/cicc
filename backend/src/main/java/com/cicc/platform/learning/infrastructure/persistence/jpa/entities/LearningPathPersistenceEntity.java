@@ -34,4 +34,7 @@ public class LearningPathPersistenceEntity extends AuditableAbstractPersistenceE
 
     @Column(name = "official", nullable = false)
     private boolean official;
+
+    @Column(name = "topic", length = 50)
+    private String topic;
 }

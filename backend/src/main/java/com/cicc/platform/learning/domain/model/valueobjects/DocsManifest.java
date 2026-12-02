@@ -44,15 +44,17 @@ public record DocsManifest(String source, List<String> exclude, List<String> pro
      * @param description text of the catalog
      * @param intro introduction in Markdown
      * @param items files or folders, relative to the source, in order
+     * @param topic the topic of the library it belongs to (mainframe, distributed, ...), or null
      */
     public record Course(String slug, Integer position, String area, String title, String description,
-                         String intro, List<String> items) {
+                         String intro, List<String> items, String topic) {
         public Course {
             position = position == null ? 100 : position;
             area = area == null || area.isBlank() ? "Transversal" : area;
             description = description == null ? "" : description;
             intro = intro == null ? "" : intro;
             items = items == null ? List.of() : List.copyOf(items);
+            topic = topic == null || topic.isBlank() ? null : topic.strip();
             if (title == null || title.isBlank()) {
                 throw new IllegalArgumentException("%s: falta «title».".formatted(slug));
             }

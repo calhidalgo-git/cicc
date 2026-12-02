@@ -25,6 +25,7 @@ public class LearningPath extends AbstractDomainAggregateRoot<LearningPath> {
     private SafeHtml introHtml;
     private int position;
     private boolean official;
+    private String topic;
 
     protected LearningPath() {
     }
@@ -64,7 +65,7 @@ public class LearningPath extends AbstractDomainAggregateRoot<LearningPath> {
      * Reconstitutes an existing learning path from the persistence state.
      */
     public static LearningPath reconstitute(Long id, Slug slug, String title, String area, String description,
-                                            SafeHtml introHtml, int position, boolean official) {
+                                            SafeHtml introHtml, int position, boolean official, String topic) {
         var path = new LearningPath();
         path.id = id;
         path.slug = slug;
@@ -74,7 +75,20 @@ public class LearningPath extends AbstractDomainAggregateRoot<LearningPath> {
         path.introHtml = introHtml;
         path.position = position;
         path.official = official;
+        path.topic = topic;
         return path;
+    }
+
+    /**
+     * Places the path in a topic of the knowledge of the area, inside the library, or takes it
+     * out with null.
+     *
+     * @param topic the slug of the topic
+     * @return the path
+     */
+    public LearningPath assignTopic(String topic) {
+        this.topic = topic;
+        return this;
     }
 
     /**

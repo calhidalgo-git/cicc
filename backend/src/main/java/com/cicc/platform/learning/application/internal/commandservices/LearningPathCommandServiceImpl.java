@@ -1,5 +1,7 @@
 package com.cicc.platform.learning.application.internal.commandservices;
 
+import com.cicc.platform.learning.domain.model.commands.AssignLearningPathTopicCommand;
+import com.cicc.platform.learning.application.internal.outboundservices.acl.ExternalContentService;
 import com.cicc.platform.learning.application.commandservices.LearningPathCommandService;
 import com.cicc.platform.learning.application.internal.outboundservices.catalog.OfficialCourseCatalog;
 import com.cicc.platform.learning.domain.model.aggregates.LearningPath;
@@ -35,13 +37,16 @@ public class LearningPathCommandServiceImpl implements LearningPathCommandServic
     private final LearningPathRepository learningPathRepository;
     private final LessonRepository lessonRepository;
     private final OfficialCourseCatalog officialCourseCatalog;
+    private final ExternalContentService externalContentService;
 
     public LearningPathCommandServiceImpl(LearningPathRepository learningPathRepository,
                                           LessonRepository lessonRepository,
-                                          OfficialCourseCatalog officialCourseCatalog) {
+                                          OfficialCourseCatalog officialCourseCatalog,
+                                          ExternalContentService externalContentService) {
         this.learningPathRepository = learningPathRepository;
         this.lessonRepository = lessonRepository;
         this.officialCourseCatalog = officialCourseCatalog;
+        this.externalContentService = externalContentService;
     }
 
     @Override
@@ -96,6 +101,24 @@ public class LearningPathCommandServiceImpl implements LearningPathCommandServic
     }
 
     @Override
+    public Result<LearningPath, ApplicationError> handle(AssignLearningPathTopicCommand command) {
+        var existing = learningPathRepository.findById(command.learningPathId());
+        if (existing.isEmpty()) {
+            return Result.failure(ApplicationError.notFound("LearningPath", command.learningPathId().toString()));
+        }
+        if (command.topic() != null && !externalContentService.knowledgeTopics().contains(command.topic())) {
+            return Result.failure(ApplicationError.validationError(
+                    "topic", "'%s' is not a topic of the library".formatted(command.topic())));
+        }
+        try {
+            return Result.success(learningPathRepository.save(existing.get().assignTopic(command.topic())));
+        } catch (RuntimeException e) {
+            log.error("Could not assign the topic of path {}: {}", command.learningPathId(), e.getMessage());
+            return Result.failure(ApplicationError.unexpected("assign-topic", "The learning path could not be saved"));
+        }
+    }
+
+    @Override
     @Transactional
     public SeedSummary handle(SeedOfficialCoursesCommand command) {
         int paths = 0;
@@ -106,7 +129,8 @@ public class LearningPathCommandServiceImpl implements LearningPathCommandServic
             var path = learningPathRepository.findBySlug(slug).orElse(null);
             if (path == null) {
                 path = learningPathRepository.save(LearningPath.official(
-                        slug, course.title(), course.area(), course.description(), course.introHtml(), course.position()));
+                        slug, course.title(), course.area(), course.description(), course.introHtml(), course.position())
+                        .assignTopic(course.topic()));
                 paths++;
             }
             var pathId = new LearningPathId(path.getId());

@@ -59,8 +59,8 @@ public class DocsImportRunner implements ApplicationRunner {
             case Result.Success<DocsImportCommandService.ImportSummary, ApplicationError> success -> {
                 var s = success.value();
                 log.info("Documentación importada. Rutas creadas: {}; actualizadas: {}. Lecciones creadas: {}; "
-                                + "actualizadas: {}; sin tocar: {}. Datos protegidos nuevos: {}; imágenes cifradas nuevas: {}.",
-                        s.paths(), s.pathsUpdated(), s.lessons(), s.lessonsUpdated(), s.skipped(), s.secrets(), s.assets());
+                                + "actualizadas: {}; sin tocar: {}. Datos protegidos nuevos: {}; imágenes cifradas nuevas: {}. Temas asignados: {}.",
+                        s.paths(), s.pathsUpdated(), s.lessons(), s.lessonsUpdated(), s.skipped(), s.secrets(), s.assets(), s.topics());
                 s.missingImages().forEach(missing -> log.warn("Imagen no encontrada: {}", missing));
                 yield true;
             }

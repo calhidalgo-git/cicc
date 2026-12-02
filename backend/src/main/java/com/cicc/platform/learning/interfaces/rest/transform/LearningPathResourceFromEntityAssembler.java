@@ -13,7 +13,7 @@ public class LearningPathResourceFromEntityAssembler {
     public static LearningPathResource toResourceFromEntity(LearningPath path, List<Lesson> lessons, Set<Long> completed) {
         var done = countCompleted(lessons, completed);
         return new LearningPathResource(path.getId(), path.getSlug().value(), path.getTitle(), path.getArea(),
-                path.getDescription(), path.getPosition(), path.isOfficial(), lessons.size(), done, percent(done, lessons.size()));
+                path.getDescription(), path.getPosition(), path.isOfficial(), path.getTopic(), lessons.size(), done, percent(done, lessons.size()));
     }
 
     public static LearningPathDetailResource toDetailResourceFromEntity(LearningPath path, List<Lesson> lessons, Set<Long> completed) {
@@ -23,7 +23,7 @@ public class LearningPathResourceFromEntityAssembler {
                         completed.contains(lesson.getId())))
                 .toList();
         return new LearningPathDetailResource(path.getId(), path.getSlug().value(), path.getTitle(), path.getArea(),
-                path.getDescription(), path.getIntroHtml().html(), path.isOfficial(), summaries, done,
+                path.getDescription(), path.getIntroHtml().html(), path.isOfficial(), path.getTopic(), summaries, done,
                 percent(done, lessons.size()));
     }
 

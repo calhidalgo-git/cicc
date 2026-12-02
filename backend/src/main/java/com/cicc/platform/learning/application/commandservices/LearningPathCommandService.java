@@ -1,5 +1,6 @@
 package com.cicc.platform.learning.application.commandservices;
 
+import com.cicc.platform.learning.domain.model.commands.AssignLearningPathTopicCommand;
 import com.cicc.platform.learning.domain.model.aggregates.LearningPath;
 import com.cicc.platform.learning.domain.model.commands.CreateLearningPathCommand;
 import com.cicc.platform.learning.domain.model.commands.SeedOfficialCoursesCommand;
@@ -14,6 +15,13 @@ public interface LearningPathCommandService {
     Result<LearningPath, ApplicationError> handle(CreateLearningPathCommand command);
 
     Result<LearningPath, ApplicationError> handle(UpdateLearningPathCommand command);
+
+    /**
+     * Places a path in a topic of the knowledge of the area (or takes it out).
+     *
+     * @return the path; NOT_FOUND, or a validation error when the topic is not a section of the library
+     */
+    Result<LearningPath, ApplicationError> handle(AssignLearningPathTopicCommand command);
 
     /**
      * Creates the official courses and lessons that are missing.

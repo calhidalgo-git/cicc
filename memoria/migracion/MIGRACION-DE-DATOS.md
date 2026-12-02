@@ -64,7 +64,7 @@ Con la base demo de Django (`demo.sqlite3`, con la documentación BN importada) 
 
 Se copiaron 800 archivos. Con la API levantada sobre esa base:
 - `diego` entró con su contraseña de Django, y la segunda vez ya estaba guardada en BCrypt;
-- la lección «GUIA INICIO DE DIA» mostró sus 107 imágenes, y una se descargó como PNG;
+- una lección del curso 03 mostró sus 107 imágenes, y una se descargó como PNG;
 - una clave se descifró con la misma `CICC_DATA_KEY`.
 
 La base demo no tiene avance, así que el avance se probó con las pruebas automáticas (`DjangoBundleImportTest`, `test_migration_export`). Falta el ensayo con una copia de la base PostgreSQL de producción.

@@ -24,6 +24,6 @@ public interface DocsImportCommandService {
      * Result of an import.
      */
     record ImportSummary(int paths, int pathsUpdated, int lessons, int lessonsUpdated, int skipped,
-                         int secrets, int assets, List<String> missingImages) {
+                         int secrets, int assets, List<String> missingImages, int topics) {
     }
 }

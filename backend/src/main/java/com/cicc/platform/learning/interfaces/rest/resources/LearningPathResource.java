@@ -32,6 +32,9 @@ public record LearningPathResource(
     @Schema(description = "Whether it is an official course", example = "true")
     boolean official,
 
+    @Schema(description = "Topic of the library it belongs to, or null", example = "mainframe", nullable = true)
+    String topic,
+
     @Schema(description = "Number of lessons", example = "6")
     int lessonCount,
 

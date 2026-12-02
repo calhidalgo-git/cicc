@@ -92,6 +92,7 @@ Sin `--update` no se toca una lección que ya existe, aunque se haya editado en 
 - `items`: archivos o carpetas relativos a `source`. Una carpeta aporta sus `.md` en orden natural (sin subcarpetas). Un archivo nombrado antes que su carpeta va primero y no se repite.
 - `slug`: único. No puede usar los slugs de los cursos oficiales (`fundamentos-qa`, `qa-avanzado`, `certificacion-requerimiento`).
 - `area`: `Mainframe`, `Distribuido` o `Transversal`.
+- `topic` (opcional, solo en la API nueva): el tema de la biblioteca donde aparece el curso: `knowledge`, `environment`, `mainframe`, `distributed`, `lifecycle`, `tools`, `procedures`, `incidents`, `glossary` o `components`. Se aplica también a los cursos ya importados. Django lo ignora.
 - El título de cada lección es el primer `# Título` del archivo o, si no hay, el nombre del archivo.
 
 ## Verificar

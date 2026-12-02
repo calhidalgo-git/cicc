@@ -13,10 +13,10 @@ public interface OfficialCourseCatalog {
     List<OfficialCourse> courses();
 
     /**
-     * An official course.
+     * An official course. {@code topic} is the topic of the library it belongs to, or null.
      */
     record OfficialCourse(String slug, String title, String description, int position, String area,
-                          String introHtml, List<String> legacyResourceTitles, List<OfficialLesson> lessons) {
+                          String introHtml, List<String> legacyResourceTitles, List<OfficialLesson> lessons, String topic) {
     }
 
     /**

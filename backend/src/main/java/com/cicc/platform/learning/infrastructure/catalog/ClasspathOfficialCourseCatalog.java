@@ -61,7 +61,8 @@ public class ClasspathOfficialCourseCatalog implements OfficialCourseCatalog {
                 json.get("area").asString(),
                 text(definition.createRelative("intro.html")),
                 List.copyOf(legacyTitles),
-                List.copyOf(lessons));
+                List.copyOf(lessons),
+                json.has("topic") ? json.get("topic").asString() : null);
     }
 
     private static String text(Resource resource) throws IOException {

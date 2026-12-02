@@ -19,7 +19,8 @@ public final class LearningPathPersistenceAssembler {
                 entity.getDescription(),
                 new SafeHtml(entity.getIntroHtml()),
                 entity.getPosition(),
-                entity.isOfficial());
+                entity.isOfficial(),
+                entity.getTopic());
     }
 
     public static LearningPathPersistenceEntity toPersistenceFromDomain(LearningPath path) {
@@ -35,6 +36,7 @@ public final class LearningPathPersistenceAssembler {
         entity.setIntroHtml(path.getIntroHtml().html());
         entity.setPosition(path.getPosition());
         entity.setOfficial(path.isOfficial());
+        entity.setTopic(path.getTopic());
         return entity;
     }
 }

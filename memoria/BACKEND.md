@@ -120,6 +120,20 @@ Al arrancar se crean los tres cursos oficiales que falten, con sus lecciones, de
 
 Lo que Django hace y aquí no: las redirecciones `/qa/...` (D7) son del frontend. `mark_intact_lessons` no hace falta, porque la migración de datos de la fase 5 trae la marca oficial.
 
+### Temas de la biblioteca: el conocimiento del área como cursos
+
+Rafael decidió el 2-12-2026 que cada tema del conocimiento del área, dentro de Biblioteca, funcione como un curso: agrupa las rutas que le corresponden, con sus lecciones y el avance de cada persona. Una ruta tiene a lo sumo un `topic`, que es la clave de una sección que cuelga de Biblioteca (`knowledge`, `environment`, `mainframe`, `distributed`, `lifecycle`, `tools`, `procedures`, `incidents`, `glossary` o `components`). Sigue apareciendo también en el catálogo de rutas.
+
+| Método y ruta | Quién | Respuestas |
+|---|---|---|
+| `GET /api/v1/knowledge-topics` | Cualquier usuario autenticado | 200: los 10 temas en el orden del menú, cada uno con sus cursos, lecciones, completadas y porcentaje de quien consulta. Un tema sin cursos solo tiene su teoría |
+| `GET /api/v1/learning-paths?topic=mainframe` | Cualquier usuario autenticado | 200: solo las rutas de ese tema |
+| `PUT /api/v1/learning-paths/{id}/topic` con `{"topic": "mainframe"}` o `{"topic": null}` | `change_learningpath` | 200; 400 si no es un tema de la biblioteca; 404 |
+
+- Los cursos oficiales traen su tema en `course.json`: Fundamentos QA y QA Avanzado en `lifecycle`, Certificación de un requerimiento en `procedures` (Flyway V10 los asigna también en una base que ya existía).
+- Los cursos del área lo traen en el manifiesto (`"topic"` en cada curso). El tema se aplica también a las rutas que ya existen, sin `--update` y sin tocar sus lecciones.
+- En la base de desarrollo quedó así: Conocimiento del área, 01 (6 lecciones); Mainframe, 03 a 07 (67); Distribuido, 08, 09 y 11 (48); Ciclo de vida, los dos cursos oficiales de QA (17); Herramientas QA / ClearQuest, 02 (9); Procedimientos, 10 y Certificación de un requerimiento (14). Ambiente, Incidentes, Glosario y Mapa de componentes no tienen cursos todavía.
+
 ### Importar la documentación del área (aula virtual)
 
 Reemplaza a `manage.py import_docs`, con el mismo manifiesto y las mismas reglas (ver `IMPORTAR-DOCUMENTACION.md`): cada curso del manifiesto es una ruta, cada `.md` una lección, las claves se cifran y se reemplazan por `⟦secreto:N⟧`, y las imágenes se cifran y quedan como `<img src="/privado/<sha256>/">`. El Markdown se convierte con commonmark (tablas GFM) en lugar de `markdown` de Python. Todo o nada: ante cualquier error no se guarda nada en la base.

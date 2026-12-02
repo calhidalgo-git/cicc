@@ -1,5 +1,7 @@
 package com.cicc.platform.learning.interfaces.rest;
 
+import com.cicc.platform.learning.domain.model.commands.AssignLearningPathTopicCommand;
+import com.cicc.platform.learning.interfaces.rest.resources.LearningPathTopicResource;
 import com.cicc.platform.learning.application.commandservices.LearningPathCommandService;
 import com.cicc.platform.learning.application.commandservices.LessonCommandService;
 import com.cicc.platform.learning.application.internal.outboundservices.acl.ExternalIamService;
@@ -78,7 +80,8 @@ public class LearningPathsController {
     }
 
     @GetMapping
-    @Operation(summary = "Get all learning paths", description = "Catalog ordered by position, with the progress of the signed-in user.",
+    @Operation(summary = "Get all learning paths",
+            description = "Catalog ordered by position, with the progress of the signed-in user. With topic, only the paths of that topic of the library.",
             security = @SecurityRequirement(name = "bearerAuth"))
     @ApiResponses(value = {
             @ApiResponse(responseCode = "200", description = "Learning paths retrieved",
@@ -87,9 +90,11 @@ public class LearningPathsController {
     })
     public ResponseEntity<List<LearningPathResource>> getAllLearningPaths(
             Authentication authentication,
+            @RequestParam(value = "topic", required = false) @Parameter(description = "Topic of the library", example = "mainframe") String topic,
             @RequestHeader(value = "Accept-Language", required = false) String acceptLanguage) {
         var completed = completedLessonIds(authentication);
         var resources = learningPathQueryService.handle(new GetAllLearningPathsQuery()).stream()
+                .filter(path -> topic == null || topic.isBlank() || topic.equals(path.getTopic()))
                 .map(path -> LearningPathResourceFromEntityAssembler.toResourceFromEntity(
                         path, lessonQueryService.handle(new GetLessonsByLearningPathIdQuery(new LearningPathId(path.getId()))), completed))
                 .toList();
@@ -186,6 +191,29 @@ public class LearningPathsController {
             @RequestHeader(value = "Accept-Language", required = false) String acceptLanguage) {
         var result = learningPathCommandService.handle(LearningPathCommandFromResourceAssembler.toCommandFromResource(learningPathId, resource));
         return ResponseEntityAssembler.toResponseEntityFromResult(result,
+                path -> LearningPathResourceFromEntityAssembler.toResourceFromEntity(
+                        path, lessonQueryService.handle(new GetLessonsByLearningPathIdQuery(new LearningPathId(path.getId()))), Set.of()),
+                HttpStatus.OK);
+    }
+
+    @PutMapping(value = "/{learningPathId}/topic", consumes = MediaType.APPLICATION_JSON_VALUE)
+    @PreAuthorize("hasAuthority('change_learningpath')")
+    @Operation(summary = "Place a path in a topic of the library",
+            description = "The topic is a section that hangs from the library (mainframe, distributed, tools, ...); null takes the path out. "
+                    + "Requires change_learningpath.",
+            security = @SecurityRequirement(name = "bearerAuth"))
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Learning path updated",
+                    content = @Content(schema = @Schema(implementation = LearningPathResource.class))),
+            @ApiResponse(responseCode = "400", description = "Not a topic of the library"),
+            @ApiResponse(responseCode = "403", description = "Forbidden - change_learningpath permission required"),
+            @ApiResponse(responseCode = "404", description = "Learning path not found")
+    })
+    public ResponseEntity<?> assignTopic(
+            @PathVariable @Parameter(description = "Identifier of the path", example = "1") Long learningPathId,
+            @RequestBody LearningPathTopicResource resource) {
+        var command = new AssignLearningPathTopicCommand(learningPathId, resource == null ? null : resource.topic());
+        return ResponseEntityAssembler.toResponseEntityFromResult(learningPathCommandService.handle(command),
                 path -> LearningPathResourceFromEntityAssembler.toResourceFromEntity(
                         path, lessonQueryService.handle(new GetLessonsByLearningPathIdQuery(new LearningPathId(path.getId()))), Set.of()),
                 HttpStatus.OK);

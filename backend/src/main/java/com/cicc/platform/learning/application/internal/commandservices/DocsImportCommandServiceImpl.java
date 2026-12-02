@@ -1,5 +1,6 @@
 package com.cicc.platform.learning.application.internal.commandservices;
 
+import com.cicc.platform.learning.application.internal.outboundservices.acl.ExternalContentService;
 import com.cicc.platform.learning.application.commandservices.DocsImportCommandService;
 import com.cicc.platform.learning.application.internal.outboundservices.acl.ExternalVaultService;
 import com.cicc.platform.learning.application.internal.outboundservices.catalog.OfficialCourseCatalog;
@@ -56,6 +57,7 @@ public class DocsImportCommandServiceImpl implements DocsImportCommandService {
     private final OfficialCourseCatalog officialCourseCatalog;
     private final LearningPathRepository learningPathRepository;
     private final LessonRepository lessonRepository;
+    private final ExternalContentService externalContentService;
     private final TransactionTemplate transactionTemplate;
 
     public DocsImportCommandServiceImpl(DocsManifestReader manifestReader,
@@ -64,6 +66,7 @@ public class DocsImportCommandServiceImpl implements DocsImportCommandService {
                                         OfficialCourseCatalog officialCourseCatalog,
                                         LearningPathRepository learningPathRepository,
                                         LessonRepository lessonRepository,
+                                        ExternalContentService externalContentService,
                                         PlatformTransactionManager transactionManager) {
         this.manifestReader = manifestReader;
         this.documentConverter = documentConverter;
@@ -71,6 +74,7 @@ public class DocsImportCommandServiceImpl implements DocsImportCommandService {
         this.officialCourseCatalog = officialCourseCatalog;
         this.learningPathRepository = learningPathRepository;
         this.lessonRepository = lessonRepository;
+        this.externalContentService = externalContentService;
         this.transactionTemplate = new TransactionTemplate(transactionManager);
     }
 
@@ -86,6 +90,12 @@ public class DocsImportCommandServiceImpl implements DocsImportCommandService {
                     .collect(Collectors.toCollection(TreeSet::new));
             if (!reserved.isEmpty()) {
                 throw new IllegalArgumentException("Slugs reservados para cursos oficiales: " + String.join(", ", reserved));
+            }
+            var topics = externalContentService.knowledgeTopics();
+            for (var course : manifest.courses()) {
+                if (course.topic() != null && !topics.contains(course.topic())) {
+                    throw new IllegalArgumentException("%s: el tema «%s» no es una sección de la biblioteca.".formatted(course.slug(), course.topic()));
+                }
             }
             var run = new Run(source, manifest, command.update());
             transactionTemplate.executeWithoutResult(status -> manifest.courses().forEach(run::importCourse));
@@ -132,6 +142,7 @@ public class DocsImportCommandServiceImpl implements DocsImportCommandService {
         private int lessons;
         private int lessonsUpdated;
         private int skipped;
+        private int topics;
         private int secrets;
         private int assets;
 
@@ -148,7 +159,7 @@ public class DocsImportCommandServiceImpl implements DocsImportCommandService {
 
         private ImportSummary summary() {
             return new ImportSummary(paths, pathsUpdated, lessons, lessonsUpdated, skipped, secrets, assets,
-                    List.copyOf(missingImages));
+                    List.copyOf(missingImages), topics);
         }
 
         @Override
@@ -188,6 +199,11 @@ public class DocsImportCommandServiceImpl implements DocsImportCommandService {
                         path.getId(), course.title(), course.slug(), course.area(), course.description(), introHtml,
                         course.position()), slug));
                 pathsUpdated++;
+            }
+            // The topic of the manifest is always applied, also without update: it does not touch the content.
+            if (course.topic() != null && !course.topic().equals(path.getTopic())) {
+                path = learningPathRepository.save(path.assignTopic(course.topic()));
+                topics++;
             }
             var pathId = new LearningPathId(path.getId());
             var existing = new HashMap<Integer, Lesson>();

@@ -4,6 +4,7 @@
   "description": "Una ruta progresiva para iniciarte en el aseguramiento de la calidad.",
   "position": 1,
   "area": "Transversal",
+  "topic": "lifecycle",
   "legacy_resource_titles": [
     "Guía de pruebas batch y JCL",
     "Fundamentos QA"

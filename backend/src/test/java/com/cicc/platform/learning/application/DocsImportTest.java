@@ -178,4 +178,22 @@ class DocsImportTest {
         var error = failure(docsImportCommandService.handle(new ImportDocsCommand(broken, null, false)));
         assertThat(error.details()).contains("el área debe ser Mainframe, Distribuido o Transversal");
     }
+
+    @Test
+    void theTopicOfTheManifestIsAppliedAlsoToPathsThatExist() throws IOException {
+        docs();
+        var manifest = manifest("prueba-e", "[\"02_Tema\"]");
+        success(docsImportCommandService.handle(new ImportDocsCommand(manifest, null, false)));
+        assertThat(learningPathRepository.findBySlug(new Slug("prueba-e-tema")).orElseThrow().getTopic()).isNull();
+
+        Files.writeString(manifest, Files.readString(manifest).replace("\"title\": \"02 · Tema\",", "\"title\": \"02 · Tema\", \"topic\": \"mainframe\","));
+        var again = success(docsImportCommandService.handle(new ImportDocsCommand(manifest, null, false)));
+        assertThat(again.topics()).isEqualTo(1);
+        assertThat(again.lessons()).isZero();
+        assertThat(learningPathRepository.findBySlug(new Slug("prueba-e-tema")).orElseThrow().getTopic()).isEqualTo("mainframe");
+
+        Files.writeString(manifest, Files.readString(manifest).replace("\"topic\": \"mainframe\"", "\"topic\": \"videos\""));
+        var error = failure(docsImportCommandService.handle(new ImportDocsCommand(manifest, null, false)));
+        assertThat(error.details()).contains("el tema «videos» no es una sección de la biblioteca");
+    }
 }

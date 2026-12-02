@@ -105,6 +105,32 @@ public class LearningContextFacade {
         return progressQueryService.handle(new GetCompletedLessonIdsByUserIdQuery(new UserId(userId))).size();
     }
 
+    /**
+     * The paths placed in a topic of the library, in catalog order, with the progress of a person.
+     *
+     * @param userId the person, or null for no progress
+     * @return the paths that have a topic
+     */
+    public List<TopicPath> pathsWithTopic(Long userId) {
+        var completed = userId == null || userId <= 0
+                ? java.util.Set.<Long>of()
+                : progressQueryService.handle(new GetCompletedLessonIdsByUserIdQuery(new UserId(userId)));
+        var lessonsByPath = lessonQueryService.handle(new GetAllLessonsQuery()).stream()
+                .collect(Collectors.groupingBy(lesson -> lesson.getLearningPathId().value()));
+        return learningPathQueryService.handle(new GetAllLearningPathsQuery()).stream()
+                .filter(path -> path.getTopic() != null)
+                .map(path -> {
+                    var lessons = lessonsByPath.getOrDefault(path.getId(), List.of());
+                    var done = (int) lessons.stream().filter(lesson -> completed.contains(lesson.getId())).count();
+                    return new TopicPath(path.getId(), path.getSlug().value(), path.getTitle(), path.getArea(), path.getTopic(),
+                            lessons.size(), done);
+                })
+                .toList();
+    }
+
+    public record TopicPath(Long id, String slug, String title, String area, String topic, int lessonCount, int completedCount) {
+    }
+
     public record LearningPathSummary(Long id, String slug, String title) {
     }
 

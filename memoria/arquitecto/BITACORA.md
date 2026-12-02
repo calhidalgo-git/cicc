@@ -1481,3 +1481,22 @@ Hallazgos de `revision-codex-original-7.md` (Carlos aprobó corregir los 8):
 ### Preguntas para el arquitecto
 - Contraseñas (pregunta 2 del plan): la API acepta el hash de Django. ¿Se mantiene así o cada persona restablece la suya?
 - Reubicar «Conocimiento del área» dentro de Biblioteca cambia el mapa de pantallas de `DISEÑO.md`. ¿Lo apruebas?
+
+## Migración: temas de la biblioteca como cursos y suite sobre PostgreSQL (fuera del plan)
+- Fecha: 2026-12-02
+- Modelo / herramienta: Claude Opus 5.5 (Claude Code), a pedido de Rafael
+- Rama y pull request: `rafael`. Sin pull request.
+- Estado: En revisión
+
+### Qué se hizo
+- Rafael decidió que cada tema del conocimiento del área, dentro de Biblioteca, sea como un curso con los cursos del área que le corresponden, con lecciones y avance. Flyway V10 agrega `learning_paths.topic`; `PUT /api/v1/learning-paths/{id}/topic`, `GET /api/v1/learning-paths?topic=` y `GET /api/v1/knowledge-topics`. El manifiesto acepta `topic` por curso y los cursos oficiales lo traen en `course.json`.
+- En la base de desarrollo: 11 temas asignados a los cursos BN sin tocar sus 138 lecciones (ver `BACKEND.md`).
+- La suite se corrió sobre el PostgreSQL 17 local, incluidas la restauración y la migración en bases propias (`CICC_TEST_RESTORE_DB_URL`, `CICC_TEST_MIGRATION_DB_URL`); el job de GitHub crea esas bases.
+
+### Verificación (desde `backend/`, JDK Temurin 25.0.2)
+- H2: `mvnw -o verify` → `Tests run: 152, Failures: 0, Errors: 0, Skipped: 0` · `BUILD SUCCESS`. Nuevas: `KnowledgeTopicsApiTest` (2) y un caso de `DocsImportTest`.
+- PostgreSQL 17.6 con tres bases vacías: `Tests run: 152, Failures: 0, Errors: 0, Skipped: 0` · `BUILD SUCCESS`, con V1 a V10. Las bases de prueba se borraron al terminar.
+- `GET /api/v1/knowledge-topics` con un participante: los 10 temas en orden, Mainframe con 5 cursos y 67 lecciones.
+
+### Preguntas para el arquitecto
+- La agrupación por temas sale de la decisión de Rafael de poner el conocimiento del área dentro de Biblioteca. Está pendiente de tu aprobación junto con esa reubicación.

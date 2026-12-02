@@ -33,6 +33,9 @@ public record LearningPathDetailResource(
     @Schema(description = "Whether it is an official course", example = "true")
     boolean official,
 
+    @Schema(description = "Topic of the library it belongs to, or null", example = "mainframe", nullable = true)
+    String topic,
+
     @Schema(description = "Lessons ordered by position", example = "[]")
     List<LessonSummaryResource> lessons,
 

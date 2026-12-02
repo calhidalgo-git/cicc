@@ -1,12 +1,13 @@
-.rich-content-image-loading {
+.rich-content .rich-content-image-loading {
   display: inline-block;
   min-width: 120px;
   min-height: 80px;
   background: var(--cicc-soft-primary);
 }
 
-.rich-content-image-unavailable {
+.rich-content .rich-content-image-unavailable {
   display: inline-flex;
+  max-width: 100%;
   min-width: 120px;
   min-height: 80px;
   align-items: center;
@@ -18,8 +19,8 @@
   vertical-align: middle;
 }
 
-.rich-content-secret-button,
-.rich-content-copy-button {
+.rich-content .rich-content-secret-button,
+.rich-content .rich-content-copy-button {
   display: inline-block;
   margin: 0 var(--cicc-space-1);
   padding: var(--cicc-space-1) var(--cicc-space-2);
@@ -31,11 +32,11 @@
   cursor: pointer;
 }
 
-.rich-content-secret-button:disabled {
+.rich-content .rich-content-secret-button:disabled {
   color: var(--mat-sys-on-surface-variant);
   cursor: not-allowed;
 }
 
-.rich-content-secret-value {
+.rich-content .rich-content-secret-value {
   font-weight: 600;
 }

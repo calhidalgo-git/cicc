@@ -7,6 +7,7 @@ import {
   inject,
   input,
   OnDestroy,
+  ViewEncapsulation,
   viewChild,
 } from '@angular/core';
 import { EMPTY, Subscription, catchError, from, mergeMap, tap } from 'rxjs';
@@ -21,6 +22,7 @@ interface SecretRevealResponse {
 @Component({
   selector: 'app-rich-content',
   standalone: true,
+  encapsulation: ViewEncapsulation.None,
   templateUrl: './rich-content.html',
   styleUrl: './rich-content.css',
 })

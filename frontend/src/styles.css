@@ -176,7 +176,14 @@ a {
   overflow-x: auto;
 }
 
+.rich-text img {
+  max-width: 100%;
+  height: auto;
+}
+
 .rich-text table {
+  display: block;
+  overflow-x: auto;
   border-collapse: collapse;
   width: 100%;
 }

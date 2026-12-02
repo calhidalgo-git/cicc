@@ -61,6 +61,15 @@ describe('RichContent', () => {
     vi.unstubAllGlobals();
   });
 
+  it('renders content with the rich-text styles', () => {
+    fixture.componentRef.setInput('html', '<p>Contenido de prueba</p>');
+    fixture.detectChanges();
+
+    expect(
+      fixture.nativeElement.querySelector('.rich-text.rich-content'),
+    ).not.toBeNull();
+  });
+
   it('keeps secrets blocked without permission, then reveals and copies them when permitted', async () => {
     fixture.componentRef.setInput('html', '<p>Dato ⟦secreto:7⟧</p>');
     fixture.detectChanges();

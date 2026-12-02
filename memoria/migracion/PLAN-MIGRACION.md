@@ -87,7 +87,7 @@ Cada fase es una o varias tareas con su propio archivo en `memoria/arquitecto/ta
 | 1 | Crear el proyecto Spring Boot, el contexto `iam` (login JWT, roles y permisos) y el esquema con Flyway | Login y permisos con pruebas; Swagger publicado | En revisión (30-11-2026), ver `BACKEND.md` |
 | 2 | Migrar los contextos `library`, `learning`, `content`, `assessment`, `vault` y `audit`, uno por tarea | Cada endpoint tiene pruebas y cubre lo que hacía la vista Django | En revisión (30-11-2026), ver `BACKEND.md` |
 | 3 | Crear el proyecto Angular y el sistema de diseño nuevo | Login, menú y dashboard funcionando contra la API | En revisión (30-11-2026), ver `FRONTEND.md` |
-| 4 | Migrar las pantallas, una sección por tarea | Cada pantalla de `DISEÑO.md` existe en Angular | Pendiente |
+| 4 | Migrar las pantallas, una sección por tarea | Cada pantalla de `DISEÑO.md` existe en Angular | Pendiente: tareas F4-01 a F4-12 en `FASE4-FRONTEND.md` (2-12-2026) |
 | 5 | Script de migración de datos y ensayo con una copia de la base | Mismos conteos de usuarios, progreso, intentos y auditoría en ambas bases | En revisión (2-12-2026): ensayo con la base demo, 14 de 14 conteos iguales, ver `MIGRACION-DE-DATOS.md` |
 | 6 | Corte: despliegue nuevo, borrar `backend/legacy-django/` y poner al día la documentación | La app nueva reemplaza a la anterior en el servidor interno | Pendiente |
 

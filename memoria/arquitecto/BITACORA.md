@@ -1500,3 +1500,14 @@ Hallazgos de `revision-codex-original-7.md` (Carlos aprobó corregir los 8):
 
 ### Preguntas para el arquitecto
 - La agrupación por temas sale de la decisión de Rafael de poner el conocimiento del área dentro de Biblioteca. Está pendiente de tu aprobación junto con esa reubicación.
+  - **Respuesta (2-12-2026, según Rafael):** Carlos aprobó mover el conocimiento del área dentro de Biblioteca, con cada tema como un curso.
+
+## Migración, fase 4: tareas del frontend para el agente (fuera del plan)
+- Fecha: 2026-12-02
+- Modelo / herramienta: Claude Opus 5.5 (Claude Code), a pedido de Rafael
+- Rama y pull request: `rafael`. Sin pull request.
+- Estado: Pendiente (las pantallas las programa GitHub Copilot)
+
+### Qué se hizo
+- `memoria/migracion/FASE4-FRONTEND.md`: doce tareas en orden (F4-01 a F4-12), con los endpoints, los campos que devuelve cada uno, los permisos, los criterios de terminado y la verificación. Primero van las imágenes cifradas y las claves, porque todas las pantallas de contenido las usan.
+- No se cambió código.

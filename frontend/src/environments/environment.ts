@@ -15,4 +15,11 @@ export const environment = {
   platformProviderResourceVersionsEndpointPath: '/resource-versions',
   platformProviderAssessmentsEndpointPath: '/assessments',
   platformProviderAttemptsEndpointPath: '/attempts',
+  platformProviderQuestionsEndpointPath: '/questions',
+  platformProviderQuestionImportsEndpointPath: '/question-imports',
+  platformProviderReportsEndpointPath: '/reports',
+  platformProviderUsersEndpointPath: '/users',
+  platformProviderRolesEndpointPath: '/roles',
+  platformProviderAuditRecordsEndpointPath: '/audit-records',
+  platformProviderBackupsEndpointPath: '/backups',
 };

@@ -231,36 +231,18 @@
       "other": "Otras"
     },
     "library": {
-      "catalog": {
-        "videos-title": "Videoteca",
-        "links-title": "Enlaces",
-        "search": "Buscar recursos",
-        "area": "Filtrar por área",
-        "all-areas": "Todas las áreas",
-        "clear": "Limpiar",
-        "retry": "Reintentar",
-        "no-results": "No hay recursos que coincidan con los filtros.",
-        "unpublished": "No publicado",
-        "version-count": "{{count}} versiones"
-      },
-      "detail": {
-        "back": "Volver a la biblioteca",
-        "location": "Ubicación",
-        "open-link": "Abrir enlace",
-        "versions-title": "Versiones",
-        "no-versions": "Este recurso todavía no tiene versiones.",
-        "version-number": "Versión {{number}}",
-        "download": "Descargar",
-        "no-file": "Esta versión no tiene un archivo para descargar."
-      },
-      "error": {
-        "load-resources": "No se pudieron cargar los recursos. Inténtalo de nuevo.",
-        "load-resource": "No se pudo cargar el recurso.",
-        "download": "No se pudo descargar el archivo. Inténtalo de nuevo.",
-        "no-file": "Esta versión no tiene un archivo disponible.",
-        "forbidden": "No tienes permiso para esta sección.",
-        "not-found": "No encontramos el recurso o el archivo solicitado."
-      }
+      "title": "Biblioteca",
+      "subtitle": "Explora el conocimiento del área y sus cursos.",
+      "knowledge-title": "Conocimiento del área",
+      "resources-title": "Recursos",
+      "course-count-one": "{{count}} curso",
+      "course-count-many": "{{count}} cursos",
+      "lesson-count-one": "{{count}} lección",
+      "lesson-count-many": "{{count}} lecciones",
+      "upcoming": "Próximamente",
+      "courses-title": "Cursos del tema",
+      "topic-empty": "Este tema todavía no tiene contenido.",
+      "back": "Volver a la biblioteca"
     },
     "catalog": {
       "eyebrow": "Aprender",
@@ -283,20 +265,6 @@
       },
       "empty": "No hay lecciones para este filtro."
     },
-    "library": {
-      "title": "Biblioteca",
-      "subtitle": "Explora el conocimiento del área y sus cursos.",
-      "knowledge-title": "Conocimiento del área",
-      "resources-title": "Recursos",
-      "course-count-one": "{{count}} curso",
-      "course-count-many": "{{count}} cursos",
-      "lesson-count-one": "{{count}} lección",
-      "lesson-count-many": "{{count}} lecciones",
-      "upcoming": "Próximamente",
-      "courses-title": "Cursos del tema",
-      "topic-empty": "Este tema todavía no tiene contenido.",
-      "back": "Volver a la biblioteca"
-    },
     "topic-selector": {
       "label": "Tema de la biblioteca",
       "none": "Ninguno"
@@ -311,6 +279,109 @@
       "complete": "No se pudo guardar tu avance. Inténtalo de nuevo.",
       "forbidden": "No tienes permiso para esta sección.",
       "not-found": "No encontramos esa ruta o lección."
+    }
+  },
+  "evaluator": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "retry": "Reintentar",
+    "actions": "Acciones",
+    "error": {
+      "load-questions": "No se pudo cargar el banco de preguntas.",
+      "save": "No se pudo guardar. Revisa los datos e inténtalo de nuevo.",
+      "import": "No se pudo importar el archivo.",
+      "download": "No se pudo descargar el archivo.",
+      "forbidden": "No tienes permiso para esta sección.",
+      "not-found": "No encontrado."
+    },
+    "bank": {
+      "title": "Banco de preguntas",
+      "subtitle": "Crea, edita e importa las preguntas de cada evaluación.",
+      "template": "Descargar plantilla",
+      "import": "Importar Excel",
+      "importing": "Importando…",
+      "new": "Nueva pregunta",
+      "imported": "Se importaron {{count}} preguntas.",
+      "filter": "Evaluación",
+      "all": "Todas las evaluaciones",
+      "empty": "No hay preguntas para este filtro.",
+      "assessment": "Evaluación",
+      "question": "Pregunta",
+      "correct": "Respuesta correcta"
+    },
+    "question-form": {
+      "new-title": "Nueva pregunta",
+      "edit-title": "Editar pregunta",
+      "assessment": "Evaluación",
+      "assessment-required": "Elige una evaluación.",
+      "text": "Enunciado",
+      "text-required": "Escribe el enunciado.",
+      "options": "Opciones",
+      "options-hint": "Marca la opción correcta. Se necesitan al menos dos.",
+      "option": "Opción {{count}}",
+      "mark-correct": "Marcar la opción {{count}} como correcta",
+      "remove-option": "Quitar opción",
+      "add-option": "Agregar opción",
+      "explanation": "Explicación (se muestra en los resultados)"
+    },
+    "assessment-form": {
+      "new-title": "Nueva evaluación",
+      "edit-title": "Editar evaluación",
+      "title": "Título",
+      "title-required": "Escribe el título.",
+      "area": "Área",
+      "minutes": "Minutos",
+      "minutes-hint": "De 1 a 240",
+      "pass-score": "Nota aprobatoria (%)",
+      "pass-score-hint": "De 0 a 100",
+      "max-attempts": "Intentos máximos",
+      "max-attempts-hint": "0 = sin límite"
+    },
+    "reports": {
+      "title": "Reportes",
+      "subtitle": "Resumen de las evaluaciones y de tus intentos. El Excel trae los intentos de todos los usuarios.",
+      "export": "Exportar intentos",
+      "exporting": "Exportando…",
+      "assessments": "Evaluaciones",
+      "questions": "Preguntas",
+      "my-attempts": "Mis intentos",
+      "pass-rate": "Intentos aprobados",
+      "by-assessment": "Por evaluación",
+      "legend": "Barra: tu mejor puntaje. Línea: nota aprobatoria.",
+      "row-facts": "{{questions}} preguntas · {{attempts}} intentos"
+    }
+  },
+  "library": {
+    "catalog": {
+      "videos-title": "Videoteca",
+      "links-title": "Enlaces",
+      "search": "Buscar recursos",
+      "area": "Filtrar por área",
+      "all-areas": "Todas las áreas",
+      "clear": "Limpiar",
+      "retry": "Reintentar",
+      "no-results": "No hay recursos que coincidan con los filtros.",
+      "unpublished": "No publicado",
+      "version-count": "{{count}} versiones"
+    },
+    "detail": {
+      "back": "Volver a la biblioteca",
+      "location": "Ubicación",
+      "open-link": "Abrir enlace",
+      "versions-title": "Versiones",
+      "no-versions": "Este recurso todavía no tiene versiones.",
+      "version-number": "Versión {{number}}",
+      "download": "Descargar",
+      "no-file": "Esta versión no tiene un archivo para descargar."
+    },
+    "error": {
+      "load-resources": "No se pudieron cargar los recursos. Inténtalo de nuevo.",
+      "load-resource": "No se pudo cargar el recurso.",
+      "download": "No se pudo descargar el archivo. Inténtalo de nuevo.",
+      "no-file": "Esta versión no tiene un archivo disponible.",
+      "forbidden": "No tienes permiso para esta sección.",
+      "not-found": "No encontramos el recurso o el archivo solicitado."
     }
   }
 }

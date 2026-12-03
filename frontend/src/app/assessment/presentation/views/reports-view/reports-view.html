@@ -1,0 +1,74 @@
+<div class="page">
+  <header class="page-header reports-header">
+    <div>
+      <p class="eyebrow"><span aria-hidden="true">▥</span> {{ 'shell.group.manage' | translate }}</p>
+      <h1 class="page-title">{{ 'evaluator.reports.title' | translate }}</h1>
+      <p class="page-subtitle">{{ 'evaluator.reports.subtitle' | translate }}</p>
+    </div>
+    <button mat-flat-button type="button" [disabled]="evaluator.busy() !== null" (click)="evaluator.exportAttempts()">
+      {{ (evaluator.busy() === 'report' ? 'evaluator.reports.exporting' : 'evaluator.reports.export') | translate }}
+    </button>
+  </header>
+
+  @if (evaluator.fileError()) {
+    <p class="notice notice-error" role="alert">{{ evaluator.fileError()! | translate }}</p>
+  }
+
+  @if (error()) {
+    <div class="card empty-state" role="alert">
+      <p>{{ error()! | translate }}</p>
+      <button mat-flat-button type="button" (click)="retry()">{{ 'evaluator.retry' | translate }}</button>
+    </div>
+  } @else if (loading()) {
+    <div class="loading"><mat-spinner diameter="36" /></div>
+  } @else {
+    <div class="stats">
+      <div class="card stat">
+        <span class="stat-value">{{ totals().assessments }}</span>
+        <span class="muted">{{ 'evaluator.reports.assessments' | translate }}</span>
+      </div>
+      <div class="card stat">
+        <span class="stat-value">{{ totals().questions }}</span>
+        <span class="muted">{{ 'evaluator.reports.questions' | translate }}</span>
+      </div>
+      <div class="card stat">
+        <span class="stat-value">{{ totals().attempts }}</span>
+        <span class="muted">{{ 'evaluator.reports.my-attempts' | translate }}</span>
+      </div>
+      <div class="card stat">
+        <span class="stat-value">{{ totals().passRate }}%</span>
+        <span class="muted">{{ 'evaluator.reports.pass-rate' | translate }}</span>
+      </div>
+    </div>
+
+    <section class="card breakdown">
+      <h2 class="section-title">{{ 'evaluator.reports.by-assessment' | translate }}</h2>
+      <p class="muted legend">{{ 'evaluator.reports.legend' | translate }}</p>
+      @if (rows().length === 0) {
+        <p class="muted">{{ 'assessment.catalog.empty' | translate }}</p>
+      } @else {
+        <ul class="bars">
+          @for (row of rows(); track row.id) {
+            <li class="bar-row">
+              <div class="bar-label">
+                <strong>{{ row.title }}</strong>
+                <span class="muted">
+                  {{ row.area }} · {{ 'evaluator.reports.row-facts' | translate: { questions: row.questionCount, attempts: row.attempts } }}
+                </span>
+              </div>
+              <div class="bar-track" role="img" [attr.aria-label]="(row.bestScore ?? 0) + '%'">
+                <div
+                  class="bar-fill"
+                  [class.passed]="row.bestScore !== null && row.bestScore >= row.passScore"
+                  [style.width.%]="row.bestScore ?? 0"
+                ></div>
+                <div class="bar-goal" [style.left.%]="row.passScore"></div>
+              </div>
+              <span class="bar-value">{{ row.bestScore === null ? '—' : row.bestScore + '%' }}</span>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  }
+</div>

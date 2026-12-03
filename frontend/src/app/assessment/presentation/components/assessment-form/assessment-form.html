@@ -1,0 +1,49 @@
+<h2 mat-dialog-title>
+  {{ (assessment ? 'evaluator.assessment-form.edit-title' : 'evaluator.assessment-form.new-title') | translate }}
+</h2>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <div mat-dialog-content class="fields">
+    <mat-form-field appearance="outline" class="wide">
+      <mat-label>{{ 'evaluator.assessment-form.title' | translate }}</mat-label>
+      <input matInput formControlName="title" />
+      @if (isInvalidControl(form, 'title')) {
+        <mat-error>{{ 'evaluator.assessment-form.title-required' | translate }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="wide">
+      <mat-label>{{ 'evaluator.assessment-form.area' | translate }}</mat-label>
+      <mat-select formControlName="area">
+        @for (area of areas; track area) {
+          <mat-option [value]="area">{{ area }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'evaluator.assessment-form.minutes' | translate }}</mat-label>
+      <input matInput type="number" min="1" max="240" formControlName="minutes" />
+      <mat-hint>{{ 'evaluator.assessment-form.minutes-hint' | translate }}</mat-hint>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'evaluator.assessment-form.pass-score' | translate }}</mat-label>
+      <input matInput type="number" min="0" max="100" formControlName="passScore" />
+      <mat-hint>{{ 'evaluator.assessment-form.pass-score-hint' | translate }}</mat-hint>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'evaluator.assessment-form.max-attempts' | translate }}</mat-label>
+      <input matInput type="number" min="0" formControlName="maxAttempts" />
+      <mat-hint>{{ 'evaluator.assessment-form.max-attempts-hint' | translate }}</mat-hint>
+    </mat-form-field>
+
+    @if (store.formError()) {
+      <p class="notice notice-error wide" role="alert">{{ store.formError()! | translate }}</p>
+    }
+  </div>
+  <div mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>{{ 'evaluator.cancel' | translate }}</button>
+    <button mat-flat-button type="submit" [disabled]="store.saving()">{{ 'evaluator.save' | translate }}</button>
+  </div>
+</form>

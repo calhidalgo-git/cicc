@@ -1,0 +1,68 @@
+<h2 mat-dialog-title>
+  {{ (editing ? 'evaluator.question-form.edit-title' : 'evaluator.question-form.new-title') | translate }}
+</h2>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <div mat-dialog-content class="fields">
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'evaluator.question-form.assessment' | translate }}</mat-label>
+      <mat-select formControlName="assessmentId">
+        @for (assessment of data.assessments; track assessment.id) {
+          <mat-option [value]="assessment.id">{{ assessment.title }}</mat-option>
+        }
+      </mat-select>
+      @if (isInvalidControl(form, 'assessmentId')) {
+        <mat-error>{{ 'evaluator.question-form.assessment-required' | translate }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'evaluator.question-form.text' | translate }}</mat-label>
+      <textarea matInput formControlName="text" rows="3"></textarea>
+      @if (isInvalidControl(form, 'text')) {
+        <mat-error>{{ 'evaluator.question-form.text-required' | translate }}</mat-error>
+      }
+    </mat-form-field>
+
+    <fieldset class="options">
+      <legend>{{ 'evaluator.question-form.options' | translate }}</legend>
+      <p class="muted hint">{{ 'evaluator.question-form.options-hint' | translate }}</p>
+      <mat-radio-group formControlName="correct" class="option-list">
+        @for (option of options.controls; track option; let index = $index) {
+          <div class="option-row">
+            <mat-radio-button
+              [value]="index"
+              [attr.aria-label]="'evaluator.question-form.mark-correct' | translate: { count: index + 1 }"
+            />
+            <mat-form-field appearance="outline" subscriptSizing="dynamic" class="option-field">
+              <mat-label>{{ 'evaluator.question-form.option' | translate: { count: index + 1 } }}</mat-label>
+              <input matInput [formControl]="option" />
+            </mat-form-field>
+            <button
+              mat-icon-button
+              type="button"
+              [disabled]="options.length <= 2"
+              [attr.aria-label]="'evaluator.question-form.remove-option' | translate"
+              (click)="removeOption(index)"
+            >
+              ×
+            </button>
+          </div>
+        }
+      </mat-radio-group>
+      <button mat-button type="button" (click)="addOption()">+ {{ 'evaluator.question-form.add-option' | translate }}</button>
+    </fieldset>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'evaluator.question-form.explanation' | translate }}</mat-label>
+      <textarea matInput formControlName="explanation" rows="2"></textarea>
+    </mat-form-field>
+
+    @if (store.formError()) {
+      <p class="notice notice-error" role="alert">{{ store.formError()! | translate }}</p>
+    }
+  </div>
+  <div mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>{{ 'evaluator.cancel' | translate }}</button>
+    <button mat-flat-button type="submit" [disabled]="store.saving()">{{ 'evaluator.save' | translate }}</button>
+  </div>
+</form>

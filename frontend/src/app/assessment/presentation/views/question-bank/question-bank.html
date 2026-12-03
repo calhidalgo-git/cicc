@@ -1,0 +1,98 @@
+<div class="page">
+  <header class="page-header bank-header">
+    <div>
+      <p class="eyebrow"><span aria-hidden="true">⊞</span> {{ 'assessment.catalog.eyebrow' | translate }}</p>
+      <h1 class="page-title">{{ 'evaluator.bank.title' | translate }}</h1>
+      <p class="page-subtitle">{{ 'evaluator.bank.subtitle' | translate }}</p>
+    </div>
+    <div class="actions">
+      @if (iam.hasPermission('add_question')) {
+        <button mat-stroked-button type="button" [disabled]="store.busy() !== null" (click)="store.downloadTemplate()">
+          {{ 'evaluator.bank.template' | translate }}
+        </button>
+        <button mat-stroked-button type="button" [disabled]="store.busy() !== null" (click)="fileInput.click()">
+          {{ (store.busy() === 'import' ? 'evaluator.bank.importing' : 'evaluator.bank.import') | translate }}
+        </button>
+        <input
+          #fileInput
+          type="file"
+          accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          hidden
+          (change)="importFile($event)"
+        />
+        <button
+          mat-flat-button
+          type="button"
+          [disabled]="assessments.assessments().length === 0"
+          (click)="openForm(null)"
+        >
+          + {{ 'evaluator.bank.new' | translate }}
+        </button>
+      }
+    </div>
+  </header>
+
+  @if (store.imported() !== null) {
+    <p class="notice" role="status">{{ 'evaluator.bank.imported' | translate: { count: store.imported() } }}</p>
+  }
+  @if (store.fileError()) {
+    <p class="notice notice-error" role="alert">{{ store.fileError()! | translate }}</p>
+  }
+
+  <mat-form-field appearance="outline" class="filter" subscriptSizing="dynamic">
+    <mat-label>{{ 'evaluator.bank.filter' | translate }}</mat-label>
+    <mat-select [value]="assessmentFilter()" (selectionChange)="filterBy($event.value)">
+      <mat-option [value]="null">{{ 'evaluator.bank.all' | translate }}</mat-option>
+      @for (assessment of assessments.assessments(); track assessment.id) {
+        <mat-option [value]="assessment.id">{{ assessment.title }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  @if (store.questionsError()) {
+    <div class="card empty-state" role="alert">
+      <p>{{ store.questionsError()! | translate }}</p>
+      <button mat-flat-button type="button" (click)="store.loadQuestions()">{{ 'evaluator.retry' | translate }}</button>
+    </div>
+  } @else if (store.loadingQuestions()) {
+    <div class="loading"><mat-spinner diameter="36" /></div>
+  } @else if (filtered().length === 0) {
+    <div class="card empty-state">
+      <p>{{ 'evaluator.bank.empty' | translate }}</p>
+    </div>
+  } @else {
+    <div class="card table-card">
+      <table mat-table [dataSource]="page()">
+        <ng-container matColumnDef="assessment">
+          <th mat-header-cell *matHeaderCellDef>{{ 'evaluator.bank.assessment' | translate }}</th>
+          <td mat-cell *matCellDef="let question">{{ question.assessmentTitle }}</td>
+        </ng-container>
+        <ng-container matColumnDef="text">
+          <th mat-header-cell *matHeaderCellDef>{{ 'evaluator.bank.question' | translate }}</th>
+          <td mat-cell *matCellDef="let question" class="question-text">{{ question.text }}</td>
+        </ng-container>
+        <ng-container matColumnDef="correct">
+          <th mat-header-cell *matHeaderCellDef>{{ 'evaluator.bank.correct' | translate }}</th>
+          <td mat-cell *matCellDef="let question">{{ question.correctOption }}</td>
+        </ng-container>
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">{{ 'evaluator.actions' | translate }}</span></th>
+          <td mat-cell *matCellDef="let question" class="row-actions">
+            @if (iam.hasPermission('change_question')) {
+              <button mat-button type="button" (click)="openForm(question)">{{ 'evaluator.edit' | translate }}</button>
+            }
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr mat-row *matRowDef="let row; columns: columns"></tr>
+      </table>
+      <mat-paginator
+        [length]="filtered().length"
+        [pageSize]="pageSize"
+        [pageIndex]="pageIndex()"
+        [hidePageSize]="true"
+        (page)="changePage($event)"
+      />
+    </div>
+  }
+</div>

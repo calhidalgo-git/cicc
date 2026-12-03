@@ -231,36 +231,18 @@
       "other": "Other"
     },
     "library": {
-      "catalog": {
-        "videos-title": "Video library",
-        "links-title": "Links",
-        "search": "Search resources",
-        "area": "Filter by area",
-        "all-areas": "All areas",
-        "clear": "Clear",
-        "retry": "Retry",
-        "no-results": "No resources match these filters.",
-        "unpublished": "Unpublished",
-        "version-count": "{{count}} versions"
-      },
-      "detail": {
-        "back": "Back to the library",
-        "location": "Location",
-        "open-link": "Open link",
-        "versions-title": "Versions",
-        "no-versions": "This resource has no versions yet.",
-        "version-number": "Version {{number}}",
-        "download": "Download",
-        "no-file": "This version has no file to download."
-      },
-      "error": {
-        "load-resources": "Resources could not be loaded. Try again.",
-        "load-resource": "The resource could not be loaded.",
-        "download": "The file could not be downloaded. Try again.",
-        "no-file": "This version has no file available.",
-        "forbidden": "You do not have permission for this section.",
-        "not-found": "The requested resource or file could not be found."
-      }
+      "title": "Library",
+      "subtitle": "Explore area knowledge and its courses.",
+      "knowledge-title": "Area knowledge",
+      "resources-title": "Resources",
+      "course-count-one": "{{count}} course",
+      "course-count-many": "{{count}} courses",
+      "lesson-count-one": "{{count}} lesson",
+      "lesson-count-many": "{{count}} lessons",
+      "upcoming": "Coming soon",
+      "courses-title": "Courses in this topic",
+      "topic-empty": "This topic does not have any content yet.",
+      "back": "Back to the library"
     },
     "catalog": {
       "eyebrow": "Learn",
@@ -283,20 +265,6 @@
       },
       "empty": "There are no lessons for this filter."
     },
-    "library": {
-      "title": "Library",
-      "subtitle": "Explore area knowledge and its courses.",
-      "knowledge-title": "Area knowledge",
-      "resources-title": "Resources",
-      "course-count-one": "{{count}} course",
-      "course-count-many": "{{count}} courses",
-      "lesson-count-one": "{{count}} lesson",
-      "lesson-count-many": "{{count}} lessons",
-      "upcoming": "Coming soon",
-      "courses-title": "Courses in this topic",
-      "topic-empty": "This topic does not have any content yet.",
-      "back": "Back to the library"
-    },
     "topic-selector": {
       "label": "Library topic",
       "none": "None"
@@ -311,6 +279,109 @@
       "complete": "Your progress could not be saved. Try again.",
       "forbidden": "You do not have permission for this section.",
       "not-found": "We could not find that path or lesson."
+    }
+  },
+  "evaluator": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "retry": "Retry",
+    "actions": "Actions",
+    "error": {
+      "load-questions": "The question bank could not be loaded.",
+      "save": "It could not be saved. Check the data and try again.",
+      "import": "The file could not be imported.",
+      "download": "The file could not be downloaded.",
+      "forbidden": "You do not have permission for this section.",
+      "not-found": "Not found."
+    },
+    "bank": {
+      "title": "Question bank",
+      "subtitle": "Create, edit and import the questions of each assessment.",
+      "template": "Download template",
+      "import": "Import Excel",
+      "importing": "Importing…",
+      "new": "New question",
+      "imported": "{{count}} questions were imported.",
+      "filter": "Assessment",
+      "all": "All assessments",
+      "empty": "There are no questions for this filter.",
+      "assessment": "Assessment",
+      "question": "Question",
+      "correct": "Correct answer"
+    },
+    "question-form": {
+      "new-title": "New question",
+      "edit-title": "Edit question",
+      "assessment": "Assessment",
+      "assessment-required": "Choose an assessment.",
+      "text": "Statement",
+      "text-required": "Write the statement.",
+      "options": "Options",
+      "options-hint": "Mark the correct option. At least two are needed.",
+      "option": "Option {{count}}",
+      "mark-correct": "Mark option {{count}} as correct",
+      "remove-option": "Remove option",
+      "add-option": "Add option",
+      "explanation": "Explanation (shown in the results)"
+    },
+    "assessment-form": {
+      "new-title": "New assessment",
+      "edit-title": "Edit assessment",
+      "title": "Title",
+      "title-required": "Write the title.",
+      "area": "Area",
+      "minutes": "Minutes",
+      "minutes-hint": "From 1 to 240",
+      "pass-score": "Pass score (%)",
+      "pass-score-hint": "From 0 to 100",
+      "max-attempts": "Maximum attempts",
+      "max-attempts-hint": "0 = no limit"
+    },
+    "reports": {
+      "title": "Reports",
+      "subtitle": "Summary of the assessments and of your attempts. The Excel file has the attempts of every user.",
+      "export": "Export attempts",
+      "exporting": "Exporting…",
+      "assessments": "Assessments",
+      "questions": "Questions",
+      "my-attempts": "My attempts",
+      "pass-rate": "Passed attempts",
+      "by-assessment": "By assessment",
+      "legend": "Bar: your best score. Line: pass score.",
+      "row-facts": "{{questions}} questions · {{attempts}} attempts"
+    }
+  },
+  "library": {
+    "catalog": {
+      "videos-title": "Video library",
+      "links-title": "Links",
+      "search": "Search resources",
+      "area": "Filter by area",
+      "all-areas": "All areas",
+      "clear": "Clear",
+      "retry": "Retry",
+      "no-results": "No resources match these filters.",
+      "unpublished": "Unpublished",
+      "version-count": "{{count}} versions"
+    },
+    "detail": {
+      "back": "Back to the library",
+      "location": "Location",
+      "open-link": "Open link",
+      "versions-title": "Versions",
+      "no-versions": "This resource has no versions yet.",
+      "version-number": "Version {{number}}",
+      "download": "Download",
+      "no-file": "This version has no file to download."
+    },
+    "error": {
+      "load-resources": "Resources could not be loaded. Try again.",
+      "load-resource": "The resource could not be loaded.",
+      "download": "The file could not be downloaded. Try again.",
+      "no-file": "This version has no file available.",
+      "forbidden": "You do not have permission for this section.",
+      "not-found": "The requested resource or file could not be found."
     }
   }
 }

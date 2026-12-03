@@ -99,3 +99,9 @@ h1 {
     flex-direction: column;
   }
 }
+
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cicc-space-2);
+}

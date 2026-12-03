@@ -44,85 +44,6 @@
         "username-required": "Ingresa tu usuario.",
         "password-required": "Ingresa tu contraseña.",
         "locked": "Demasiados intentos fallidos. Vuelve a intentarlo en {{minutes}} minutos."
-      },
-      "assessment": {
-        "catalog": {
-          "eyebrow": "Evaluar",
-          "title": "Evaluaciones",
-          "subtitle": "Responde cada evaluación dentro del tiempo disponible y revisa tus resultados al terminar.",
-          "results": "Mis resultados",
-          "loading": "Cargando evaluaciones…",
-          "retry": "Reintentar",
-          "empty": "Todavía no hay evaluaciones disponibles.",
-          "duration": "Duración",
-          "minutes": "{{count}} min",
-          "questions": "Preguntas",
-          "pass-score": "Nota aprobatoria",
-          "attempts": "Intentos restantes",
-          "unlimited": "Sin límite",
-          "attempts-left": "{{count}}",
-          "already-passed": "Aprobada ✓",
-          "resume": "Reanudar",
-          "start": "Iniciar",
-          "unavailable": "Sin intentos disponibles"
-        },
-        "attempt": {
-          "loading": "Cargando evaluación…",
-          "error-title": "No se pudo abrir la evaluación",
-          "back-to-catalog": "Volver a evaluaciones",
-          "eyebrow": "Evaluación",
-          "time-left": "Tiempo restante",
-          "notice-expired": "El tiempo terminó. Esta evaluación se envió automáticamente.",
-          "notice-closed": "La evaluación ya estaba cerrada y se muestran sus resultados.",
-          "progress": "{{answered}} de {{total}} preguntas respondidas",
-          "progress-label": "Progreso de preguntas respondidas",
-          "saved-at": "Guardado {{time}}",
-          "saving": "Guardando respuestas…",
-          "retrying": "Sin conexión, reintentando",
-          "question-number": "Pregunta {{count}}",
-          "choose-answer": "Elige una respuesta",
-          "submit": "Enviar evaluación",
-          "submitting": "Guardando y enviando evaluación…"
-        },
-        "result": {
-          "eyebrow": "Resultado",
-          "passed": "Aprobado",
-          "not-passed": "No aprobado",
-          "correct-count": "{{count}} respuestas correctas",
-          "incorrect-count": "{{count}} incorrectas",
-          "unanswered-count": "{{count}} sin responder",
-          "all-results": "Ver todos mis resultados",
-          "review": "Revisión de respuestas",
-          "your-answer": "Tu respuesta",
-          "unanswered": "Sin responder",
-          "correct-answer": "Respuesta correcta"
-        },
-        "results": {
-          "eyebrow": "Evaluar",
-          "title": "Mis resultados",
-          "subtitle": "Consulta tus evaluaciones completadas y revisa cada respuesta.",
-          "catalog": "Ver evaluaciones",
-          "loading": "Cargando resultados…",
-          "retry": "Reintentar",
-          "empty": "Todavía no has completado ninguna evaluación.",
-          "review": "Revisar respuestas"
-        },
-        "submit-dialog": {
-          "title": "¿Enviar evaluación?",
-          "message": "Después de enviarla no podrás cambiar tus respuestas.",
-          "cancel": "Seguir respondiendo",
-          "confirm": "Enviar"
-        },
-        "error": {
-          "load-assessments": "No se pudieron cargar las evaluaciones. Inténtalo de nuevo.",
-          "start-attempt": "No se pudo iniciar la evaluación. Inténtalo de nuevo.",
-          "load-attempt": "No se pudo cargar la evaluación.",
-          "load-results": "No se pudieron cargar tus resultados. Inténtalo de nuevo.",
-          "save-answers": "No se pudieron guardar tus respuestas.",
-          "submit-attempt": "No se pudo enviar la evaluación. Inténtalo de nuevo.",
-          "forbidden": "No tienes permiso para esta acción o no quedan intentos.",
-          "not-found": "No encontramos la evaluación o el intento solicitado."
-        }
       }
     }
   },
@@ -180,6 +101,85 @@
     "title": "Página no encontrada",
     "content": "La dirección que abriste no existe en CICC.",
     "go-home": "Ir a la vista general"
+  },
+  "assessment": {
+    "catalog": {
+      "eyebrow": "Evaluar",
+      "title": "Evaluaciones",
+      "subtitle": "Responde cada evaluación dentro del tiempo disponible y revisa tus resultados al terminar.",
+      "results": "Mis resultados",
+      "loading": "Cargando evaluaciones…",
+      "retry": "Reintentar",
+      "empty": "Todavía no hay evaluaciones disponibles.",
+      "duration": "Duración",
+      "minutes": "{{count}} min",
+      "questions": "Preguntas",
+      "pass-score": "Nota aprobatoria",
+      "attempts": "Intentos restantes",
+      "unlimited": "Sin límite",
+      "attempts-left": "{{count}}",
+      "already-passed": "Aprobada ✓",
+      "resume": "Reanudar",
+      "start": "Iniciar",
+      "unavailable": "Sin intentos disponibles"
+    },
+    "attempt": {
+      "loading": "Cargando evaluación…",
+      "error-title": "No se pudo abrir la evaluación",
+      "back-to-catalog": "Volver a evaluaciones",
+      "eyebrow": "Evaluación",
+      "time-left": "Tiempo restante",
+      "notice-expired": "El tiempo terminó. Esta evaluación se envió automáticamente.",
+      "notice-closed": "La evaluación ya estaba cerrada y se muestran sus resultados.",
+      "progress": "{{answered}} de {{total}} preguntas respondidas",
+      "progress-label": "Progreso de preguntas respondidas",
+      "saved-at": "Guardado {{time}}",
+      "saving": "Guardando respuestas…",
+      "retrying": "Sin conexión, reintentando",
+      "question-number": "Pregunta {{count}}",
+      "choose-answer": "Elige una respuesta",
+      "submit": "Enviar evaluación",
+      "submitting": "Guardando y enviando evaluación…"
+    },
+    "result": {
+      "eyebrow": "Resultado",
+      "passed": "Aprobado",
+      "not-passed": "No aprobado",
+      "correct-count": "{{count}} respuestas correctas",
+      "incorrect-count": "{{count}} incorrectas",
+      "unanswered-count": "{{count}} sin responder",
+      "all-results": "Ver todos mis resultados",
+      "review": "Revisión de respuestas",
+      "your-answer": "Tu respuesta",
+      "unanswered": "Sin responder",
+      "correct-answer": "Respuesta correcta"
+    },
+    "results": {
+      "eyebrow": "Evaluar",
+      "title": "Mis resultados",
+      "subtitle": "Consulta tus evaluaciones completadas y revisa cada respuesta.",
+      "catalog": "Ver evaluaciones",
+      "loading": "Cargando resultados…",
+      "retry": "Reintentar",
+      "empty": "Todavía no has completado ninguna evaluación.",
+      "review": "Revisar respuestas"
+    },
+    "submit-dialog": {
+      "title": "¿Enviar evaluación?",
+      "message": "Después de enviarla no podrás cambiar tus respuestas.",
+      "cancel": "Seguir respondiendo",
+      "confirm": "Enviar"
+    },
+    "error": {
+      "load-assessments": "No se pudieron cargar las evaluaciones. Inténtalo de nuevo.",
+      "start-attempt": "No se pudo iniciar la evaluación. Inténtalo de nuevo.",
+      "load-attempt": "No se pudo cargar la evaluación.",
+      "load-results": "No se pudieron cargar tus resultados. Inténtalo de nuevo.",
+      "save-answers": "No se pudieron guardar tus respuestas.",
+      "submit-attempt": "No se pudo enviar la evaluación. Inténtalo de nuevo.",
+      "forbidden": "No tienes permiso para esta acción o no quedan intentos.",
+      "not-found": "No encontramos la evaluación o el intento solicitado."
+    }
   },
   "learning": {
     "retry": "Reintentar",

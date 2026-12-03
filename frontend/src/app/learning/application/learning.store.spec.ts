@@ -55,6 +55,34 @@ describe('LearningStore', () => {
     expect(store.totalPercent()).toBe(25);
   });
 
+  it('loads the current user lessons from the lessons endpoint', () => {
+    store.loadMyLessons();
+    http.expectOne('/api/v1/lessons').flush([
+      {
+        id: 12,
+        learningPathSlug: 'ruta-a',
+        learningPathTitle: 'Ruta A',
+        position: 2,
+        title: 'Lección 2',
+        completed: true,
+      },
+      {
+        id: 11,
+        learningPathSlug: 'ruta-a',
+        learningPathTitle: 'Ruta A',
+        position: 1,
+        title: 'Lección 1',
+        completed: false,
+      },
+    ]);
+
+    expect(store.myLessons().map((item) => [item.id, item.position, item.completed])).toEqual([
+      [12, 2, true],
+      [11, 1, false],
+    ]);
+    expect(store.myLessonsLoaded()).toBe(true);
+  });
+
   it('loads a lesson together with its path, and completing it updates lesson, path and catalog', () => {
     store.loadPaths();
     http.expectOne('/api/v1/learning-paths').flush([path('ruta-a', 0), path('ruta-b', 0)]);

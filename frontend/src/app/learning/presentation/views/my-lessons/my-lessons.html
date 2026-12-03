@@ -1,0 +1,73 @@
+<div class="page">
+  <header class="page-header">
+    <p class="eyebrow"><span aria-hidden="true">▤</span> {{ 'learning.my-lessons.eyebrow' | translate }}</p>
+    <h1 class="page-title">{{ 'learning.my-lessons.title' | translate }}</h1>
+    <p class="page-subtitle">{{ 'learning.my-lessons.subtitle' | translate }}</p>
+  </header>
+
+  <div class="filters" role="group" [attr.aria-label]="'learning.my-lessons.filter-label' | translate">
+    <button
+      type="button"
+      class="filter-button"
+      [class.selected]="filter() === 'all'"
+      [attr.aria-pressed]="filter() === 'all'"
+      (click)="filter.set('all')"
+    >
+      {{ 'learning.my-lessons.filter.all' | translate }}
+    </button>
+    <button
+      type="button"
+      class="filter-button"
+      [class.selected]="filter() === 'pending'"
+      [attr.aria-pressed]="filter() === 'pending'"
+      (click)="filter.set('pending')"
+    >
+      {{ 'learning.my-lessons.filter.pending' | translate }}
+    </button>
+    <button
+      type="button"
+      class="filter-button"
+      [class.selected]="filter() === 'completed'"
+      [attr.aria-pressed]="filter() === 'completed'"
+      (click)="filter.set('completed')"
+    >
+      {{ 'learning.my-lessons.filter.completed' | translate }}
+    </button>
+  </div>
+
+  @if (store.error()) {
+    <div class="card empty-state" role="alert">
+      <p>{{ store.error()! | translate }}</p>
+      <button type="button" class="filter-button selected" (click)="store.loadMyLessons()">
+        {{ 'learning.retry' | translate }}
+      </button>
+    </div>
+  } @else if (!store.myLessonsLoaded()) {
+    <div class="loading"><mat-spinner diameter="40" /></div>
+  } @else if (store.myLessons().length === 0) {
+    <div class="card empty-state">
+      <p>{{ 'learning.my-lessons.empty' | translate }}</p>
+    </div>
+  } @else if (groups().length === 0) {
+    <div class="card empty-state">
+      <p>{{ 'learning.my-lessons.no-filter-results' | translate }}</p>
+    </div>
+  } @else {
+    @for (group of groups(); track group.slug) {
+      <section class="group">
+        <h2 class="section-title">{{ group.title }}</h2>
+        <div class="lesson-list">
+          @for (lesson of group.lessons; track lesson.id) {
+            <a class="card card-interactive lesson" [routerLink]="['/paths', lesson.learningPathSlug, 'lessons', lesson.position]">
+              <span class="lesson-position">{{ lesson.position }}</span>
+              <span class="lesson-title">{{ lesson.title }}</span>
+              @if (lesson.completed) {
+                <span class="completed" [attr.aria-label]="'learning.completed' | translate">✓</span>
+              }
+            </a>
+          }
+        </div>
+      </section>
+    }
+  }
+</div>

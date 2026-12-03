@@ -6,16 +6,26 @@ import { environment } from '../../../environments/environment';
 import { LearningPath } from '../domain/model/learning-path.entity';
 import { LearningPathDetail } from '../domain/model/learning-path-detail.entity';
 import { Lesson } from '../domain/model/lesson.entity';
+import { LessonSummary } from '../domain/model/lesson-summary.entity';
 import { LearningPathAssembler } from './learning-assembler';
 import { LearningPathDetailResource, LearningPathResource, LessonDetailResource } from './learning-response';
+import { LessonSummaryAssembler } from './lesson-summary-assembler';
+import { LessonSummaryResource } from './lesson-summary-response';
 
 @Injectable({
   providedIn: 'root',
 })
 export class LearningApi extends BaseApi {
   readonly #assembler = new LearningPathAssembler();
+  readonly #lessonSummaryAssembler = new LessonSummaryAssembler();
   readonly #paths = `${environment.platformProviderApiBaseUrl}${environment.platformProviderLearningPathsEndpointPath}`;
   readonly #lessons = `${environment.platformProviderApiBaseUrl}${environment.platformProviderLessonsEndpointPath}`;
+
+  getLessons(): Observable<LessonSummary[]> {
+    return this.http
+      .get<LessonSummaryResource[]>(this.#lessons)
+      .pipe(map((resources) => resources.map((resource) => this.#lessonSummaryAssembler.toEntityFromResource(resource))));
+  }
 
   getPaths(): Observable<LearningPath[]> {
     return this.http

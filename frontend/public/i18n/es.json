@@ -135,10 +135,24 @@
       "clear": "Limpiar",
       "no-results": "Ninguna ruta coincide con la búsqueda."
     },
+    "my-lessons": {
+      "eyebrow": "Aprender",
+      "title": "Mis lecciones",
+      "subtitle": "Continúa tus cursos o repasa las lecciones que ya completaste.",
+      "filter-label": "Filtrar lecciones",
+      "filter": {
+        "all": "Todas",
+        "pending": "Pendientes",
+        "completed": "Completadas"
+      },
+      "empty": "Todavía no tienes lecciones asignadas.",
+      "no-filter-results": "No hay lecciones que coincidan con este filtro."
+    },
     "error": {
       "load-paths": "No se pudieron cargar las rutas. Inténtalo de nuevo.",
       "load-path": "No se pudo cargar la ruta.",
       "load-lesson": "No se pudo cargar la lección.",
+      "load-lessons": "No se pudieron cargar tus lecciones. Inténtalo de nuevo.",
       "complete": "No se pudo guardar tu avance. Inténtalo de nuevo.",
       "forbidden": "No tienes permiso para esta sección.",
       "not-found": "No encontramos esa ruta o lección."

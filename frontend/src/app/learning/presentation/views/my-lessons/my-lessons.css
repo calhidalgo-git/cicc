@@ -1,0 +1,93 @@
+.eyebrow {
+  display: inline-flex;
+  gap: var(--cicc-space-2);
+  align-items: center;
+  font: var(--mat-sys-label-large);
+  color: var(--mat-sys-primary);
+  margin: 0 0 var(--cicc-space-2);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cicc-space-2);
+  margin-bottom: var(--cicc-space-5);
+}
+
+.filter-button {
+  border: var(--cicc-border);
+  border-radius: 999px;
+  padding: var(--cicc-space-2) var(--cicc-space-4);
+  background: var(--cicc-card);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-label-large);
+  cursor: pointer;
+  transition: background var(--cicc-transition);
+}
+
+.filter-button:hover {
+  background: var(--cicc-soft-primary);
+}
+
+.filter-button.selected {
+  background: var(--mat-sys-primary);
+  border-color: var(--mat-sys-primary);
+  color: var(--mat-sys-on-primary);
+}
+
+.group {
+  margin-bottom: var(--cicc-space-6);
+}
+
+.lesson-list {
+  display: grid;
+  gap: var(--cicc-space-3);
+}
+
+.lesson {
+  display: flex;
+  gap: var(--cicc-space-3);
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.lesson-position {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 2rem;
+  border-radius: 50%;
+  background: var(--cicc-soft-primary);
+  color: var(--mat-sys-primary);
+  font: var(--mat-sys-label-large);
+}
+
+.lesson-title {
+  flex: 1;
+  font: var(--mat-sys-body-large);
+}
+
+.completed {
+  color: var(--mat-sys-tertiary);
+  font-weight: 700;
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  padding: var(--cicc-space-7);
+}
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--cicc-space-3);
+  padding: var(--cicc-space-6);
+  text-align: center;
+}
+
+.empty-state p {
+  margin: 0;
+}

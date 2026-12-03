@@ -5,6 +5,7 @@ import { LearningApi } from '../infrastructure/learning-api';
 import { LearningPath } from '../domain/model/learning-path.entity';
 import { LearningPathDetail } from '../domain/model/learning-path-detail.entity';
 import { Lesson } from '../domain/model/lesson.entity';
+import { LessonSummary } from '../domain/model/lesson-summary.entity';
 
 export const AREAS = ['Mainframe', 'Distribuido', 'Transversal'] as const;
 
@@ -25,6 +26,11 @@ export class LearningStore {
   readonly #lessonSignal = signal<Lesson | null>(null);
   readonly lesson = this.#lessonSignal.asReadonly();
 
+  readonly #myLessonsSignal = signal<LessonSummary[]>([]);
+  readonly myLessons = this.#myLessonsSignal.asReadonly();
+  readonly #myLessonsLoadedSignal = signal<boolean>(false);
+  readonly myLessonsLoaded = this.#myLessonsLoadedSignal.asReadonly();
+
   readonly #completingSignal = signal<boolean>(false);
   readonly completing = this.#completingSignal.asReadonly();
 
@@ -37,6 +43,21 @@ export class LearningStore {
     const done = this.paths().reduce((sum, path) => sum + path.completedCount, 0);
     return lessons === 0 ? 0 : Math.round((100 * done) / lessons);
   });
+
+  loadMyLessons(): void {
+    this.#errorSignal.set(null);
+    this.#myLessonsLoadedSignal.set(false);
+    this.#learningApi.getLessons().subscribe({
+      next: (lessons) => {
+        this.#myLessonsSignal.set(lessons);
+        this.#myLessonsLoadedSignal.set(true);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.#myLessonsLoadedSignal.set(true);
+        this.#errorSignal.set(this.#formatError(err, 'learning.error.load-lessons'));
+      },
+    });
+  }
 
   loadPaths(): void {
     this.#errorSignal.set(null);

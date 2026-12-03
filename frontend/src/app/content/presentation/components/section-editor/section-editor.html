@@ -1,0 +1,55 @@
+<h2 mat-dialog-title>{{ 'content.editor.title' | translate }}</h2>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <div mat-dialog-content class="fields">
+    <p class="muted hint">{{ 'content.editor.hint' | translate }}</p>
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'content.editor.page-title' | translate }}</mat-label>
+      <input matInput formControlName="title" />
+      @if (form.controls.title.invalid && form.controls.title.touched) {
+        <mat-error>{{ 'content.editor.title-required' | translate }}</mat-error>
+      }
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'content.editor.intro' | translate }}</mat-label>
+      <textarea matInput formControlName="introHtml" rows="4" class="code"></textarea>
+    </mat-form-field>
+
+    <h3 class="blocks-title">{{ 'content.editor.blocks' | translate }}</h3>
+    @for (block of blocks.controls; track block; let index = $index; let last = $last) {
+      <fieldset class="block" [formGroup]="block">
+        <legend>{{ 'content.editor.block' | translate: { count: index + 1 } }}</legend>
+        <div class="block-tools">
+          <button mat-button type="button" [disabled]="index === 0" (click)="moveBlock(index, -1)">
+            ↑ {{ 'content.editor.up' | translate }}
+          </button>
+          <button mat-button type="button" [disabled]="last" (click)="moveBlock(index, 1)">
+            ↓ {{ 'content.editor.down' | translate }}
+          </button>
+          <button mat-button type="button" class="remove" (click)="removeBlock(index)">
+            × {{ 'content.editor.remove' | translate }}
+          </button>
+        </div>
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'content.editor.block-title' | translate }}</mat-label>
+          <input matInput formControlName="title" />
+          @if (block.controls.title.invalid && block.controls.title.touched) {
+            <mat-error>{{ 'content.editor.block-title-required' | translate }}</mat-error>
+          }
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'content.editor.block-body' | translate }}</mat-label>
+          <textarea matInput formControlName="bodyHtml" rows="6" class="code"></textarea>
+        </mat-form-field>
+      </fieldset>
+    }
+    <button mat-stroked-button type="button" (click)="addBlock()">+ {{ 'content.editor.add-block' | translate }}</button>
+
+    @if (store.saveError()) {
+      <p class="notice notice-error" role="alert">{{ store.saveError()! | translate }}</p>
+    }
+  </div>
+  <div mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>{{ 'shell.cancel' | translate }}</button>
+    <button mat-flat-button type="submit" [disabled]="store.saving()">{{ 'content.editor.save' | translate }}</button>
+  </div>
+</form>

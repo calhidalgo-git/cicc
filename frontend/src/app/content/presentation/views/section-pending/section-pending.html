@@ -5,6 +5,11 @@
       {{ section()?.label ?? slug() }}
     </p>
     <h1 class="page-title">{{ store.page()?.title ?? section()?.label ?? slug() }}</h1>
+    @if (iam.hasPermission('change_sectionpage') && store.page()) {
+      <button mat-stroked-button type="button" class="edit-content" (click)="editContent()">
+        ✎ {{ 'content.editor.open' | translate }}
+      </button>
+    }
   </header>
 
   @if (store.error()) {

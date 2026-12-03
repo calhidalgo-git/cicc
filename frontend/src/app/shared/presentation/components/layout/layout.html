@@ -102,6 +102,9 @@
                 }
               </span>
             </div>
+            <button mat-menu-item type="button" (click)="changePassword()">
+              {{ 'shell.change-password' | translate }}
+            </button>
             <button mat-menu-item type="button" (click)="signOut()">
               {{ 'shell.sign-out' | translate }}
             </button>

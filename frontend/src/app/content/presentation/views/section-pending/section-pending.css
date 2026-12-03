@@ -27,3 +27,7 @@
   border-top: var(--cicc-border);
   padding-top: var(--cicc-space-5);
 }
+
+.edit-content {
+  margin-top: var(--cicc-space-3);
+}

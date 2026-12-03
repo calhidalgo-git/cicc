@@ -36,4 +36,17 @@ export class ContentApi extends BaseApi {
       )
       .pipe(map((resource) => this.#assembler.toSectionPageFromResource(resource)));
   }
+
+  /** Saves the theory of a section: title, introduction and blocks, all as HTML the server sanitizes. */
+  updateSectionPage(
+    slug: string,
+    body: { title: string; introHtml: string; blocks: { title: string; bodyHtml: string }[] },
+  ): Observable<SectionPage> {
+    return this.http
+      .put<SectionPageResource>(
+        `${this.#baseUrl}${environment.platformProviderSectionPagesEndpointPath}/${slug}`,
+        body,
+      )
+      .pipe(map((resource) => this.#assembler.toSectionPageFromResource(resource)));
+  }
 }

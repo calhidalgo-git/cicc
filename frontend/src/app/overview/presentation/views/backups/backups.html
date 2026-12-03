@@ -1,0 +1,44 @@
+<div class="page">
+  <header class="page-header">
+    <p class="eyebrow"><span aria-hidden="true">↺</span> {{ 'shell.group.manage' | translate }}</p>
+    <h1 class="page-title">{{ 'backups.title' | translate }}</h1>
+    <p class="page-subtitle">{{ 'backups.subtitle' | translate }}</p>
+  </header>
+
+  @if (store.error()) {
+    <p class="notice notice-error" role="alert">{{ store.error()! | translate }}</p>
+  }
+
+  <div class="grid">
+    <section class="card">
+      <h2 class="section-title">{{ 'backups.export.title' | translate }}</h2>
+      <p class="muted">{{ 'backups.export.description' | translate }}</p>
+      <button mat-flat-button type="button" [disabled]="store.busy() !== null" (click)="store.exportBackup()">
+        {{ (store.busy() === 'export' ? 'backups.export.working' : 'backups.export.action') | translate }}
+      </button>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">{{ 'backups.restore.title' | translate }}</h2>
+      <p class="muted">{{ 'backups.restore.description' | translate }}</p>
+      <button mat-stroked-button type="button" [disabled]="store.busy() !== null" (click)="fileInput.click()">
+        {{ (store.busy() === 'restore' ? 'backups.restore.working' : 'backups.restore.action') | translate }}
+      </button>
+      <input #fileInput type="file" accept=".json,application/json" hidden (change)="restoreFile($event)" />
+    </section>
+  </div>
+
+  @if (store.restored(); as restored) {
+    <section class="card result" role="status">
+      <h2 class="section-title">{{ 'backups.restore.done' | translate }}</h2>
+      <ul class="tables">
+        @for (item of restored; track item.table) {
+          <li>
+            <span>{{ item.table }}</span>
+            <strong>{{ item.rows }}</strong>
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</div>

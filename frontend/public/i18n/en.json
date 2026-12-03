@@ -16,7 +16,9 @@
       "knowledge": "Area knowledge",
       "evaluate": "Evaluate",
       "manage": "Manage"
-    }
+    },
+    "cancel": "Cancel",
+    "change-password": "Change my password"
   },
   "roles": {
     "ROLE_PARTICIPANT": "Participant",
@@ -84,7 +86,26 @@
       "load-page": "This section could not be loaded.",
       "load-navigation": "The menu could not be loaded.",
       "forbidden": "Your role cannot open this section.",
-      "not-found": "This section does not exist."
+      "not-found": "This section does not exist.",
+      "save-page": "The theory could not be saved."
+    },
+    "editor": {
+      "open": "Edit content",
+      "title": "Edit content",
+      "hint": "The introduction and the blocks are written in HTML. The server cleans it when saving.",
+      "page-title": "Title",
+      "title-required": "Write the title.",
+      "intro": "Introduction (HTML)",
+      "blocks": "Blocks",
+      "block": "Block {{count}}",
+      "up": "Up",
+      "down": "Down",
+      "remove": "Remove",
+      "block-title": "Block title",
+      "block-title-required": "Each block needs a title.",
+      "block-body": "Content (HTML)",
+      "add-block": "Add block",
+      "save": "Save content"
     }
   },
   "rich-content": {
@@ -100,7 +121,11 @@
   "page-not-found": {
     "title": "Page not found",
     "content": "The address you opened does not exist in CICC.",
-    "go-home": "Go to the overview"
+    "go-home": "Go to the overview",
+    "forbidden": {
+      "title": "You do not have permission for this section",
+      "content": "Your role cannot open this screen. If you need it, ask an administrator."
+    }
   },
   "assessment": {
     "catalog": {
@@ -382,6 +407,114 @@
       "no-file": "This version has no file available.",
       "forbidden": "You do not have permission for this section.",
       "not-found": "The requested resource or file could not be found."
+    }
+  },
+  "accounts": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "retry": "Retry",
+    "actions": "Actions",
+    "password-policy": "At least 8 characters, not only digits and different from the username.",
+    "password-error": {
+      "short": "The password must have at least 8 characters.",
+      "digits": "The password cannot be only digits.",
+      "username": "The password cannot be the username.",
+      "mismatch": "The new passwords do not match."
+    },
+    "error": {
+      "load-users": "The list of users could not be loaded.",
+      "load-roles": "The roles could not be loaded.",
+      "save": "It could not be saved. Check the data and try again.",
+      "password": "The password could not be changed.",
+      "username-taken": "An account with that username already exists.",
+      "self-deactivation": "You cannot deactivate your own account.",
+      "forbidden": "You do not have permission for this section.",
+      "not-found": "Not found."
+    },
+    "users": {
+      "title": "Users",
+      "subtitle": "Create accounts and turn each person's access on or off.",
+      "new": "New user",
+      "search": "Search by username or name",
+      "empty": "No users match.",
+      "username": "Username",
+      "full-name": "Name",
+      "roles": "Roles",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "me": "You",
+      "no-delete": "Accounts are not deleted: they are deactivated, to keep their progress, attempts and audit."
+    },
+    "user-form": {
+      "title": "New user",
+      "username": "Username",
+      "username-hint": "3 to 50 letters, digits or . @ + - _",
+      "username-invalid": "Use 3 to 50 letters, digits or . @ + - _",
+      "full-name": "Full name",
+      "password": "Initial password",
+      "role": "Role",
+      "create": "Create user"
+    },
+    "roles": {
+      "title": "Roles and permissions",
+      "subtitle": "The four roles of the platform and the permissions each one grants. They are changed in the server.",
+      "permission-count": "{{count}} permissions"
+    },
+    "change-password": {
+      "title": "Change my password",
+      "current": "Current password",
+      "new": "New password",
+      "confirmation": "Repeat the new password",
+      "save": "Change password",
+      "done": "Your password was changed. Use it the next time you sign in."
+    }
+  },
+  "audit": {
+    "title": "Audit",
+    "subtitle": "What was done in the platform, newest first.",
+    "search": "Filter by user or action",
+    "limit": "Show",
+    "latest": "Latest {{count}}",
+    "retry": "Retry",
+    "empty": "No records match.",
+    "date": "Date",
+    "user": "User",
+    "action": "Action",
+    "time-zone": "Dates in Lima time.",
+    "error": {
+      "load": "The audit could not be loaded.",
+      "forbidden": "You do not have permission for this section."
+    }
+  },
+  "backups": {
+    "title": "Backups",
+    "subtitle": "Download or restore the content of the platform as a JSON file.",
+    "export": {
+      "title": "Download backup",
+      "description": "It has resources, paths, lessons, theory, assessments, questions, progress, attempts and audit. It has no passwords, protected data nor attachments.",
+      "action": "Download backup",
+      "working": "Preparing backup…"
+    },
+    "restore": {
+      "title": "Restore backup",
+      "description": "It only works on a new installation, without progress or attempts. It replaces the content with the one of the file.",
+      "action": "Choose file and restore",
+      "working": "Restoring…",
+      "done": "Backup restored: rows per table"
+    },
+    "confirm": {
+      "title": "Restore the backup?",
+      "message": "It only works on a new installation: if the database already has progress or attempts, nothing is restored. The current content is replaced with the one of the file.",
+      "restore": "Restore"
+    },
+    "error": {
+      "export": "The backup could not be downloaded.",
+      "restore": "The backup could not be restored.",
+      "not-empty": "The database already has progress or attempts: a backup is only restored on a new installation.",
+      "forbidden": "You do not have permission for this section."
     }
   }
 }

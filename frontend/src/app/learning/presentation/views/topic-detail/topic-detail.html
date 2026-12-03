@@ -18,6 +18,11 @@
     <header class="page-header">
       <p class="eyebrow"><span aria-hidden="true">▤</span> {{ 'learning.library.title' | translate }}</p>
       <h1 class="page-title">{{ page.title || topic()?.label || slug() }}</h1>
+      @if (iam.hasPermission('change_sectionpage')) {
+        <button mat-stroked-button type="button" class="edit-content" (click)="editContent()">
+          ✎ {{ 'content.editor.open' | translate }}
+        </button>
+      }
     </header>
 
     @if (!page.empty) {

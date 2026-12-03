@@ -3,6 +3,7 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
+import { MatDialog } from '@angular/material/dialog';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { TranslatePipe } from '@ngx-translate/core';
@@ -11,10 +12,7 @@ import { ThemeToggle } from '../theme-toggle/theme-toggle';
 import { IamStore } from '../../../../iam/application/iam.store';
 import { ContentStore } from '../../../../content/application/content.store';
 import { Section } from '../../../../content/domain/model/section.entity';
-import { LearningStore } from '../../../../learning/application/learning.store';
-import { LibraryStore } from '../../../../library/application/library.store';
-import { AssessmentsStore } from '../../../../assessment/application/assessments.store';
-import { SearchStore } from '../../../../search/application/search.store';
+import { ChangePassword } from '../../../../iam/presentation/components/change-password/change-password';
 
 interface NavigationEntry {
   section: Section;
@@ -50,11 +48,8 @@ const GROUP_ORDER = ['start', 'learn', 'evaluate', 'manage'];
 export class Layout {
   readonly iamStore = inject(IamStore);
   readonly contentStore = inject(ContentStore);
-  readonly learningStore = inject(LearningStore);
-  readonly libraryStore = inject(LibraryStore);
-  readonly assessmentsStore = inject(AssessmentsStore);
-  readonly searchStore = inject(SearchStore);
   #router = inject(Router);
+  readonly #dialog = inject(MatDialog);
   readonly collapsed = signal(localStorage.getItem('cicc.sidebar') === 'collapsed');
   readonly mobileOpen = signal(false);
   readonly expanded = signal<Set<string>>(new Set(JSON.parse(localStorage.getItem('cicc.nav.expanded') ?? '[]')));
@@ -107,12 +102,12 @@ export class Layout {
     this.#router.navigate(['/search'], { queryParams: { q: text } }).then();
   }
 
+  /** The stores are emptied by SessionCleanup when the user becomes null. */
   signOut(): void {
-    this.contentStore.reset();
-    this.learningStore.reset();
-    this.libraryStore.reset();
-    this.assessmentsStore.reset();
-    this.searchStore.reset();
     this.iamStore.signOut();
+  }
+
+  changePassword(): void {
+    this.#dialog.open(ChangePassword, { data: this.iamStore.currentUser()?.username ?? '', autoFocus: 'first-tabbable' });
   }
 }

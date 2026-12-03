@@ -16,6 +16,7 @@ export const AREAS = ['Mainframe', 'Distribuido', 'Transversal'] as const;
 })
 export class LearningStore {
   readonly #learningApi = inject(LearningApi);
+  #sessionGeneration = 0;
 
   readonly #pathsSignal = signal<LearningPath[]>([]);
   readonly paths = this.#pathsSignal.asReadonly();
@@ -58,36 +59,56 @@ export class LearningStore {
   });
 
   loadPaths(): void {
+    const generation = this.#sessionGeneration;
     this.#errorSignal.set(null);
     this.#learningApi
       .getPaths()
       .pipe(retry(1))
       .subscribe({
         next: (paths) => {
+          if (!this.#isCurrentSession(generation)) return;
           this.#pathsSignal.set([...paths].sort((a, b) => a.position - b.position));
           this.#pathsLoadedSignal.set(true);
         },
-        error: (err: HttpErrorResponse) => this.#errorSignal.set(this.#formatError(err, 'learning.error.load-paths')),
+        error: (err: HttpErrorResponse) => {
+          if (this.#isCurrentSession(generation)) {
+            this.#errorSignal.set(this.#formatError(err, 'learning.error.load-paths'));
+          }
+        },
       });
   }
 
   loadPath(slug: string): void {
+    const generation = this.#sessionGeneration;
     if (this.#pathSignal()?.slug !== slug) {
       this.#pathSignal.set(null);
     }
     this.#errorSignal.set(null);
     this.#learningApi.getPath(slug).subscribe({
-      next: (path) => this.#pathSignal.set(path),
-      error: (err: HttpErrorResponse) => this.#errorSignal.set(this.#formatError(err, 'learning.error.load-path')),
+      next: (path) => {
+        if (this.#isCurrentSession(generation)) this.#pathSignal.set(path);
+      },
+      error: (err: HttpErrorResponse) => {
+        if (this.#isCurrentSession(generation)) {
+          this.#errorSignal.set(this.#formatError(err, 'learning.error.load-path'));
+        }
+      },
     });
   }
 
   loadLesson(slug: string, position: number): void {
+    const generation = this.#sessionGeneration;
     this.#lessonSignal.set(null);
     this.#errorSignal.set(null);
     this.#learningApi.getLesson(slug, position).subscribe({
-      next: (lesson) => this.#lessonSignal.set(lesson),
-      error: (err: HttpErrorResponse) => this.#errorSignal.set(this.#formatError(err, 'learning.error.load-lesson')),
+      next: (lesson) => {
+        if (this.#isCurrentSession(generation)) this.#lessonSignal.set(lesson);
+      },
+      error: (err: HttpErrorResponse) => {
+        if (this.#isCurrentSession(generation)) {
+          this.#errorSignal.set(this.#formatError(err, 'learning.error.load-lesson'));
+        }
+      },
     });
     if (this.#pathSignal()?.slug !== slug) {
       this.loadPath(slug);
@@ -95,42 +116,54 @@ export class LearningStore {
   }
 
   loadLessons(): void {
+    const generation = this.#sessionGeneration;
     this.#errorSignal.set(null);
     this.#learningApi
       .getLessons()
       .pipe(retry(1))
       .subscribe({
         next: (lessons) => {
+          if (!this.#isCurrentSession(generation)) return;
           this.#lessonsSignal.set([...lessons].sort((a, b) => a.position - b.position));
           this.#lessonsLoadedSignal.set(true);
         },
-        error: (err: HttpErrorResponse) =>
-          this.#errorSignal.set(this.#formatError(err, 'learning.error.load-lessons')),
+        error: (err: HttpErrorResponse) => {
+          if (this.#isCurrentSession(generation)) {
+            this.#errorSignal.set(this.#formatError(err, 'learning.error.load-lessons'));
+          }
+        },
       });
   }
 
   loadTopics(): void {
     if (this.#topicsLoadedSignal()) return;
+    const generation = this.#sessionGeneration;
     this.#topicsErrorSignal.set(null);
     this.#learningApi
       .getKnowledgeTopics()
       .pipe(retry(1))
       .subscribe({
         next: (topics) => {
+          if (!this.#isCurrentSession(generation)) return;
           this.#topicsSignal.set(topics);
           this.#topicsLoadedSignal.set(true);
         },
-        error: (err: HttpErrorResponse) =>
-          this.#topicsErrorSignal.set(this.#formatError(err, 'learning.error.load-topics')),
+        error: (err: HttpErrorResponse) => {
+          if (this.#isCurrentSession(generation)) {
+            this.#topicsErrorSignal.set(this.#formatError(err, 'learning.error.load-topics'));
+          }
+        },
       });
   }
 
   updatePathTopic(path: LearningPathDetail, topic: string | null): void {
     if (this.#topicUpdatingSignal() || path.topic === topic) return;
+    const generation = this.#sessionGeneration;
     this.#topicUpdatingSignal.set(true);
     this.#topicUpdateErrorSignal.set(null);
     this.#learningApi.updatePathTopic(path.id, topic).subscribe({
       next: () => {
+        if (!this.#isCurrentSession(generation)) return;
         this.#topicUpdatingSignal.set(false);
         if (this.#pathSignal()?.id === path.id) this.#pathSignal.update((current) => current?.withTopic(topic) ?? null);
         this.#pathsSignal.update((paths) =>
@@ -139,6 +172,7 @@ export class LearningStore {
         if (this.#topicsLoadedSignal()) this.#applyPathTopicChange(path, topic);
       },
       error: (err: HttpErrorResponse) => {
+        if (!this.#isCurrentSession(generation)) return;
         this.#topicUpdatingSignal.set(false);
         this.#topicUpdateErrorSignal.set(this.#formatError(err, 'learning.error.update-topic'));
       },
@@ -151,9 +185,11 @@ export class LearningStore {
    */
   completeLesson(lesson: Lesson): void {
     if (lesson.completed || this.#completingSignal()) return;
+    const generation = this.#sessionGeneration;
     this.#completingSignal.set(true);
     this.#learningApi.completeLesson(lesson.id).subscribe({
       next: () => {
+        if (!this.#isCurrentSession(generation)) return;
         this.#completingSignal.set(false);
         const current = this.#lessonSignal();
         if (current?.id === lesson.id) {
@@ -188,6 +224,7 @@ export class LearningStore {
         this.#updateTopicProgress(lesson);
       },
       error: () => {
+        if (!this.#isCurrentSession(generation)) return;
         this.#completingSignal.set(false);
         this.#errorSignal.set('learning.error.complete');
       },
@@ -195,6 +232,23 @@ export class LearningStore {
   }
 
   clearError(): void {
+    this.#errorSignal.set(null);
+  }
+
+  reset(): void {
+    this.#sessionGeneration += 1;
+    this.#pathsSignal.set([]);
+    this.#pathsLoadedSignal.set(false);
+    this.#pathSignal.set(null);
+    this.#lessonSignal.set(null);
+    this.#lessonsSignal.set([]);
+    this.#lessonsLoadedSignal.set(false);
+    this.#topicsSignal.set([]);
+    this.#topicsLoadedSignal.set(false);
+    this.#topicsErrorSignal.set(null);
+    this.#topicUpdatingSignal.set(false);
+    this.#topicUpdateErrorSignal.set(null);
+    this.#completingSignal.set(false);
     this.#errorSignal.set(null);
   }
 
@@ -258,6 +312,10 @@ export class LearningStore {
       completedCount,
       percent: lessonCount === 0 ? 0 : Math.round((100 * completedCount) / lessonCount),
     });
+  }
+
+  #isCurrentSession(generation: number): boolean {
+    return generation === this.#sessionGeneration;
   }
 
   #formatError(error: HttpErrorResponse, fallback: string): string {

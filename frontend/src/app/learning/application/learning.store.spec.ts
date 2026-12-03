@@ -166,6 +166,59 @@ describe('LearningStore', () => {
     expect(store.topics()[0].completedCount).toBe(1);
   });
 
+  it('resets cached learning data and loaded flags between users', () => {
+    store.loadPaths();
+    http.expectOne('/api/v1/learning-paths').flush([path('ruta-a', 1)]);
+    store.loadPath('ruta-a');
+    http.expectOne('/api/v1/learning-paths/ruta-a').flush({
+      ...path('ruta-a', 1),
+      introHtml: '',
+      lessons: [{ id: 11, position: 1, title: 'Lección 1', completed: true }],
+    });
+    store.loadLesson('ruta-a', 1);
+    http.expectOne('/api/v1/learning-paths/ruta-a/lessons/1').flush(lesson(1, true));
+    store.loadLessons();
+    http.expectOne('/api/v1/lessons').flush([
+      {
+        id: 11,
+        learningPathSlug: 'ruta-a',
+        learningPathTitle: 'Ruta ruta-a',
+        position: 1,
+        title: 'Lección 1',
+        completed: true,
+      },
+    ]);
+    store.loadTopics();
+    http.expectOne('/api/v1/knowledge-topics').flush([
+      {
+        slug: 'mainframe',
+        label: 'Mainframe',
+        courses: [],
+        lessonCount: 0,
+        completedCount: 0,
+        percent: 0,
+      },
+    ]);
+    expect(store.pathsLoaded()).toBe(true);
+    expect(store.lessonsLoaded()).toBe(true);
+    expect(store.topicsLoaded()).toBe(true);
+
+    store.loadPaths();
+    const pendingPaths = http.expectOne('/api/v1/learning-paths');
+    store.reset();
+    pendingPaths.flush([path('ruta-a', 2)]);
+
+    expect(store.paths()).toEqual([]);
+    expect(store.pathsLoaded()).toBe(false);
+    expect(store.path()).toBeNull();
+    expect(store.lesson()).toBeNull();
+    expect(store.lessons()).toEqual([]);
+    expect(store.lessonsLoaded()).toBe(false);
+    expect(store.topics()).toEqual([]);
+    expect(store.topicsLoaded()).toBe(false);
+    expect(store.totalPercent()).toBe(0);
+  });
+
   it('does not send a completed lesson again', () => {
     store.loadLesson('ruta-a', 2);
     http.expectOne('/api/v1/learning-paths/ruta-a/lessons/2').flush(lesson(2, true));

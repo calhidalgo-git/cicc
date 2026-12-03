@@ -11,6 +11,7 @@ import { ThemeToggle } from '../theme-toggle/theme-toggle';
 import { IamStore } from '../../../../iam/application/iam.store';
 import { ContentStore } from '../../../../content/application/content.store';
 import { Section } from '../../../../content/domain/model/section.entity';
+import { LearningStore } from '../../../../learning/application/learning.store';
 
 interface NavigationEntry {
   section: Section;
@@ -46,6 +47,7 @@ const GROUP_ORDER = ['start', 'learn', 'evaluate', 'manage'];
 export class Layout {
   readonly iamStore = inject(IamStore);
   readonly contentStore = inject(ContentStore);
+  readonly learningStore = inject(LearningStore);
   #router = inject(Router);
   readonly collapsed = signal(localStorage.getItem('cicc.sidebar') === 'collapsed');
   readonly mobileOpen = signal(false);
@@ -101,6 +103,7 @@ export class Layout {
 
   signOut(): void {
     this.contentStore.reset();
+    this.learningStore.reset();
     this.iamStore.signOut();
   }
 }

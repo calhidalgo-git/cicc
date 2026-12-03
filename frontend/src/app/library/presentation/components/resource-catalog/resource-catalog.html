@@ -1,0 +1,96 @@
+@if (embedded()) {
+  <section class="catalog">
+    <h2 class="section-title">{{ titleKey() | translate }}</h2>
+    <nav class="resource-categories" [attr.aria-label]="'learning.library.resources-title' | translate">
+      <a mat-stroked-button routerLink="/videos">{{ 'library.catalog.videos-title' | translate }}</a>
+      <a mat-stroked-button routerLink="/links">{{ 'library.catalog.links-title' | translate }}</a>
+    </nav>
+    <ng-container *ngTemplateOutlet="catalogContent" />
+  </section>
+} @else {
+  <div class="page">
+    <header class="page-header">
+      <p class="eyebrow"><span aria-hidden="true">▤</span> {{ 'learning.library.title' | translate }}</p>
+      <h1 class="page-title">{{ titleKey() | translate }}</h1>
+    </header>
+    <ng-container *ngTemplateOutlet="catalogContent" />
+  </div>
+}
+
+<ng-template #catalogContent>
+  <div class="filters">
+    <mat-form-field appearance="outline" class="search" subscriptSizing="dynamic">
+      <mat-label>{{ 'library.catalog.search' | translate }}</mat-label>
+      <input matInput type="search" [value]="query()" (input)="updateQuery($event)" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="area" subscriptSizing="dynamic">
+      <mat-label>{{ 'library.catalog.area' | translate }}</mat-label>
+      <mat-select [value]="area()" (selectionChange)="area.set($event.value)">
+        <mat-option value="">{{ 'library.catalog.all-areas' | translate }}</mat-option>
+        @for (name of areas; track name) {
+          <mat-option [value]="name">{{ name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    @if (query() || area()) {
+      <button mat-button type="button" class="clear" (click)="clearFilters()">
+        {{ 'library.catalog.clear' | translate }}
+      </button>
+    }
+  </div>
+
+  @if (store.resourcesError()) {
+    <div class="card empty-state" role="alert">
+      <p>{{ store.resourcesError()! | translate }}</p>
+      <button mat-flat-button type="button" (click)="retry()">{{ 'library.catalog.retry' | translate }}</button>
+    </div>
+  } @else if (store.loadingResources()) {
+    <div class="loading"><mat-spinner diameter="36" /></div>
+  } @else if (store.resources().length === 0) {
+    <div class="card empty-state">
+      <p>{{ 'library.catalog.no-results' | translate }}</p>
+      @if (query() || area()) {
+        <button mat-button type="button" (click)="clearFilters()">{{ 'library.catalog.clear' | translate }}</button>
+      }
+    </div>
+  } @else {
+    <div class="resource-grid">
+      @for (resource of store.resources(); track resource.id) {
+        <article class="card resource-card">
+          @if (resource.learningPathSlug) {
+            <a class="resource-link" [routerLink]="['/paths', resource.learningPathSlug]">
+              <ng-container *ngTemplateOutlet="resourceCardContent; context: { $implicit: resource }" />
+            </a>
+          } @else if (resource.url) {
+            <a class="resource-link" [href]="resource.url" target="_blank" rel="noopener noreferrer">
+              <ng-container *ngTemplateOutlet="resourceCardContent; context: { $implicit: resource }" />
+            </a>
+          } @else {
+            <a class="resource-link" [routerLink]="['/resources', resource.id]">
+              <ng-container *ngTemplateOutlet="resourceCardContent; context: { $implicit: resource }" />
+            </a>
+          }
+        </article>
+      }
+    </div>
+  }
+</ng-template>
+
+<ng-template #resourceCardContent let-resource>
+  <div class="resource-top">
+    <span class="chip">{{ resource.displayKind }}</span>
+    <span class="chip">{{ resource.area }}</span>
+    @if (!resource.published) {
+      <span class="chip chip-unpublished">{{ 'library.catalog.unpublished' | translate }}</span>
+    }
+  </div>
+  <h3>{{ resource.displayTitle }}</h3>
+  @if (resource.description) {
+    <p class="resource-description muted">{{ resource.description }}</p>
+  }
+  <span class="muted versions">
+    {{ 'library.catalog.version-count' | translate: { count: resource.versionCount } }}
+  </span>
+</ng-template>

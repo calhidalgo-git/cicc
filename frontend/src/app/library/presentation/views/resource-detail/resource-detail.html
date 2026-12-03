@@ -1,0 +1,79 @@
+<div class="page">
+  @if (store.resourceError()) {
+    <div class="card empty-state" role="alert">
+      <p>{{ store.resourceError()! | translate }}</p>
+      <a mat-flat-button routerLink="/library">{{ 'library.detail.back' | translate }}</a>
+    </div>
+  } @else if (store.loadingResource() || !store.resource()) {
+    <div class="loading"><mat-spinner diameter="40" /></div>
+  } @else {
+    @let resource = store.resource()!;
+    <nav class="breadcrumbs" [attr.aria-label]="'library.detail.location' | translate">
+      <a routerLink="/library">{{ 'learning.library.title' | translate }}</a>
+      <span aria-hidden="true">›</span>
+      <span>{{ resource.displayTitle }}</span>
+    </nav>
+
+    <header class="page-header">
+      <div class="resource-meta">
+        <span class="chip">{{ resource.displayKind }}</span>
+        <span class="chip">{{ resource.area }}</span>
+        @if (!resource.published) {
+          <span class="chip chip-unpublished">{{ 'library.catalog.unpublished' | translate }}</span>
+        }
+      </div>
+      <h1 class="page-title">{{ resource.displayTitle }}</h1>
+      @if (resource.description) {
+        <p class="page-subtitle">{{ resource.description }}</p>
+      }
+      @if (resource.url) {
+        <a class="external-link" [href]="resource.url" target="_blank" rel="noopener noreferrer">
+          {{ 'library.detail.open-link' | translate }}
+        </a>
+      }
+    </header>
+
+    <section class="versions">
+      <h2 class="section-title">{{ 'library.detail.versions-title' | translate }}</h2>
+      @if (resource.versions.length === 0) {
+        <div class="card empty-state">
+          <p>{{ 'library.detail.no-versions' | translate }}</p>
+        </div>
+      } @else {
+        <div class="version-list">
+          @for (version of resource.versions; track version.id) {
+            <article class="card version-card">
+              <div class="version-heading">
+                <h3>{{ 'library.detail.version-number' | translate: { number: version.number } }}</h3>
+                <time [attr.datetime]="version.createdAt">{{ version.createdAt | date: 'mediumDate' }}</time>
+              </div>
+              @if (version.notes) {
+                <p>{{ version.notes }}</p>
+              }
+              @if (version.hasFile && version.fileName) {
+                <p class="muted file-name">{{ version.fileName }}</p>
+                <button
+                  mat-flat-button
+                  type="button"
+                  [disabled]="store.downloadingVersion() !== null"
+                  (click)="download(version)"
+                >
+                  @if (store.downloadingVersion() === version.id) {
+                    <mat-spinner diameter="18" />
+                  } @else {
+                    {{ 'library.detail.download' | translate }}
+                  }
+                </button>
+              } @else {
+                <p class="muted">{{ 'library.detail.no-file' | translate }}</p>
+              }
+            </article>
+          }
+        </div>
+      }
+      @if (store.downloadError()) {
+        <div class="notice notice-error" role="alert">{{ store.downloadError()! | translate }}</div>
+      }
+    </section>
+  }
+</div>

@@ -11,4 +11,6 @@ export const environment = {
   platformProviderLearningPathsEndpointPath: '/learning-paths',
   platformProviderKnowledgeTopicsEndpointPath: '/knowledge-topics',
   platformProviderLessonsEndpointPath: '/lessons',
+  platformProviderResourcesEndpointPath: '/resources',
+  platformProviderResourceVersionsEndpointPath: '/resource-versions',
 };

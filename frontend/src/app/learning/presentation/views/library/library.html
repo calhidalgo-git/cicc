@@ -57,10 +57,5 @@
     }
   </section>
 
-  <section class="library-section resources">
-    <h2 class="section-title">{{ 'learning.library.resources-title' | translate }}</h2>
-    <div class="card resources-placeholder">
-      <p>{{ 'learning.library.resources-coming-soon' | translate }}</p>
-    </div>
-  </section>
+  <app-resource-catalog [embedded]="true" />
 </div>

@@ -68,8 +68,3 @@
   font: var(--mat-sys-label-large);
   cursor: pointer;
 }
-
-.resources-placeholder p {
-  margin: 0;
-  color: var(--mat-sys-on-surface-variant);
-}

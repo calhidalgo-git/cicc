@@ -125,6 +125,38 @@
     "area": {
       "other": "Otras"
     },
+    "library": {
+      "catalog": {
+        "videos-title": "Videoteca",
+        "links-title": "Enlaces",
+        "search": "Buscar recursos",
+        "area": "Filtrar por área",
+        "all-areas": "Todas las áreas",
+        "clear": "Limpiar",
+        "retry": "Reintentar",
+        "no-results": "No hay recursos que coincidan con los filtros.",
+        "unpublished": "No publicado",
+        "version-count": "{{count}} versiones"
+      },
+      "detail": {
+        "back": "Volver a la biblioteca",
+        "location": "Ubicación",
+        "open-link": "Abrir enlace",
+        "versions-title": "Versiones",
+        "no-versions": "Este recurso todavía no tiene versiones.",
+        "version-number": "Versión {{number}}",
+        "download": "Descargar",
+        "no-file": "Esta versión no tiene un archivo para descargar."
+      },
+      "error": {
+        "load-resources": "No se pudieron cargar los recursos. Inténtalo de nuevo.",
+        "load-resource": "No se pudo cargar el recurso.",
+        "download": "No se pudo descargar el archivo. Inténtalo de nuevo.",
+        "no-file": "Esta versión no tiene un archivo disponible.",
+        "forbidden": "No tienes permiso para esta sección.",
+        "not-found": "No encontramos el recurso o el archivo solicitado."
+      }
+    },
     "catalog": {
       "eyebrow": "Aprender",
       "title": "Rutas de aprendizaje",
@@ -151,7 +183,6 @@
       "subtitle": "Explora el conocimiento del área y sus cursos.",
       "knowledge-title": "Conocimiento del área",
       "resources-title": "Recursos",
-      "resources-coming-soon": "El catálogo de recursos estará disponible próximamente.",
       "course-count-one": "{{count}} curso",
       "course-count-many": "{{count}} cursos",
       "lesson-count-one": "{{count}} lección",

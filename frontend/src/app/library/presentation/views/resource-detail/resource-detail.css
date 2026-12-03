@@ -1,0 +1,71 @@
+.loading {
+  display: grid;
+  place-items: center;
+  padding: var(--cicc-space-7);
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cicc-space-2);
+  align-items: center;
+  margin-bottom: var(--cicc-space-4);
+  font: var(--mat-sys-label-large);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.breadcrumbs a,
+.external-link {
+  color: var(--mat-sys-primary);
+}
+
+.resource-meta,
+.version-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cicc-space-2);
+  align-items: center;
+}
+
+.chip-unpublished {
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+
+.versions {
+  max-width: 860px;
+}
+
+.version-list {
+  display: grid;
+  gap: var(--cicc-space-3);
+}
+
+.version-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cicc-space-3);
+  align-items: flex-start;
+}
+
+.version-heading {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.version-heading h3,
+.version-card p {
+  margin: 0;
+}
+
+.version-heading h3 {
+  font: var(--mat-sys-title-medium);
+}
+
+.file-name {
+  overflow-wrap: anywhere;
+}
+
+.notice-error {
+  margin-top: var(--cicc-space-4);
+}

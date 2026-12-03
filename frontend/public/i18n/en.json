@@ -125,6 +125,38 @@
     "area": {
       "other": "Other"
     },
+    "library": {
+      "catalog": {
+        "videos-title": "Video library",
+        "links-title": "Links",
+        "search": "Search resources",
+        "area": "Filter by area",
+        "all-areas": "All areas",
+        "clear": "Clear",
+        "retry": "Retry",
+        "no-results": "No resources match these filters.",
+        "unpublished": "Unpublished",
+        "version-count": "{{count}} versions"
+      },
+      "detail": {
+        "back": "Back to the library",
+        "location": "Location",
+        "open-link": "Open link",
+        "versions-title": "Versions",
+        "no-versions": "This resource has no versions yet.",
+        "version-number": "Version {{number}}",
+        "download": "Download",
+        "no-file": "This version has no file to download."
+      },
+      "error": {
+        "load-resources": "Resources could not be loaded. Try again.",
+        "load-resource": "The resource could not be loaded.",
+        "download": "The file could not be downloaded. Try again.",
+        "no-file": "This version has no file available.",
+        "forbidden": "You do not have permission for this section.",
+        "not-found": "The requested resource or file could not be found."
+      }
+    },
     "catalog": {
       "eyebrow": "Learn",
       "title": "Learning paths",
@@ -151,7 +183,6 @@
       "subtitle": "Explore area knowledge and its courses.",
       "knowledge-title": "Area knowledge",
       "resources-title": "Resources",
-      "resources-coming-soon": "The resource catalog will be available soon.",
       "course-count-one": "{{count}} course",
       "course-count-many": "{{count}} courses",
       "lesson-count-one": "{{count}} lesson",

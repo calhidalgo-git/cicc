@@ -142,4 +142,18 @@ export class LearningPathDetail implements BaseEntity {
       lessons: this.#lessons.map((lesson) => (lesson.id === lessonId ? { ...lesson, completed: true } : lesson)),
     });
   }
+
+  withTopic(topic: string | null): LearningPathDetail {
+    return new LearningPathDetail({
+      id: this.#id,
+      slug: this.#slug,
+      title: this.#title,
+      area: this.#area,
+      description: this.#description,
+      introHtml: this.#introHtml,
+      official: this.#official,
+      topic,
+      lessons: this.#lessons,
+    });
+  }
 }

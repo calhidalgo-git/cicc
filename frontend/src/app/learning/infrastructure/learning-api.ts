@@ -7,12 +7,14 @@ import { LearningPath } from '../domain/model/learning-path.entity';
 import { LearningPathDetail } from '../domain/model/learning-path-detail.entity';
 import { Lesson } from '../domain/model/lesson.entity';
 import { LessonSummary } from '../domain/model/lesson-summary.entity';
+import { KnowledgeTopic } from '../domain/model/knowledge-topic.entity';
 import { LearningPathAssembler } from './learning-assembler';
 import {
   LearningPathDetailResource,
   LearningPathResource,
   LessonDetailResource,
   LessonSummaryResource,
+  KnowledgeTopicResource,
 } from './learning-response';
 
 @Injectable({
@@ -22,6 +24,7 @@ export class LearningApi extends BaseApi {
   readonly #assembler = new LearningPathAssembler();
   readonly #paths = `${environment.platformProviderApiBaseUrl}${environment.platformProviderLearningPathsEndpointPath}`;
   readonly #lessons = `${environment.platformProviderApiBaseUrl}${environment.platformProviderLessonsEndpointPath}`;
+  readonly #topics = `${environment.platformProviderApiBaseUrl}${environment.platformProviderKnowledgeTopicsEndpointPath}`;
 
   getPaths(): Observable<LearningPath[]> {
     return this.http
@@ -45,6 +48,18 @@ export class LearningApi extends BaseApi {
     return this.http
       .get<LessonSummaryResource[]>(this.#lessons)
       .pipe(map((resources) => resources.map((resource) => this.#assembler.toLessonSummaryFromResource(resource))));
+  }
+
+  getKnowledgeTopics(): Observable<KnowledgeTopic[]> {
+    return this.http
+      .get<KnowledgeTopicResource[]>(this.#topics)
+      .pipe(map((resources) => this.#assembler.toKnowledgeTopics(resources)));
+  }
+
+  updatePathTopic(pathId: number, topic: string | null): Observable<void> {
+    return this.http
+      .put<unknown>(`${this.#paths}/${pathId}/topic`, { topic })
+      .pipe(map(() => undefined));
   }
 
   completeLesson(lessonId: number): Observable<void> {

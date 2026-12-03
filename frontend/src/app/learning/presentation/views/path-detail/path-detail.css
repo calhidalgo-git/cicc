@@ -42,6 +42,24 @@
   margin: 0;
 }
 
+.topic-selector {
+  display: block;
+  width: min(100%, 360px);
+  margin-top: var(--cicc-space-4);
+}
+
+.topic-message {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cicc-space-2);
+  align-items: center;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.topic-message.error {
+  color: var(--mat-sys-error);
+}
+
 .cover-percent {
   font: var(--mat-sys-headline-medium);
   font-weight: 700;

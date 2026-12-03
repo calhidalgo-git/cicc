@@ -146,11 +146,32 @@
       },
       "empty": "No hay lecciones para este filtro."
     },
+    "library": {
+      "title": "Biblioteca",
+      "subtitle": "Explora el conocimiento del área y sus cursos.",
+      "knowledge-title": "Conocimiento del área",
+      "resources-title": "Recursos",
+      "resources-coming-soon": "El catálogo de recursos estará disponible próximamente.",
+      "course-count-one": "{{count}} curso",
+      "course-count-many": "{{count}} cursos",
+      "lesson-count-one": "{{count}} lección",
+      "lesson-count-many": "{{count}} lecciones",
+      "upcoming": "Próximamente",
+      "courses-title": "Cursos del tema",
+      "topic-empty": "Este tema todavía no tiene contenido.",
+      "back": "Volver a la biblioteca"
+    },
+    "topic-selector": {
+      "label": "Tema de la biblioteca",
+      "none": "Ninguno"
+    },
     "error": {
       "load-paths": "No se pudieron cargar las rutas. Inténtalo de nuevo.",
       "load-path": "No se pudo cargar la ruta.",
       "load-lesson": "No se pudo cargar la lección.",
       "load-lessons": "No se pudieron cargar tus lecciones. Inténtalo de nuevo.",
+      "load-topics": "No se pudieron cargar los temas de la biblioteca.",
+      "update-topic": "No se pudo actualizar el tema de la ruta.",
       "complete": "No se pudo guardar tu avance. Inténtalo de nuevo.",
       "forbidden": "No tienes permiso para esta sección.",
       "not-found": "No encontramos esa ruta o lección."

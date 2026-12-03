@@ -86,6 +86,27 @@ describe('LearningStore', () => {
   it('loads a lesson together with its path, and completing it updates lesson, path and catalog', () => {
     store.loadPaths();
     http.expectOne('/api/v1/learning-paths').flush([path('ruta-a', 0), path('ruta-b', 0)]);
+    store.loadTopics();
+    http.expectOne('/api/v1/knowledge-topics').flush([
+      {
+        slug: 'mainframe',
+        label: 'Mainframe',
+        courses: [
+          {
+            id: 1,
+            slug: 'ruta-a',
+            title: 'Ruta ruta-a',
+            area: 'Mainframe',
+            lessonCount: 2,
+            completedCount: 0,
+            percent: 0,
+          },
+        ],
+        lessonCount: 2,
+        completedCount: 0,
+        percent: 0,
+      },
+    ]);
 
     store.loadLesson('ruta-a', 1);
     http.expectOne('/api/v1/learning-paths/ruta-a/lessons/1').flush(lesson(1, false));
@@ -110,6 +131,39 @@ describe('LearningStore', () => {
     expect(store.path()!.nextLesson!.position).toBe(2);
     expect(store.paths().find((item) => item.slug === 'ruta-a')!.percent).toBe(50);
     expect(store.paths().find((item) => item.slug === 'ruta-b')!.percent).toBe(0);
+    expect(store.topics()[0].completedCount).toBe(1);
+    expect(store.topics()[0].percent).toBe(50);
+  });
+
+  it('updates the path topic and reflects the course in the selected topic', () => {
+    store.loadPath('ruta-a');
+    http.expectOne('/api/v1/learning-paths/ruta-a').flush({
+      ...path('ruta-a', 1),
+      topic: null,
+      introHtml: '',
+      lessons: [{ id: 11, position: 1, title: 'Lección 1', completed: true }],
+    });
+    store.loadTopics();
+    http.expectOne('/api/v1/knowledge-topics').flush([
+      {
+        slug: 'mainframe',
+        label: 'Mainframe',
+        courses: [],
+        lessonCount: 0,
+        completedCount: 0,
+        percent: 0,
+      },
+    ]);
+
+    store.updatePathTopic(store.path()!, 'mainframe');
+    const request = http.expectOne('/api/v1/learning-paths/1/topic');
+    expect(request.request.method).toBe('PUT');
+    expect(request.request.body).toEqual({ topic: 'mainframe' });
+    request.flush({ topic: 'mainframe' });
+
+    expect(store.path()!.topic).toBe('mainframe');
+    expect(store.topics()[0].courses.map((course) => course.slug)).toEqual(['ruta-a']);
+    expect(store.topics()[0].completedCount).toBe(1);
   });
 
   it('does not send a completed lesson again', () => {

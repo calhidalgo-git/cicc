@@ -59,3 +59,22 @@ export interface LessonSummaryResource extends BaseResource {
   title: string;
   completed: boolean;
 }
+
+export interface KnowledgeCourseResource extends BaseResource {
+  id: number;
+  slug: string;
+  title: string;
+  area: string;
+  lessonCount: number;
+  completedCount: number;
+  percent: number;
+}
+
+export interface KnowledgeTopicResource {
+  slug: string;
+  label: string;
+  courses: KnowledgeCourseResource[];
+  lessonCount: number;
+  completedCount: number;
+  percent: number;
+}

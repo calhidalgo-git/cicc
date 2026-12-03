@@ -9,5 +9,6 @@ export const environment = {
   platformProviderSectionPagesEndpointPath: '/section-pages',
   platformProviderDashboardEndpointPath: '/dashboard',
   platformProviderLearningPathsEndpointPath: '/learning-paths',
+  platformProviderKnowledgeTopicsEndpointPath: '/knowledge-topics',
   platformProviderLessonsEndpointPath: '/lessons',
 };

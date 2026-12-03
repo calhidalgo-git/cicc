@@ -129,4 +129,20 @@ export class LearningPath implements BaseEntity {
   set percent(value: number) {
     this.#percent = value;
   }
+
+  withTopic(topic: string | null): LearningPath {
+    return new LearningPath({
+      id: this.#id,
+      slug: this.#slug,
+      title: this.#title,
+      area: this.#area,
+      description: this.#description,
+      position: this.#position,
+      official: this.#official,
+      topic,
+      lessonCount: this.#lessonCount,
+      completedCount: this.#completedCount,
+      percent: this.#percent,
+    });
+  }
 }

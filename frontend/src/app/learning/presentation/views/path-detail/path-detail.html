@@ -26,6 +26,30 @@
         @if (path.description) {
           <p class="page-subtitle">{{ path.description }}</p>
         }
+        @if (iam.hasPermission('change_learningpath')) {
+          <mat-form-field appearance="outline" class="topic-selector" subscriptSizing="dynamic">
+            <mat-label>{{ 'learning.topic-selector.label' | translate }}</mat-label>
+            <mat-select
+              [value]="path.topic ?? ''"
+              [disabled]="store.topicUpdating() || !store.topicsLoaded()"
+              (selectionChange)="changeTopic($event.value)"
+            >
+              <mat-option value="">{{ 'learning.topic-selector.none' | translate }}</mat-option>
+              @for (topic of store.topics(); track topic.slug) {
+                <mat-option [value]="topic.slug">{{ topic.label }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          @if (store.topicsError()) {
+            <div class="topic-message" role="alert">
+              <span>{{ store.topicsError()! | translate }}</span>
+              <button mat-button type="button" (click)="store.loadTopics()">{{ 'learning.retry' | translate }}</button>
+            </div>
+          }
+          @if (store.topicUpdateError()) {
+            <p class="topic-message error" role="alert">{{ store.topicUpdateError()! | translate }}</p>
+          }
+        }
       </div>
       <div class="card cover-progress">
         <p class="cover-percent">{{ path.percent }}%</p>

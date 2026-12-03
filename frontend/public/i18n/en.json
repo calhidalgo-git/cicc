@@ -146,11 +146,32 @@
       },
       "empty": "There are no lessons for this filter."
     },
+    "library": {
+      "title": "Library",
+      "subtitle": "Explore area knowledge and its courses.",
+      "knowledge-title": "Area knowledge",
+      "resources-title": "Resources",
+      "resources-coming-soon": "The resource catalog will be available soon.",
+      "course-count-one": "{{count}} course",
+      "course-count-many": "{{count}} courses",
+      "lesson-count-one": "{{count}} lesson",
+      "lesson-count-many": "{{count}} lessons",
+      "upcoming": "Coming soon",
+      "courses-title": "Courses in this topic",
+      "topic-empty": "This topic does not have any content yet.",
+      "back": "Back to the library"
+    },
+    "topic-selector": {
+      "label": "Library topic",
+      "none": "None"
+    },
     "error": {
       "load-paths": "The paths could not be loaded. Try again.",
       "load-path": "The path could not be loaded.",
       "load-lesson": "The lesson could not be loaded.",
       "load-lessons": "Your lessons could not be loaded. Try again.",
+      "load-topics": "The library topics could not be loaded.",
+      "update-topic": "The path topic could not be updated.",
       "complete": "Your progress could not be saved. Try again.",
       "forbidden": "You do not have permission for this section.",
       "not-found": "We could not find that path or lesson."

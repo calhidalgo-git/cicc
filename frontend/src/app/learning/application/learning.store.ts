@@ -6,6 +6,8 @@ import { LearningPath } from '../domain/model/learning-path.entity';
 import { LearningPathDetail } from '../domain/model/learning-path-detail.entity';
 import { Lesson } from '../domain/model/lesson.entity';
 import { LessonSummary } from '../domain/model/lesson-summary.entity';
+import { KnowledgeTopic } from '../domain/model/knowledge-topic.entity';
+import { KnowledgeCourse } from '../domain/model/knowledge-course.entity';
 
 export const AREAS = ['Mainframe', 'Distribuido', 'Transversal'] as const;
 
@@ -30,6 +32,17 @@ export class LearningStore {
   readonly lessons = this.#lessonsSignal.asReadonly();
   readonly #lessonsLoadedSignal = signal<boolean>(false);
   readonly lessonsLoaded = this.#lessonsLoadedSignal.asReadonly();
+
+  readonly #topicsSignal = signal<KnowledgeTopic[]>([]);
+  readonly topics = this.#topicsSignal.asReadonly();
+  readonly #topicsLoadedSignal = signal<boolean>(false);
+  readonly topicsLoaded = this.#topicsLoadedSignal.asReadonly();
+  readonly #topicsErrorSignal = signal<string | null>(null);
+  readonly topicsError = this.#topicsErrorSignal.asReadonly();
+  readonly #topicUpdatingSignal = signal<boolean>(false);
+  readonly topicUpdating = this.#topicUpdatingSignal.asReadonly();
+  readonly #topicUpdateErrorSignal = signal<string | null>(null);
+  readonly topicUpdateError = this.#topicUpdateErrorSignal.asReadonly();
 
   readonly #completingSignal = signal<boolean>(false);
   readonly completing = this.#completingSignal.asReadonly();
@@ -96,6 +109,42 @@ export class LearningStore {
       });
   }
 
+  loadTopics(): void {
+    if (this.#topicsLoadedSignal()) return;
+    this.#topicsErrorSignal.set(null);
+    this.#learningApi
+      .getKnowledgeTopics()
+      .pipe(retry(1))
+      .subscribe({
+        next: (topics) => {
+          this.#topicsSignal.set(topics);
+          this.#topicsLoadedSignal.set(true);
+        },
+        error: (err: HttpErrorResponse) =>
+          this.#topicsErrorSignal.set(this.#formatError(err, 'learning.error.load-topics')),
+      });
+  }
+
+  updatePathTopic(path: LearningPathDetail, topic: string | null): void {
+    if (this.#topicUpdatingSignal() || path.topic === topic) return;
+    this.#topicUpdatingSignal.set(true);
+    this.#topicUpdateErrorSignal.set(null);
+    this.#learningApi.updatePathTopic(path.id, topic).subscribe({
+      next: () => {
+        this.#topicUpdatingSignal.set(false);
+        if (this.#pathSignal()?.id === path.id) this.#pathSignal.update((current) => current?.withTopic(topic) ?? null);
+        this.#pathsSignal.update((paths) =>
+          paths.map((item) => (item.id === path.id ? item.withTopic(topic) : item)),
+        );
+        if (this.#topicsLoadedSignal()) this.#applyPathTopicChange(path, topic);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.#topicUpdatingSignal.set(false);
+        this.#topicUpdateErrorSignal.set(this.#formatError(err, 'learning.error.update-topic'));
+      },
+    });
+  }
+
   /**
    * Marks the lesson as completed and updates the lesson, its path and the catalog at once,
    * without loading them again. Repeating it changes nothing in the API.
@@ -136,6 +185,7 @@ export class LearningStore {
             }),
           );
         }
+        this.#updateTopicProgress(lesson);
       },
       error: () => {
         this.#completingSignal.set(false);
@@ -162,6 +212,52 @@ export class LearningStore {
       previousPosition: lesson.previousPosition,
       nextPosition: lesson.nextPosition,
     };
+  }
+
+  #applyPathTopicChange(path: LearningPathDetail, topicSlug: string | null): void {
+    const course = new KnowledgeCourse({
+      id: path.id,
+      slug: path.slug,
+      title: path.title,
+      area: path.area,
+      lessonCount: path.lessons.length,
+      completedCount: path.completedCount,
+      percent: path.percent,
+    });
+    this.#topicsSignal.update((topics) =>
+      topics.map((topic) => {
+        let courses = topic.courses.filter((item) => item.id !== path.id);
+        if (topic.slug === topicSlug) courses = [...courses, course];
+        return this.#topicWithCourses(topic, courses);
+      }),
+    );
+  }
+
+  #updateTopicProgress(lesson: Lesson): void {
+    if (!this.#topicsLoadedSignal()) return;
+    this.#topicsSignal.update((topics) =>
+      topics.map((topic) => {
+        const index = topic.courses.findIndex((course) => course.slug === lesson.learningPathSlug);
+        if (index === -1) return topic;
+        const courses = [...topic.courses];
+        courses[index] = courses[index].withCompletedLesson();
+        return this.#topicWithCourses(topic, courses);
+      }),
+    );
+  }
+
+  #topicWithCourses(topic: KnowledgeTopic, courses: KnowledgeCourse[]): KnowledgeTopic {
+    const lessonCount = courses.reduce((total, course) => total + course.lessonCount, 0);
+    const completedCount = courses.reduce((total, course) => total + course.completedCount, 0);
+    return new KnowledgeTopic({
+      id: topic.id,
+      slug: topic.slug,
+      label: topic.label,
+      courses,
+      lessonCount,
+      completedCount,
+      percent: lessonCount === 0 ? 0 : Math.round((100 * completedCount) / lessonCount),
+    });
   }
 
   #formatError(error: HttpErrorResponse, fallback: string): string {

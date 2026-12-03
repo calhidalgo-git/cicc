@@ -3,12 +3,16 @@ import { LearningPath } from '../domain/model/learning-path.entity';
 import { LearningPathDetail } from '../domain/model/learning-path-detail.entity';
 import { Lesson } from '../domain/model/lesson.entity';
 import { LessonSummary } from '../domain/model/lesson-summary.entity';
+import { KnowledgeCourse } from '../domain/model/knowledge-course.entity';
+import { KnowledgeTopic } from '../domain/model/knowledge-topic.entity';
 import {
   LearningPathDetailResource,
   LearningPathResource,
   LearningPathsResponse,
   LessonDetailResource,
   LessonSummaryResource,
+  KnowledgeCourseResource,
+  KnowledgeTopicResource,
 } from './learning-response';
 
 export class LearningPathAssembler
@@ -88,6 +92,33 @@ export class LearningPathAssembler
       position: resource.position,
       title: resource.title,
       completed: resource.completed,
+    });
+  }
+
+  toKnowledgeTopics(resources: KnowledgeTopicResource[]): KnowledgeTopic[] {
+    return resources.map(
+      (resource, index) =>
+        new KnowledgeTopic({
+          id: index + 1,
+          slug: resource.slug,
+          label: resource.label,
+          courses: resource.courses.map((course) => this.#toKnowledgeCourse(course)),
+          lessonCount: resource.lessonCount,
+          completedCount: resource.completedCount,
+          percent: resource.percent,
+        }),
+    );
+  }
+
+  #toKnowledgeCourse(resource: KnowledgeCourseResource): KnowledgeCourse {
+    return new KnowledgeCourse({
+      id: resource.id,
+      slug: resource.slug,
+      title: resource.title,
+      area: resource.area,
+      lessonCount: resource.lessonCount,
+      completedCount: resource.completedCount,
+      percent: resource.percent,
     });
   }
 }

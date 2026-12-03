@@ -19,6 +19,9 @@ const libraryRoutes = () =>
 const assessmentRoutes = () =>
   import('./assessment/presentation/assessment.routes').then((m) => m.assessmentRoutes);
 
+const searchResults = () =>
+  import('./search/presentation/views/search-results/search-results').then((m) => m.SearchResultsView);
+
 const contentRoutes = () =>
   import('./content/presentation/content.routes').then((m) => m.contentRoutes);
 
@@ -40,6 +43,7 @@ export const routes: Routes = [
       { path: '', loadChildren: learningRoutes },
       { path: '', loadChildren: libraryRoutes },
       { path: '', loadChildren: assessmentRoutes },
+      { path: 'search', loadComponent: searchResults, title: `${baseTitle} · Búsqueda` },
       { path: '', loadChildren: contentRoutes },
     ],
   },

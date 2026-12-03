@@ -1,0 +1,114 @@
+.search-page {
+  max-width: 1000px;
+  margin: 0 auto var(--cicc-space-7);
+}
+
+.page-header {
+  margin-bottom: var(--cicc-space-4);
+}
+
+.eyebrow {
+  margin: 0 0 var(--cicc-space-2);
+  color: var(--mat-sys-primary);
+  font: var(--mat-sys-label-large);
+}
+
+h1 {
+  margin: 0;
+  font: var(--mat-sys-headline-medium);
+}
+
+.intro {
+  margin: var(--cicc-space-2) 0 0;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.search-form {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--cicc-space-3);
+  margin: var(--cicc-space-5) 0;
+}
+
+.search-form mat-form-field {
+  flex: 1;
+}
+
+.summary {
+  margin: 0 0 var(--cicc-space-4);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.result-groups {
+  display: grid;
+  gap: var(--cicc-space-5);
+}
+
+.result-group h2 {
+  display: flex;
+  align-items: baseline;
+  gap: var(--cicc-space-2);
+  margin: 0 0 var(--cicc-space-2);
+  font: var(--mat-sys-title-large);
+}
+
+.result-group h2 span {
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-body-small);
+}
+
+.result-item {
+  display: grid;
+  gap: var(--cicc-space-1);
+  padding: var(--cicc-space-3);
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+  color: inherit;
+  text-decoration: none;
+}
+
+.result-item:hover,
+.result-item:focus-visible {
+  background: var(--cicc-soft-primary);
+}
+
+.result-item strong {
+  font: var(--mat-sys-title-small);
+}
+
+.result-item span {
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-body-small);
+}
+
+mark {
+  border-radius: var(--mat-sys-corner-extra-small);
+  background: var(--mat-sys-tertiary-container);
+  color: var(--mat-sys-on-tertiary-container);
+}
+
+.loading,
+.error,
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--cicc-space-3);
+  padding: var(--cicc-space-6);
+  text-align: center;
+}
+
+.error {
+  border-radius: var(--mat-sys-corner-medium);
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+
+@media (max-width: 600px) {
+  .search-form {
+    flex-direction: column;
+  }
+
+  .search-form mat-form-field,
+  .search-form button {
+    width: 100%;
+  }
+}

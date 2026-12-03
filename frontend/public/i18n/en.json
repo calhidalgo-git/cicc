@@ -181,6 +181,32 @@
       "not-found": "The requested assessment or attempt could not be found."
     }
   },
+  "global-search": {
+    "eyebrow": "Search",
+    "title": "Global search",
+    "subtitle": "Find resources, lessons, paths, theory and assessments.",
+    "input-label": "What are you looking for?",
+    "placeholder": "Type a word or phrase",
+    "submit": "Search",
+    "loading": "Searching…",
+    "no-query": "Enter a search term to get started.",
+    "no-results": "No results found for “{{query}}”.",
+    "results-for": "{{count}} results for “{{query}}”.",
+    "retry": "Retry",
+    "lesson-number": "Lesson {{count}}",
+    "question-count": "{{count}} questions",
+    "groups": {
+      "resources": "Resources",
+      "lessons": "Lessons",
+      "paths": "Learning paths",
+      "theory": "Theory",
+      "assessments": "Assessments"
+    },
+    "error": {
+      "search": "The search could not be completed. Try again.",
+      "forbidden": "You do not have permission to search."
+    }
+  },
   "learning": {
     "retry": "Retry",
     "official": "Official",

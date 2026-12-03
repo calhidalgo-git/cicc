@@ -181,6 +181,32 @@
       "not-found": "No encontramos la evaluación o el intento solicitado."
     }
   },
+  "global-search": {
+    "eyebrow": "Buscar",
+    "title": "Búsqueda global",
+    "subtitle": "Encuentra recursos, lecciones, rutas, teoría y evaluaciones.",
+    "input-label": "¿Qué quieres encontrar?",
+    "placeholder": "Escribe una palabra o frase",
+    "submit": "Buscar",
+    "loading": "Buscando…",
+    "no-query": "Escribe un término para comenzar la búsqueda.",
+    "no-results": "No encontramos resultados para «{{query}}».",
+    "results-for": "{{count}} resultados para «{{query}}».",
+    "retry": "Reintentar",
+    "lesson-number": "Lección {{count}}",
+    "question-count": "{{count}} preguntas",
+    "groups": {
+      "resources": "Recursos",
+      "lessons": "Lecciones",
+      "paths": "Rutas de aprendizaje",
+      "theory": "Teoría",
+      "assessments": "Evaluaciones"
+    },
+    "error": {
+      "search": "No se pudo completar la búsqueda. Inténtalo de nuevo.",
+      "forbidden": "No tienes permiso para realizar esta búsqueda."
+    }
+  },
   "learning": {
     "retry": "Reintentar",
     "official": "Oficial",

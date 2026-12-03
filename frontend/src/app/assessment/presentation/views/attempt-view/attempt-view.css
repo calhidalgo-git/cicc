@@ -1,0 +1,151 @@
+.attempt {
+  max-width: 920px;
+  margin: 0 auto var(--cicc-space-7);
+}
+
+.attempt-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--cicc-space-4);
+  margin-bottom: var(--cicc-space-4);
+}
+
+.eyebrow {
+  margin: 0 0 var(--cicc-space-2);
+  color: var(--mat-sys-primary);
+  font: var(--mat-sys-label-large);
+}
+
+h1 {
+  margin: 0;
+  font: var(--mat-sys-headline-medium);
+}
+
+.timer {
+  display: grid;
+  justify-items: center;
+  gap: var(--cicc-space-1);
+  min-width: 120px;
+  padding: var(--cicc-space-3);
+  border-radius: var(--mat-sys-corner-medium);
+  background: var(--cicc-soft-primary);
+}
+
+.timer strong {
+  font: var(--mat-sys-headline-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-warning,
+.save-warning {
+  color: var(--mat-sys-error);
+}
+
+.attempt-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--cicc-space-3);
+  margin: var(--cicc-space-4) 0;
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-body-small);
+}
+
+.progress {
+  margin-bottom: var(--cicc-space-4);
+}
+
+.question-list {
+  display: grid;
+  gap: var(--cicc-space-4);
+}
+
+.question-card h2,
+.question-card h3 {
+  margin: 0 0 var(--cicc-space-3);
+  font: var(--mat-sys-title-medium);
+}
+
+.question-text {
+  margin: 0 0 var(--cicc-space-4);
+  white-space: pre-line;
+}
+
+mat-radio-group {
+  display: grid;
+  gap: var(--cicc-space-2);
+}
+
+.submit-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--cicc-space-3);
+  margin-top: var(--cicc-space-5);
+}
+
+.result-summary {
+  margin: var(--cicc-space-5) 0;
+  text-align: center;
+}
+
+.result-summary h2 {
+  margin: var(--cicc-space-2) 0;
+  font: var(--mat-sys-display-small);
+}
+
+.result-status {
+  font: var(--mat-sys-title-medium);
+}
+
+.result-passed {
+  color: var(--mat-sys-primary);
+}
+
+.section-title {
+  margin: var(--cicc-space-6) 0 var(--cicc-space-3);
+}
+
+.question-card p {
+  white-space: pre-line;
+}
+
+.explanation {
+  margin-bottom: 0;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.notice {
+  padding: var(--cicc-space-3);
+  border-radius: var(--mat-sys-corner-small);
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+}
+
+.error,
+.error-inline {
+  padding: var(--cicc-space-4);
+  border-radius: var(--mat-sys-corner-small);
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+
+.loading {
+  display: grid;
+  justify-items: center;
+  gap: var(--cicc-space-3);
+  padding: var(--cicc-space-7);
+}
+
+@media (max-width: 600px) {
+  .attempt-header {
+    flex-direction: column;
+  }
+
+  .timer {
+    justify-self: stretch;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

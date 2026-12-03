@@ -1,0 +1,44 @@
+<section class="results">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">{{ 'assessment.results.eyebrow' | translate }}</p>
+      <h1>{{ 'assessment.results.title' | translate }}</h1>
+      <p class="intro">{{ 'assessment.results.subtitle' | translate }}</p>
+    </div>
+    <a mat-stroked-button routerLink="/assessments">{{ 'assessment.results.catalog' | translate }}</a>
+  </header>
+
+  @if (store.loadingResults()) {
+    <div class="loading" role="status">
+      <mat-spinner diameter="36" />
+      <span>{{ 'assessment.results.loading' | translate }}</span>
+    </div>
+  } @else if (store.resultsError()) {
+    <div class="error" role="alert">
+      <p>{{ store.resultsError() | translate }}</p>
+      <button mat-flat-button (click)="store.loadResults()">{{ 'assessment.results.retry' | translate }}</button>
+    </div>
+  } @else if (store.results().length === 0) {
+    <p class="empty">{{ 'assessment.results.empty' | translate }}</p>
+  } @else {
+    <div class="result-list">
+      @for (result of store.results(); track result.id) {
+        <mat-card class="result-card">
+          <mat-card-content>
+            <div class="result-copy">
+              <h2>{{ result.assessmentTitle }}</h2>
+              <p>{{ result.area }} · {{ result.startedAt | date: 'mediumDate' }}</p>
+            </div>
+            <div class="result-score" [class.passed]="result.passed">
+              <strong>{{ result.score }}%</strong>
+              <span>{{ (result.passed ? 'assessment.result.passed' : 'assessment.result.not-passed') | translate }}</span>
+            </div>
+          </mat-card-content>
+          <mat-card-actions align="end">
+            <a mat-button [routerLink]="['/attempts', result.id]">{{ 'assessment.results.review' | translate }}</a>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+  }
+</section>

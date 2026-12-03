@@ -44,6 +44,85 @@
         "username-required": "Enter your username.",
         "password-required": "Enter your password.",
         "locked": "Too many failed sign-ins. Try again in {{minutes}} minutes."
+      },
+      "assessment": {
+        "catalog": {
+          "eyebrow": "Evaluate",
+          "title": "Assessments",
+          "subtitle": "Complete each assessment within the available time, then review your results.",
+          "results": "My results",
+          "loading": "Loading assessments…",
+          "retry": "Retry",
+          "empty": "There are no assessments available yet.",
+          "duration": "Duration",
+          "minutes": "{{count}} min",
+          "questions": "Questions",
+          "pass-score": "Passing score",
+          "attempts": "Attempts left",
+          "unlimited": "Unlimited",
+          "attempts-left": "{{count}}",
+          "already-passed": "Passed ✓",
+          "resume": "Resume",
+          "start": "Start",
+          "unavailable": "No attempts available"
+        },
+        "attempt": {
+          "loading": "Loading assessment…",
+          "error-title": "The assessment could not be opened",
+          "back-to-catalog": "Back to assessments",
+          "eyebrow": "Assessment",
+          "time-left": "Time left",
+          "notice-expired": "Time is up. This assessment was submitted automatically.",
+          "notice-closed": "This assessment was already closed; its results are shown.",
+          "progress": "{{answered}} of {{total}} questions answered",
+          "progress-label": "Answered question progress",
+          "saved-at": "Saved at {{time}}",
+          "saving": "Saving answers…",
+          "retrying": "Offline, retrying",
+          "question-number": "Question {{count}}",
+          "choose-answer": "Choose an answer",
+          "submit": "Submit assessment",
+          "submitting": "Saving and submitting assessment…"
+        },
+        "result": {
+          "eyebrow": "Result",
+          "passed": "Passed",
+          "not-passed": "Not passed",
+          "correct-count": "{{count}} correct answers",
+          "incorrect-count": "{{count}} incorrect",
+          "unanswered-count": "{{count}} unanswered",
+          "all-results": "View all my results",
+          "review": "Answer review",
+          "your-answer": "Your answer",
+          "unanswered": "Unanswered",
+          "correct-answer": "Correct answer"
+        },
+        "results": {
+          "eyebrow": "Evaluate",
+          "title": "My results",
+          "subtitle": "Review completed assessments and check each answer.",
+          "catalog": "View assessments",
+          "loading": "Loading results…",
+          "retry": "Retry",
+          "empty": "You have not completed any assessments yet.",
+          "review": "Review answers"
+        },
+        "submit-dialog": {
+          "title": "Submit assessment?",
+          "message": "You cannot change your answers after submitting.",
+          "cancel": "Keep answering",
+          "confirm": "Submit"
+        },
+        "error": {
+          "load-assessments": "Assessments could not be loaded. Try again.",
+          "start-attempt": "The assessment could not be started. Try again.",
+          "load-attempt": "The assessment could not be loaded.",
+          "load-results": "Your results could not be loaded. Try again.",
+          "save-answers": "Your answers could not be saved.",
+          "submit-attempt": "The assessment could not be submitted. Try again.",
+          "forbidden": "You do not have permission for this action or have no attempts left.",
+          "not-found": "The requested assessment or attempt could not be found."
+        }
       }
     }
   },

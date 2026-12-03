@@ -16,6 +16,9 @@ const learningRoutes = () =>
 const libraryRoutes = () =>
   import('./library/presentation/library.routes').then((m) => m.libraryRoutes);
 
+const assessmentRoutes = () =>
+  import('./assessment/presentation/assessment.routes').then((m) => m.assessmentRoutes);
+
 const contentRoutes = () =>
   import('./content/presentation/content.routes').then((m) => m.contentRoutes);
 
@@ -36,6 +39,7 @@ export const routes: Routes = [
       { path: 'not-found', loadComponent: pageNotFound, title: `${baseTitle} · Página no encontrada` },
       { path: '', loadChildren: learningRoutes },
       { path: '', loadChildren: libraryRoutes },
+      { path: '', loadChildren: assessmentRoutes },
       { path: '', loadChildren: contentRoutes },
     ],
   },

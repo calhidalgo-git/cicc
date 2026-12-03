@@ -13,6 +13,7 @@ import { ContentStore } from '../../../../content/application/content.store';
 import { Section } from '../../../../content/domain/model/section.entity';
 import { LearningStore } from '../../../../learning/application/learning.store';
 import { LibraryStore } from '../../../../library/application/library.store';
+import { AssessmentsStore } from '../../../../assessment/application/assessments.store';
 
 interface NavigationEntry {
   section: Section;
@@ -50,6 +51,7 @@ export class Layout {
   readonly contentStore = inject(ContentStore);
   readonly learningStore = inject(LearningStore);
   readonly libraryStore = inject(LibraryStore);
+  readonly assessmentsStore = inject(AssessmentsStore);
   #router = inject(Router);
   readonly collapsed = signal(localStorage.getItem('cicc.sidebar') === 'collapsed');
   readonly mobileOpen = signal(false);
@@ -107,6 +109,7 @@ export class Layout {
     this.contentStore.reset();
     this.learningStore.reset();
     this.libraryStore.reset();
+    this.assessmentsStore.reset();
     this.iamStore.signOut();
   }
 }

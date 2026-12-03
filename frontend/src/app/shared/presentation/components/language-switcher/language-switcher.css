@@ -1,0 +1,8 @@
+:host {
+  --mat-button-toggle-height: 32px;
+  --mat-button-toggle-shape: 10px;
+}
+
+mat-button-toggle-group {
+  font: var(--mat-sys-label-medium);
+}

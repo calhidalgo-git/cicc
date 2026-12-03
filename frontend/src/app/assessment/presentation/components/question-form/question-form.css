@@ -1,0 +1,35 @@
+.fields {
+  display: grid;
+  gap: var(--cicc-space-3);
+  min-width: min(560px, 80vw);
+}
+
+.options {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.options legend {
+  font: var(--mat-sys-title-small);
+}
+
+.hint {
+  margin: var(--cicc-space-1) 0 var(--cicc-space-3);
+  font: var(--mat-sys-body-small);
+}
+
+.option-list {
+  display: grid;
+  gap: var(--cicc-space-2);
+}
+
+.option-row {
+  display: flex;
+  gap: var(--cicc-space-2);
+  align-items: center;
+}
+
+.option-field {
+  flex: 1;
+}

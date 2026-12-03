@@ -1,0 +1,43 @@
+.eyebrow {
+  margin: 0 0 var(--cicc-space-2);
+  color: var(--mat-sys-primary);
+  font: var(--mat-sys-label-large);
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  padding: var(--cicc-space-7);
+}
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--cicc-space-4);
+}
+
+.role-card .section-title {
+  margin: 0;
+}
+
+.count {
+  margin: var(--cicc-space-1) 0 var(--cicc-space-3);
+  font: var(--mat-sys-body-small);
+}
+
+.permissions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cicc-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.permissions code {
+  display: inline-block;
+  padding: 2px var(--cicc-space-2);
+  border-radius: 12px;
+  background: var(--cicc-soft-primary);
+  font-size: 0.8rem;
+}

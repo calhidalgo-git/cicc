@@ -1,0 +1,11 @@
+.fields {
+  display: grid;
+  gap: var(--cicc-space-3);
+  min-width: min(440px, 80vw);
+}
+
+.policy-error {
+  margin: calc(-1 * var(--cicc-space-2)) 0 0;
+  color: var(--mat-sys-error);
+  font: var(--mat-sys-body-small);
+}

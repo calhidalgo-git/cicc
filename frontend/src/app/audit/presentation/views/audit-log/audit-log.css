@@ -1,0 +1,50 @@
+.eyebrow {
+  margin: 0 0 var(--cicc-space-2);
+  color: var(--mat-sys-primary);
+  font: var(--mat-sys-label-large);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cicc-space-3);
+  margin-bottom: var(--cicc-space-4);
+}
+
+.search {
+  flex: 1 1 260px;
+  max-width: 440px;
+}
+
+.limit {
+  flex: 0 1 200px;
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  padding: var(--cicc-space-7);
+}
+
+.table-card {
+  padding: 0;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  background: transparent;
+}
+
+.date {
+  white-space: nowrap;
+}
+
+.action {
+  min-width: 240px;
+}
+
+.footnote {
+  margin-top: var(--cicc-space-3);
+  font: var(--mat-sys-body-small);
+}

@@ -1,0 +1,42 @@
+.rich-content .rich-content-image-loading {
+  display: inline-block;
+  min-width: 120px;
+  min-height: 80px;
+  background: var(--cicc-soft-primary);
+}
+
+.rich-content .rich-content-image-unavailable {
+  display: inline-flex;
+  max-width: 100%;
+  min-width: 120px;
+  min-height: 80px;
+  align-items: center;
+  justify-content: center;
+  padding: var(--cicc-space-2);
+  background: var(--cicc-soft-primary);
+  color: var(--mat-sys-on-surface-variant);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.rich-content .rich-content-secret-button,
+.rich-content .rich-content-copy-button {
+  display: inline-block;
+  margin: 0 var(--cicc-space-1);
+  padding: var(--cicc-space-1) var(--cicc-space-2);
+  border: var(--cicc-border);
+  border-radius: var(--cicc-radius-sm);
+  background: var(--cicc-soft-primary);
+  color: var(--mat-sys-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.rich-content .rich-content-secret-button:disabled {
+  color: var(--mat-sys-on-surface-variant);
+  cursor: not-allowed;
+}
+
+.rich-content .rich-content-secret-value {
+  font-weight: 600;
+}

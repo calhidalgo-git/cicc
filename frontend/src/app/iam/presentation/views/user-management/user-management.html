@@ -1,0 +1,82 @@
+<div class="page">
+  <header class="page-header admin-header">
+    <div>
+      <p class="eyebrow"><span aria-hidden="true">♧</span> {{ 'shell.group.manage' | translate }}</p>
+      <h1 class="page-title">{{ 'accounts.users.title' | translate }}</h1>
+      <p class="page-subtitle">{{ 'accounts.users.subtitle' | translate }}</p>
+    </div>
+    <button mat-flat-button type="button" (click)="openForm()">+ {{ 'accounts.users.new' | translate }}</button>
+  </header>
+
+  @if (store.rowError()) {
+    <p class="notice notice-error" role="alert">{{ store.rowError()! | translate }}</p>
+  }
+
+  <mat-form-field appearance="outline" class="filter" subscriptSizing="dynamic">
+    <mat-label>{{ 'accounts.users.search' | translate }}</mat-label>
+    <input matInput type="search" [value]="query()" (input)="updateQuery($event)" />
+  </mat-form-field>
+
+  @if (store.error()) {
+    <div class="card empty-state" role="alert">
+      <p>{{ store.error()! | translate }}</p>
+      <button mat-flat-button type="button" (click)="store.loadUsers()">{{ 'accounts.retry' | translate }}</button>
+    </div>
+  } @else if (store.loading()) {
+    <div class="loading"><mat-spinner diameter="36" /></div>
+  } @else if (filtered().length === 0) {
+    <div class="card empty-state"><p>{{ 'accounts.users.empty' | translate }}</p></div>
+  } @else {
+    <div class="card table-card">
+      <table mat-table [dataSource]="filtered()">
+        <ng-container matColumnDef="username">
+          <th mat-header-cell *matHeaderCellDef>{{ 'accounts.users.username' | translate }}</th>
+          <td mat-cell *matCellDef="let user">
+            <strong>{{ user.username }}</strong>
+            @if (isMe(user)) {
+              <span class="chip">{{ 'accounts.users.me' | translate }}</span>
+            }
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="fullName">
+          <th mat-header-cell *matHeaderCellDef>{{ 'accounts.users.full-name' | translate }}</th>
+          <td mat-cell *matCellDef="let user">{{ user.fullName || '—' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="roles">
+          <th mat-header-cell *matHeaderCellDef>{{ 'accounts.users.roles' | translate }}</th>
+          <td mat-cell *matCellDef="let user">
+            <span class="role-chips">
+              @for (role of user.roles; track role) {
+                <span class="chip">{{ 'roles.' + role | translate }}</span>
+              }
+            </span>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>{{ 'accounts.users.status' | translate }}</th>
+          <td mat-cell *matCellDef="let user">
+            <span class="status" [class.inactive]="!user.active">
+              {{ (user.active ? 'accounts.users.active' : 'accounts.users.inactive') | translate }}
+            </span>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">{{ 'accounts.actions' | translate }}</span></th>
+          <td mat-cell *matCellDef="let user" class="row-actions">
+            <button
+              mat-button
+              type="button"
+              [disabled]="store.toggling() !== null || (user.active && isMe(user))"
+              (click)="store.setActive(user, !user.active)"
+            >
+              {{ (user.active ? 'accounts.users.deactivate' : 'accounts.users.activate') | translate }}
+            </button>
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr mat-row *matRowDef="let row; columns: columns" [class.inactive-row]="!row.active"></tr>
+      </table>
+    </div>
+    <p class="muted footnote">{{ 'accounts.users.no-delete' | translate }}</p>
+  }
+</div>

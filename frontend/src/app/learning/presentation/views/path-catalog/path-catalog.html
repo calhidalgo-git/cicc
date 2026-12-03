@@ -1,0 +1,88 @@
+<div class="page">
+  <header class="page-header">
+    <p class="eyebrow"><span aria-hidden="true">⌘</span> {{ 'learning.catalog.eyebrow' | translate }}</p>
+    <h1 class="page-title">{{ 'learning.catalog.title' | translate }}</h1>
+    <p class="page-subtitle">{{ 'learning.catalog.subtitle' | translate }}</p>
+  </header>
+
+  @if (store.error()) {
+    <div class="card empty-state" role="alert">
+      <p>{{ store.error()! | translate }}</p>
+      <button mat-flat-button type="button" (click)="store.loadPaths()">{{ 'learning.retry' | translate }}</button>
+    </div>
+  } @else if (!store.pathsLoaded()) {
+    <div class="loading"><mat-spinner diameter="40" /></div>
+  } @else {
+    <section class="card summary" [attr.aria-label]="'learning.catalog.my-progress' | translate">
+      <div>
+        <p class="summary-label">{{ 'learning.catalog.my-progress' | translate }}</p>
+        <p class="summary-value">{{ store.totalPercent() }}%</p>
+      </div>
+      <mat-progress-bar mode="determinate" [value]="store.totalPercent()" />
+    </section>
+
+    <div class="filters">
+      <mat-form-field appearance="outline" class="search" subscriptSizing="dynamic">
+        <mat-label>{{ 'learning.catalog.search' | translate }}</mat-label>
+        <input matInput type="search" [value]="query()" (input)="query.set($any($event.target).value)" />
+      </mat-form-field>
+      <div class="area-filter" role="group" [attr.aria-label]="'learning.catalog.area' | translate">
+        @for (name of areas; track name) {
+          <button
+            type="button"
+            class="area-button"
+            [class.selected]="area() === name"
+            [attr.aria-pressed]="area() === name"
+            (click)="setArea(name)"
+          >
+            {{ name }}
+          </button>
+        }
+        @if (area() || query()) {
+          <button mat-button type="button" (click)="clear()">{{ 'learning.catalog.clear' | translate }}</button>
+        }
+      </div>
+    </div>
+
+    @if (visibleCount() === 0) {
+      <div class="card empty-state">
+        <p>{{ 'learning.catalog.no-results' | translate }}</p>
+        <button mat-flat-button type="button" (click)="clear()">{{ 'learning.catalog.clear' | translate }}</button>
+      </div>
+    }
+
+    @for (group of groups(); track group.area) {
+      <section class="group">
+        <h2 class="section-title">
+          {{ group.area | translate }} <span class="muted count">· {{ group.paths.length }}</span>
+        </h2>
+        <div class="paths">
+          @for (path of group.paths; track path.id) {
+            <a class="card card-interactive path" [routerLink]="['/paths', path.slug]">
+              <div class="path-top">
+                <span class="chip">{{ path.area }}</span>
+                @if (path.official) {
+                  <span class="chip chip-accent">{{ 'learning.official' | translate }}</span>
+                }
+                @if (path.percent === 100) {
+                  <span class="done" [attr.aria-label]="'learning.completed' | translate">✓</span>
+                }
+              </div>
+              <h3 class="path-title">{{ path.title }}</h3>
+              @if (path.description) {
+                <p class="path-description muted">{{ path.description }}</p>
+              }
+              <div class="path-progress">
+                <span class="muted">
+                  {{ 'learning.progress' | translate: { done: path.completedCount, total: path.lessonCount } }}
+                </span>
+                <span class="percent">{{ path.percent }}%</span>
+              </div>
+              <mat-progress-bar mode="determinate" [value]="path.percent" />
+            </a>
+          }
+        </div>
+      </section>
+    }
+  }
+</div>

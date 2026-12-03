@@ -1,0 +1,75 @@
+.admin-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--cicc-space-4);
+}
+
+.eyebrow {
+  margin: 0 0 var(--cicc-space-2);
+  color: var(--mat-sys-primary);
+  font: var(--mat-sys-label-large);
+}
+
+.notice {
+  margin: 0 0 var(--cicc-space-4);
+}
+
+.filter {
+  width: min(360px, 100%);
+  margin-bottom: var(--cicc-space-4);
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  padding: var(--cicc-space-7);
+}
+
+.table-card {
+  padding: 0;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  background: transparent;
+}
+
+td .chip {
+  margin-left: var(--cicc-space-2);
+}
+
+.role-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cicc-space-1);
+}
+
+.role-chips .chip {
+  margin: 0;
+}
+
+.status {
+  color: var(--mat-sys-primary);
+  font-weight: 600;
+}
+
+.status.inactive {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.inactive-row td {
+  opacity: 0.72;
+}
+
+.row-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.footnote {
+  margin-top: var(--cicc-space-3);
+  font: var(--mat-sys-body-small);
+}

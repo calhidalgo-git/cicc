@@ -1,0 +1,10 @@
+<button
+  mat-icon-button
+  type="button"
+  class="theme-toggle"
+  (click)="toggle()"
+  [matTooltip]="(dark() ? 'shell.theme-light' : 'shell.theme-dark') | translate"
+  [attr.aria-label]="(dark() ? 'shell.theme-light' : 'shell.theme-dark') | translate"
+>
+  <span aria-hidden="true">{{ dark() ? '☀' : '☾' }}</span>
+</button>

@@ -1,0 +1,520 @@
+{
+  "shell": {
+    "brand-subtitle": "Quality Control",
+    "menu": "Main menu",
+    "toggle-menu": "Show or hide the menu",
+    "toggle-children": "Show or hide the topics",
+    "search": "Search",
+    "search-placeholder": "Search resources, lessons, assessments…",
+    "theme-dark": "Use dark theme",
+    "theme-light": "Use light theme",
+    "language": "Language",
+    "sign-out": "Sign out",
+    "group": {
+      "start": "Start",
+      "learn": "Learn",
+      "knowledge": "Area knowledge",
+      "evaluate": "Evaluate",
+      "manage": "Manage"
+    },
+    "cancel": "Cancel",
+    "change-password": "Change my password"
+  },
+  "roles": {
+    "ROLE_PARTICIPANT": "Participant",
+    "ROLE_EDITOR": "Editor",
+    "ROLE_EVALUATOR": "Evaluator",
+    "ROLE_ADMIN": "Administrator"
+  },
+  "iam": {
+    "sign-in": {
+      "tagline": "Learn, practice and certify quality.",
+      "description": "The training center of the Quality Control Section: learning paths, library and assessments in one place.",
+      "point-learn": "Learning paths with your progress",
+      "point-practice": "Library and guides of the area",
+      "point-certify": "Assessments with instant results",
+      "title": "Sign in",
+      "subtitle": "Use the account an administrator gave you.",
+      "username": "Username",
+      "password": "Password",
+      "submit": "Sign in",
+      "expired": "Your session ended. Please sign in again.",
+      "help": "Forgot your password? Ask an administrator to reset it.",
+      "error": {
+        "invalid-credentials": "Wrong username or password.",
+        "unavailable": "Could not reach the server. Please try again.",
+        "username-required": "Enter your username.",
+        "password-required": "Enter your password.",
+        "locked": "Too many failed sign-ins. Try again in {{minutes}} minutes."
+      }
+    }
+  },
+  "overview": {
+    "eyebrow": "Overview",
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "subtitle": "This is what CICC has for you to keep learning.",
+    "figures": "Main figures",
+    "kpi": {
+      "resources": "Resources in the library",
+      "lessons": "Lessons completed",
+      "assessments": "Assessments available",
+      "areas": "Areas with resources"
+    },
+    "paths": "Learning paths",
+    "see-all": "See all",
+    "lesson-count": "{{count}} lessons",
+    "question-count": "{{count}} questions",
+    "next-challenge": "Your next challenge",
+    "go-assessments": "Go to assessments",
+    "no-assessments": "There are no assessments yet.",
+    "no-paths": "There are no learning paths yet.",
+    "resources": "Published resources",
+    "no-resources": "There are no published resources yet.",
+    "retry": "Try again",
+    "error": {
+      "load-dashboard": "The overview could not be loaded."
+    }
+  },
+  "content": {
+    "no-theory": "This section has no theory yet.",
+    "error": {
+      "load-page": "This section could not be loaded.",
+      "load-navigation": "The menu could not be loaded.",
+      "forbidden": "Your role cannot open this section.",
+      "not-found": "This section does not exist.",
+      "save-page": "The theory could not be saved."
+    },
+    "editor": {
+      "open": "Edit content",
+      "title": "Edit content",
+      "hint": "The introduction and the blocks are written in HTML. The server cleans it when saving.",
+      "page-title": "Title",
+      "title-required": "Write the title.",
+      "intro": "Introduction (HTML)",
+      "blocks": "Blocks",
+      "block": "Block {{count}}",
+      "up": "Up",
+      "down": "Down",
+      "remove": "Remove",
+      "block-title": "Block title",
+      "block-title-required": "Each block needs a title.",
+      "block-body": "Content (HTML)",
+      "add-block": "Add block",
+      "save": "Save content"
+    },
+    "server-settings": "The configuration of CICC (database, mail, keys and server backups) is done in the server, with its environment variables. Only its theory is here."
+  },
+  "rich-content": {
+    "secret-reveal": "🔒 View protected data",
+    "secret-forbidden": "You do not have permission to view this data",
+    "secret-loading": "Loading protected data…",
+    "secret-retry": "Could not reveal it. Please try again.",
+    "secret-copy": "Copy",
+    "secret-copied": "Copied",
+    "secret-copy-error": "Could not copy",
+    "image-unavailable": "Image unavailable"
+  },
+  "page-not-found": {
+    "title": "Page not found",
+    "content": "The address you opened does not exist in CICC.",
+    "go-home": "Go to the overview",
+    "forbidden": {
+      "title": "You do not have permission for this section",
+      "content": "Your role cannot open this screen. If you need it, ask an administrator."
+    }
+  },
+  "assessment": {
+    "catalog": {
+      "eyebrow": "Evaluate",
+      "title": "Assessments",
+      "subtitle": "Complete each assessment within the available time, then review your results.",
+      "results": "My results",
+      "loading": "Loading assessments…",
+      "retry": "Retry",
+      "empty": "There are no assessments available yet.",
+      "duration": "Duration",
+      "minutes": "{{count}} min",
+      "questions": "Questions",
+      "pass-score": "Passing score",
+      "attempts": "Attempts left",
+      "unlimited": "Unlimited",
+      "attempts-left": "{{count}}",
+      "already-passed": "Passed ✓",
+      "resume": "Resume",
+      "start": "Start",
+      "unavailable": "No attempts available"
+    },
+    "attempt": {
+      "loading": "Loading assessment…",
+      "error-title": "The assessment could not be opened",
+      "back-to-catalog": "Back to assessments",
+      "eyebrow": "Assessment",
+      "time-left": "Time left",
+      "notice-expired": "Time is up. This assessment was submitted automatically.",
+      "notice-closed": "This assessment was already closed; its results are shown.",
+      "progress": "{{answered}} of {{total}} questions answered",
+      "progress-label": "Answered question progress",
+      "saved-at": "Saved at {{time}}",
+      "saving": "Saving answers…",
+      "retrying": "Offline, retrying",
+      "question-number": "Question {{count}}",
+      "choose-answer": "Choose an answer",
+      "submit": "Submit assessment",
+      "submitting": "Saving and submitting assessment…"
+    },
+    "result": {
+      "eyebrow": "Result",
+      "passed": "Passed",
+      "not-passed": "Not passed",
+      "correct-count": "{{count}} correct answers",
+      "incorrect-count": "{{count}} incorrect",
+      "unanswered-count": "{{count}} unanswered",
+      "all-results": "View all my results",
+      "review": "Answer review",
+      "your-answer": "Your answer",
+      "unanswered": "Unanswered",
+      "correct-answer": "Correct answer"
+    },
+    "results": {
+      "eyebrow": "Evaluate",
+      "title": "My results",
+      "subtitle": "Review completed assessments and check each answer.",
+      "catalog": "View assessments",
+      "loading": "Loading results…",
+      "retry": "Retry",
+      "empty": "You have not completed any assessments yet.",
+      "review": "Review answers"
+    },
+    "submit-dialog": {
+      "title": "Submit assessment?",
+      "message": "You cannot change your answers after submitting.",
+      "cancel": "Keep answering",
+      "confirm": "Submit"
+    },
+    "error": {
+      "load-assessments": "Assessments could not be loaded. Try again.",
+      "start-attempt": "The assessment could not be started. Try again.",
+      "load-attempt": "The assessment could not be loaded.",
+      "load-results": "Your results could not be loaded. Try again.",
+      "save-answers": "Your answers could not be saved.",
+      "submit-attempt": "The assessment could not be submitted. Try again.",
+      "forbidden": "You do not have permission for this action or have no attempts left.",
+      "not-found": "The requested assessment or attempt could not be found."
+    }
+  },
+  "global-search": {
+    "eyebrow": "Search",
+    "title": "Global search",
+    "subtitle": "Find resources, lessons, paths, theory and assessments.",
+    "input-label": "What are you looking for?",
+    "placeholder": "Type a word or phrase",
+    "submit": "Search",
+    "loading": "Searching…",
+    "no-query": "Enter a search term to get started.",
+    "no-results": "No results found for “{{query}}”.",
+    "results-for": "{{count}} results for “{{query}}”.",
+    "retry": "Retry",
+    "lesson-number": "Lesson {{count}}",
+    "question-count": "{{count}} questions",
+    "groups": {
+      "resources": "Resources",
+      "lessons": "Lessons",
+      "paths": "Learning paths",
+      "theory": "Theory",
+      "assessments": "Assessments"
+    },
+    "error": {
+      "search": "The search could not be completed. Try again.",
+      "forbidden": "You do not have permission to search."
+    }
+  },
+  "learning": {
+    "retry": "Retry",
+    "official": "Official",
+    "completed": "Completed",
+    "progress": "{{done}} of {{total}} lessons",
+    "lessons": "Lessons",
+    "no-lessons": "This path has no lessons yet.",
+    "start": "Start",
+    "continue": "Continue",
+    "review": "Review",
+    "breadcrumbs": "Location",
+    "back-to-catalog": "Back to the paths",
+    "back-to-path": "Back to the path",
+    "lesson-of": "Lesson {{number}} of {{total}}",
+    "path-progress": "Progress of the path",
+    "empty-lesson": "This lesson has no content yet.",
+    "pager": "Lesson navigation",
+    "previous": "Previous",
+    "next": "Next",
+    "mark-completed": "Mark as completed",
+    "area": {
+      "other": "Other"
+    },
+    "library": {
+      "title": "Library",
+      "subtitle": "Explore area knowledge and its courses.",
+      "knowledge-title": "Area knowledge",
+      "resources-title": "Resources",
+      "course-count-one": "{{count}} course",
+      "course-count-many": "{{count}} courses",
+      "lesson-count-one": "{{count}} lesson",
+      "lesson-count-many": "{{count}} lessons",
+      "upcoming": "Coming soon",
+      "courses-title": "Courses in this topic",
+      "topic-empty": "This topic does not have any content yet.",
+      "back": "Back to the library"
+    },
+    "catalog": {
+      "eyebrow": "Learn",
+      "title": "Learning paths",
+      "subtitle": "Courses by area. Your progress is saved lesson by lesson.",
+      "my-progress": "My progress in every path",
+      "search": "Search a path",
+      "area": "Filter by area",
+      "clear": "Clear",
+      "no-results": "No path matches the search."
+    },
+    "my-lessons": {
+      "title": "My lessons",
+      "subtitle": "Find your lessons and review which are pending or completed.",
+      "filter-label": "Filter lessons",
+      "filter": {
+        "all": "All",
+        "pending": "Pending",
+        "completed": "Completed"
+      },
+      "empty": "There are no lessons for this filter."
+    },
+    "topic-selector": {
+      "label": "Library topic",
+      "none": "None"
+    },
+    "error": {
+      "load-paths": "The paths could not be loaded. Try again.",
+      "load-path": "The path could not be loaded.",
+      "load-lesson": "The lesson could not be loaded.",
+      "load-lessons": "Your lessons could not be loaded. Try again.",
+      "load-topics": "The library topics could not be loaded.",
+      "update-topic": "The path topic could not be updated.",
+      "complete": "Your progress could not be saved. Try again.",
+      "forbidden": "You do not have permission for this section.",
+      "not-found": "We could not find that path or lesson."
+    }
+  },
+  "evaluator": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "retry": "Retry",
+    "actions": "Actions",
+    "error": {
+      "load-questions": "The question bank could not be loaded.",
+      "save": "It could not be saved. Check the data and try again.",
+      "import": "The file could not be imported.",
+      "download": "The file could not be downloaded.",
+      "forbidden": "You do not have permission for this section.",
+      "not-found": "Not found."
+    },
+    "bank": {
+      "title": "Question bank",
+      "subtitle": "Create, edit and import the questions of each assessment.",
+      "template": "Download template",
+      "import": "Import Excel",
+      "importing": "Importing…",
+      "new": "New question",
+      "imported": "{{count}} questions were imported.",
+      "filter": "Assessment",
+      "all": "All assessments",
+      "empty": "There are no questions for this filter.",
+      "assessment": "Assessment",
+      "question": "Question",
+      "correct": "Correct answer"
+    },
+    "question-form": {
+      "new-title": "New question",
+      "edit-title": "Edit question",
+      "assessment": "Assessment",
+      "assessment-required": "Choose an assessment.",
+      "text": "Statement",
+      "text-required": "Write the statement.",
+      "options": "Options",
+      "options-hint": "Mark the correct option. At least two are needed.",
+      "option": "Option {{count}}",
+      "mark-correct": "Mark option {{count}} as correct",
+      "remove-option": "Remove option",
+      "add-option": "Add option",
+      "explanation": "Explanation (shown in the results)"
+    },
+    "assessment-form": {
+      "new-title": "New assessment",
+      "edit-title": "Edit assessment",
+      "title": "Title",
+      "title-required": "Write the title.",
+      "area": "Area",
+      "minutes": "Minutes",
+      "minutes-hint": "From 1 to 240",
+      "pass-score": "Pass score (%)",
+      "pass-score-hint": "From 0 to 100",
+      "max-attempts": "Maximum attempts",
+      "max-attempts-hint": "0 = no limit"
+    },
+    "reports": {
+      "title": "Reports",
+      "subtitle": "Summary of the assessments and of your attempts. The Excel file has the attempts of every user.",
+      "export": "Export attempts",
+      "exporting": "Exporting…",
+      "assessments": "Assessments",
+      "questions": "Questions",
+      "my-attempts": "My attempts",
+      "pass-rate": "Passed attempts",
+      "by-assessment": "By assessment",
+      "legend": "Bar: your best score. Line: pass score.",
+      "row-facts": "{{questions}} questions · {{attempts}} attempts"
+    }
+  },
+  "library": {
+    "catalog": {
+      "videos-title": "Video library",
+      "links-title": "Links",
+      "search": "Search resources",
+      "area": "Filter by area",
+      "all-areas": "All areas",
+      "clear": "Clear",
+      "retry": "Retry",
+      "no-results": "No resources match these filters.",
+      "unpublished": "Unpublished",
+      "version-count": "{{count}} versions"
+    },
+    "detail": {
+      "back": "Back to the library",
+      "location": "Location",
+      "open-link": "Open link",
+      "versions-title": "Versions",
+      "no-versions": "This resource has no versions yet.",
+      "version-number": "Version {{number}}",
+      "download": "Download",
+      "no-file": "This version has no file to download."
+    },
+    "error": {
+      "load-resources": "Resources could not be loaded. Try again.",
+      "load-resource": "The resource could not be loaded.",
+      "download": "The file could not be downloaded. Try again.",
+      "no-file": "This version has no file available.",
+      "forbidden": "You do not have permission for this section.",
+      "not-found": "The requested resource or file could not be found."
+    }
+  },
+  "accounts": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "retry": "Retry",
+    "actions": "Actions",
+    "password-policy": "At least 8 characters, not only digits and different from the username.",
+    "password-error": {
+      "short": "The password must have at least 8 characters.",
+      "digits": "The password cannot be only digits.",
+      "username": "The password cannot be the username.",
+      "mismatch": "The new passwords do not match."
+    },
+    "error": {
+      "load-users": "The list of users could not be loaded.",
+      "load-roles": "The roles could not be loaded.",
+      "save": "It could not be saved. Check the data and try again.",
+      "password": "The password could not be changed.",
+      "username-taken": "An account with that username already exists.",
+      "self-deactivation": "You cannot deactivate your own account.",
+      "forbidden": "You do not have permission for this section.",
+      "not-found": "Not found."
+    },
+    "users": {
+      "title": "Users",
+      "subtitle": "Create accounts and turn each person's access on or off.",
+      "new": "New user",
+      "search": "Search by username or name",
+      "empty": "No users match.",
+      "username": "Username",
+      "full-name": "Name",
+      "roles": "Roles",
+      "status": "Status",
+      "active": "Active",
+      "inactive": "Inactive",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "me": "You",
+      "no-delete": "Accounts are not deleted: they are deactivated, to keep their progress, attempts and audit."
+    },
+    "user-form": {
+      "title": "New user",
+      "username": "Username",
+      "username-hint": "3 to 50 letters, digits or . @ + - _",
+      "username-invalid": "Use 3 to 50 letters, digits or . @ + - _",
+      "full-name": "Full name",
+      "password": "Initial password",
+      "role": "Role",
+      "create": "Create user"
+    },
+    "roles": {
+      "title": "Roles and permissions",
+      "subtitle": "The four roles of the platform and the permissions each one grants. They are changed in the server.",
+      "permission-count": "{{count}} permissions"
+    },
+    "change-password": {
+      "title": "Change my password",
+      "current": "Current password",
+      "new": "New password",
+      "confirmation": "Repeat the new password",
+      "save": "Change password",
+      "done": "Your password was changed. Use it the next time you sign in."
+    }
+  },
+  "audit": {
+    "title": "Audit",
+    "subtitle": "What was done in the platform, newest first.",
+    "search": "Filter by user or action",
+    "limit": "Show",
+    "latest": "Latest {{count}}",
+    "retry": "Retry",
+    "empty": "No records match.",
+    "date": "Date",
+    "user": "User",
+    "action": "Action",
+    "time-zone": "Dates in Lima time.",
+    "error": {
+      "load": "The audit could not be loaded.",
+      "forbidden": "You do not have permission for this section."
+    }
+  },
+  "backups": {
+    "title": "Backups",
+    "subtitle": "Download or restore the content of the platform as a JSON file.",
+    "export": {
+      "title": "Download backup",
+      "description": "It has resources, paths, lessons, theory, assessments, questions, progress, attempts and audit. It has no passwords, protected data nor attachments.",
+      "action": "Download backup",
+      "working": "Preparing backup…"
+    },
+    "restore": {
+      "title": "Restore backup",
+      "description": "It only works on a new installation, without progress or attempts. It replaces the content with the one of the file.",
+      "action": "Choose file and restore",
+      "working": "Restoring…",
+      "done": "Backup restored: rows per table"
+    },
+    "confirm": {
+      "title": "Restore the backup?",
+      "message": "It only works on a new installation: if the database already has progress or attempts, nothing is restored. The current content is replaced with the one of the file.",
+      "restore": "Restore"
+    },
+    "error": {
+      "export": "The backup could not be downloaded.",
+      "restore": "The backup could not be restored.",
+      "not-empty": "The database already has progress or attempts: a backup is only restored on a new installation.",
+      "forbidden": "You do not have permission for this section."
+    }
+  }
+}

@@ -1,0 +1,227 @@
+:root {
+  --cicc-radius: 16px;
+  --cicc-radius-sm: 10px;
+  --cicc-space-1: 4px;
+  --cicc-space-2: 8px;
+  --cicc-space-3: 12px;
+  --cicc-space-4: 16px;
+  --cicc-space-5: 24px;
+  --cicc-space-6: 32px;
+  --cicc-space-7: 48px;
+  --cicc-sidebar-width: 272px;
+  --cicc-sidebar-collapsed-width: 76px;
+  --cicc-topbar-height: 64px;
+  --cicc-content-max-width: 1280px;
+  --cicc-shadow: 0 1px 2px rgb(15 23 42 / 6%), 0 6px 20px rgb(15 23 42 / 6%);
+  --cicc-shadow-hover: 0 2px 4px rgb(15 23 42 / 8%), 0 12px 32px rgb(15 23 42 / 10%);
+  --cicc-brand-start: #00838f;
+  --cicc-brand-end: #1fa866;
+  --cicc-gradient: linear-gradient(135deg, var(--cicc-brand-start) 0%, var(--cicc-brand-end) 100%);
+  --cicc-background: light-dark(#f3f6f8, var(--mat-sys-surface-container-lowest));
+  --cicc-card: light-dark(#ffffff, var(--mat-sys-surface-container-low));
+  --cicc-soft-primary: color-mix(in srgb, var(--mat-sys-primary) 12%, var(--cicc-card));
+  --cicc-soft-tertiary: color-mix(in srgb, var(--mat-sys-tertiary) 14%, var(--cicc-card));
+  --cicc-border: 1px solid var(--mat-sys-outline-variant);
+  --cicc-transition: 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html.theme-dark {
+  --cicc-shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 6px 20px rgb(0 0 0 / 30%);
+  --cicc-shadow-hover: 0 2px 4px rgb(0 0 0 / 45%), 0 12px 32px rgb(0 0 0 / 40%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+a {
+  color: var(--mat-sys-primary);
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--mat-sys-primary) 55%, transparent);
+  outline-offset: 2px;
+}
+
+.page {
+  max-width: var(--cicc-content-max-width);
+  margin: 0 auto;
+  padding: var(--cicc-space-6) var(--cicc-space-5) var(--cicc-space-7);
+}
+
+.page-header {
+  margin-bottom: var(--cicc-space-6);
+}
+
+.page-title {
+  font: var(--mat-sys-headline-medium);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  margin: 0 0 var(--cicc-space-2);
+}
+
+.page-subtitle {
+  font: var(--mat-sys-body-large);
+  color: var(--mat-sys-on-surface-variant);
+  margin: 0;
+}
+
+.section-title {
+  font: var(--mat-sys-title-large);
+  font-weight: 600;
+  margin: 0 0 var(--cicc-space-4);
+}
+
+.card {
+  background: var(--cicc-card);
+  border: var(--cicc-border);
+  border-radius: var(--cicc-radius);
+  box-shadow: var(--cicc-shadow);
+  padding: var(--cicc-space-5);
+}
+
+.card-interactive {
+  transition:
+    box-shadow var(--cicc-transition),
+    transform var(--cicc-transition);
+}
+
+.card-interactive:hover {
+  box-shadow: var(--cicc-shadow-hover);
+  transform: translateY(-2px);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cicc-space-1);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font: var(--mat-sys-label-medium);
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+}
+
+.chip-accent {
+  background: var(--mat-sys-tertiary-container);
+  color: var(--mat-sys-on-tertiary-container);
+}
+
+.muted {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  gap: var(--cicc-space-3);
+  padding: var(--cicc-space-6) var(--cicc-space-4);
+  text-align: center;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.empty-state svg {
+  width: 120px;
+  height: auto;
+}
+
+.notice {
+  display: flex;
+  gap: var(--cicc-space-3);
+  align-items: flex-start;
+  padding: var(--cicc-space-4);
+  border-radius: var(--cicc-radius-sm);
+  background: var(--cicc-soft-primary);
+  color: var(--mat-sys-on-surface);
+  border: 1px solid color-mix(in srgb, var(--mat-sys-primary) 25%, transparent);
+}
+
+.notice-error {
+  background: var(--mat-sys-error-container);
+  color: var(--mat-sys-on-error-container);
+}
+
+.rich-text h2,
+.rich-text h3,
+.rich-text h4 {
+  font-weight: 600;
+  margin: var(--cicc-space-5) 0 var(--cicc-space-2);
+}
+
+.rich-text p,
+.rich-text li {
+  line-height: 1.7;
+}
+
+.rich-text pre,
+.rich-text code {
+  font-family: Consolas, 'Cascadia Mono', ui-monospace, monospace;
+  background: var(--mat-sys-surface-container-high);
+  border-radius: 6px;
+}
+
+.rich-text code {
+  padding: 1px 6px;
+}
+
+.rich-text pre {
+  padding: var(--cicc-space-4);
+  overflow-x: auto;
+}
+
+/* Long addresses and words wrap instead of widening the page. */
+.rich-text {
+  overflow-wrap: anywhere;
+}
+
+/* Headings reached from the index of a document are not hidden under the top bar. */
+.rich-text :is(h2, h3, h4, p) {
+  scroll-margin-top: calc(var(--cicc-topbar-height) + var(--cicc-space-4));
+}
+
+/* Comfortable reading width for long lessons; images, tables and code use the whole card. */
+.reading .rich-text > :not(img, table, pre, figure) {
+  max-width: 75ch;
+}
+
+.rich-text img {
+  max-width: 100%;
+  height: auto;
+}
+
+.rich-text table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.rich-text th,
+.rich-text td {
+  border: var(--cicc-border);
+  padding: var(--cicc-space-2) var(--cicc-space-3);
+  text-align: left;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,45 @@
+.fields {
+  display: grid;
+  gap: var(--cicc-space-3);
+  min-width: min(720px, 86vw);
+}
+
+.hint {
+  margin: 0;
+  font: var(--mat-sys-body-small);
+}
+
+.code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.85rem;
+}
+
+.blocks-title {
+  margin: var(--cicc-space-2) 0 0;
+  font: var(--mat-sys-title-medium);
+}
+
+.block {
+  display: grid;
+  gap: var(--cicc-space-2);
+  margin: 0;
+  padding: var(--cicc-space-3);
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 12px;
+}
+
+.block legend {
+  padding: 0 var(--cicc-space-2);
+  font: var(--mat-sys-label-large);
+}
+
+.block-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cicc-space-1);
+}
+
+.remove {
+  margin-left: auto;
+  color: var(--mat-sys-error);
+}

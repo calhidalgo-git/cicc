@@ -1,0 +1,127 @@
+@if (store.loadingAttempt()) {
+  <div class="loading" role="status">
+    <mat-spinner diameter="36" />
+    <span>{{ 'assessment.attempt.loading' | translate }}</span>
+  </div>
+} @else if (store.attemptError()) {
+  <section class="error" role="alert">
+    <h1>{{ 'assessment.attempt.error-title' | translate }}</h1>
+    <p>{{ store.attemptError() | translate }}</p>
+    <a mat-flat-button routerLink="/assessments">{{ 'assessment.attempt.back-to-catalog' | translate }}</a>
+  </section>
+} @else if (store.attempt(); as attempt) {
+  <section class="attempt">
+    <header class="attempt-header">
+      <div>
+        <p class="eyebrow">{{ 'assessment.attempt.eyebrow' | translate }}</p>
+        <h1>{{ attempt.assessmentTitle }}</h1>
+      </div>
+      @if (!attempt.finished) {
+        <div class="timer" [class.timer-warning]="secondsRemaining() !== null && secondsRemaining()! <= 60">
+          <span>{{ 'assessment.attempt.time-left' | translate }}</span>
+          <strong aria-live="polite">{{ countdown() }}</strong>
+        </div>
+      }
+    </header>
+
+    @if (store.attemptNotice(); as notice) {
+      <p class="notice" role="status">{{ ('assessment.attempt.notice-' + notice) | translate }}</p>
+    }
+    @if (store.submissionError()) {
+      <p class="error-inline" role="alert">{{ store.submissionError()! | translate }}</p>
+    }
+
+    @if (attempt.finished) {
+      <mat-card class="result-summary">
+        <mat-card-content>
+          <p class="eyebrow">{{ 'assessment.result.eyebrow' | translate }}</p>
+          <h2>{{ attempt.score }}%</h2>
+          <p class="result-status" [class.result-passed]="attempt.passed">
+            {{ (attempt.passed ? 'assessment.result.passed' : 'assessment.result.not-passed') | translate }}
+          </p>
+          <p>
+            {{ 'assessment.result.correct-count' | translate: { count: correctCount() } }}
+            <span aria-hidden="true">·</span>
+            {{ 'assessment.result.incorrect-count' | translate: { count: incorrectCount() } }}
+            <span aria-hidden="true">·</span>
+            {{ 'assessment.result.unanswered-count' | translate: { count: unansweredCount() } }}
+          </p>
+          <a mat-stroked-button routerLink="/results">{{ 'assessment.result.all-results' | translate }}</a>
+        </mat-card-content>
+      </mat-card>
+
+      <h2 class="section-title">{{ 'assessment.result.review' | translate }}</h2>
+      <div class="question-list">
+        @for (result of attempt.results; track result.questionId; let index = $index) {
+          <mat-card class="question-card">
+            <mat-card-content>
+              <h3>{{ 'assessment.attempt.question-number' | translate: { count: index + 1 } }}</h3>
+              <p class="question-text">{{ result.text }}</p>
+              <p>
+                <strong>{{ 'assessment.result.your-answer' | translate }}:</strong>
+                {{ result.chosen === null ? ('assessment.result.unanswered' | translate) : result.options[result.chosen] }}
+              </p>
+              @if (!result.right) {
+                <p>
+                  <strong>{{ 'assessment.result.correct-answer' | translate }}:</strong>
+                  {{ result.correctOption }}
+                </p>
+              }
+              @if (result.explanation) {
+                <p class="explanation">{{ result.explanation }}</p>
+              }
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+    } @else {
+      <div class="attempt-meta">
+        <span>{{ 'assessment.attempt.progress' | translate: { answered: store.answeredCount(), total: attempt.questions.length } }}</span>
+        @if (store.saveStatus() === 'saved' && store.savedAt()) {
+          <span class="save-state">{{ 'assessment.attempt.saved-at' | translate: { time: (store.savedAt() | date: 'mediumTime') } }}</span>
+        } @else if (store.saveStatus() === 'retrying') {
+          <span class="save-state save-warning" role="status">{{ 'assessment.attempt.retrying' | translate }}</span>
+        } @else if (store.saveStatus() === 'saving' || store.saveStatus() === 'pending') {
+          <span class="save-state" role="status">{{ 'assessment.attempt.saving' | translate }}</span>
+        } @else if (store.saveStatus() === 'error') {
+          <span class="save-state save-warning" role="alert">{{ store.saveError()! | translate }}</span>
+        }
+      </div>
+      <mat-progress-bar
+        class="progress"
+        mode="determinate"
+        [value]="progressPercent()"
+        [attr.aria-label]="'assessment.attempt.progress-label' | translate"
+      />
+
+      <div class="question-list">
+        @for (question of attempt.questions; track question.id; let index = $index) {
+          <mat-card class="question-card">
+            <mat-card-content>
+              <h2>{{ 'assessment.attempt.question-number' | translate: { count: index + 1 } }}</h2>
+              <p class="question-text">{{ question.text }}</p>
+              <mat-radio-group
+                [aria-label]="'assessment.attempt.choose-answer' | translate"
+                [value]="attempt.answers[question.id]"
+                [disabled]="store.submitting() || secondsRemaining() === 0"
+                (change)="answer(attempt, question.id, $event.value)"
+              >
+                @for (option of question.options; track $index) {
+                  <mat-radio-button [value]="$index">{{ option }}</mat-radio-button>
+                }
+              </mat-radio-group>
+            </mat-card-content>
+          </mat-card>
+        }
+      </div>
+      <div class="submit-row">
+        @if (store.submitting()) {
+          <span role="status">{{ 'assessment.attempt.submitting' | translate }}</span>
+        }
+        <button mat-flat-button [disabled]="store.submitting()" (click)="confirmSubmission()">
+          {{ 'assessment.attempt.submit' | translate }}
+        </button>
+      </div>
+    }
+  </section>
+}

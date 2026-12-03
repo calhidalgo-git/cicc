@@ -1,0 +1,123 @@
+<section class="search-page">
+  <header class="page-header">
+    <p class="eyebrow">{{ 'global-search.eyebrow' | translate }}</p>
+    <h1>{{ 'global-search.title' | translate }}</h1>
+    <p class="intro">{{ 'global-search.subtitle' | translate }}</p>
+  </header>
+
+  <form class="search-form" role="search" (ngSubmit)="submitQuery()">
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'global-search.input-label' | translate }}</mat-label>
+      <input
+        matInput
+        type="search"
+        name="q"
+        [ngModel]="query()"
+        (ngModelChange)="query.set($event)"
+        [placeholder]="'global-search.placeholder' | translate"
+      />
+    </mat-form-field>
+    <button mat-flat-button type="submit" [disabled]="store.loading()">
+      {{ 'global-search.submit' | translate }}
+    </button>
+  </form>
+
+  @if (store.loading()) {
+    <div class="loading" role="status">
+      <mat-spinner diameter="36" />
+      <span>{{ 'global-search.loading' | translate }}</span>
+    </div>
+  } @else if (store.error()) {
+    <div class="error" role="alert">
+      <p>{{ store.error() | translate }}</p>
+      <button mat-flat-button (click)="store.search(query())">{{ 'global-search.retry' | translate }}</button>
+    </div>
+  } @else if (store.results(); as results) {
+    @if (!results.query) {
+      <p class="empty">{{ 'global-search.no-query' | translate }}</p>
+    } @else if (totalCount() === 0) {
+      <p class="empty">{{ 'global-search.no-results' | translate: { query: results.query } }}</p>
+    } @else {
+      <p class="summary">{{ 'global-search.results-for' | translate: { query: results.query, count: totalCount() } }}</p>
+      <div class="result-groups">
+        @if (results.resources.length) {
+          <section class="result-group">
+            <h2>{{ 'global-search.groups.resources' | translate }} <span>({{ results.resources.length }})</span></h2>
+            @for (resource of results.resources; track resource.id) {
+              <a class="result-item" [routerLink]="['/resources', resource.id]">
+                <strong>
+                  @for (part of resource.displayTitle | highlightSearchText: results.query; track $index) {
+                    @if (part.match) { <mark>{{ part.text }}</mark> } @else { {{ part.text }} }
+                  }
+                </strong>
+                <span>{{ resource.area }} · {{ resource.displayKind }}</span>
+              </a>
+            }
+          </section>
+        }
+
+        @if (results.lessons.length) {
+          <section class="result-group">
+            <h2>{{ 'global-search.groups.lessons' | translate }} <span>({{ results.lessons.length }})</span></h2>
+            @for (lesson of results.lessons; track lesson.id) {
+              <a class="result-item" [routerLink]="['/paths', lesson.learningPathSlug, 'lessons', lesson.position]">
+                <strong>
+                  @for (part of lesson.title | highlightSearchText: results.query; track $index) {
+                    @if (part.match) { <mark>{{ part.text }}</mark> } @else { {{ part.text }} }
+                  }
+                </strong>
+                <span>{{ lesson.learningPathTitle }} · {{ 'global-search.lesson-number' | translate: { count: lesson.position } }}</span>
+              </a>
+            }
+          </section>
+        }
+
+        @if (results.paths.length) {
+          <section class="result-group">
+            <h2>{{ 'global-search.groups.paths' | translate }} <span>({{ results.paths.length }})</span></h2>
+            @for (path of results.paths; track path.id) {
+              <a class="result-item" [routerLink]="['/paths', path.slug]">
+                <strong>
+                  @for (part of path.title | highlightSearchText: results.query; track $index) {
+                    @if (part.match) { <mark>{{ part.text }}</mark> } @else { {{ part.text }} }
+                  }
+                </strong>
+              </a>
+            }
+          </section>
+        }
+
+        @if (results.theory.length) {
+          <section class="result-group">
+            <h2>{{ 'global-search.groups.theory' | translate }} <span>({{ results.theory.length }})</span></h2>
+            @for (section of results.theory; track section.slug) {
+              <a class="result-item" [routerLink]="['/', section.slug]">
+                <strong>
+                  @for (part of section.title | highlightSearchText: results.query; track $index) {
+                    @if (part.match) { <mark>{{ part.text }}</mark> } @else { {{ part.text }} }
+                  }
+                </strong>
+              </a>
+            }
+          </section>
+        }
+
+        @if (results.assessments.length) {
+          <section class="result-group">
+            <h2>{{ 'global-search.groups.assessments' | translate }} <span>({{ results.assessments.length }})</span></h2>
+            @for (assessment of results.assessments; track assessment.id) {
+              <a class="result-item" routerLink="/assessments">
+                <strong>
+                  @for (part of assessment.title | highlightSearchText: results.query; track $index) {
+                    @if (part.match) { <mark>{{ part.text }}</mark> } @else { {{ part.text }} }
+                  }
+                </strong>
+                <span>{{ assessment.area }} · {{ 'global-search.question-count' | translate: { count: assessment.questionCount } }}</span>
+              </a>
+            }
+          </section>
+        }
+      </div>
+    }
+  }
+</section>

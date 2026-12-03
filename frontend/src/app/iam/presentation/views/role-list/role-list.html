@@ -1,0 +1,30 @@
+<div class="page">
+  <header class="page-header">
+    <p class="eyebrow"><span aria-hidden="true">⚿</span> {{ 'shell.group.manage' | translate }}</p>
+    <h1 class="page-title">{{ 'accounts.roles.title' | translate }}</h1>
+    <p class="page-subtitle">{{ 'accounts.roles.subtitle' | translate }}</p>
+  </header>
+
+  @if (store.error()) {
+    <div class="card empty-state" role="alert">
+      <p>{{ store.error()! | translate }}</p>
+      <button mat-flat-button type="button" (click)="store.loadRoles()">{{ 'accounts.retry' | translate }}</button>
+    </div>
+  } @else if (store.loading()) {
+    <div class="loading"><mat-spinner diameter="36" /></div>
+  } @else {
+    <div class="role-grid">
+      @for (role of store.roles(); track role.id) {
+        <section class="card role-card">
+          <h2 class="section-title">{{ 'roles.' + role.name | translate }}</h2>
+          <p class="muted count">{{ 'accounts.roles.permission-count' | translate: { count: role.permissions.length } }}</p>
+          <ul class="permissions">
+            @for (permission of role.permissions; track permission) {
+              <li><code>{{ permission }}</code></li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+  }
+</div>

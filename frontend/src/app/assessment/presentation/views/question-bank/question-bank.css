@@ -1,0 +1,53 @@
+.bank-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--cicc-space-4);
+}
+
+.eyebrow {
+  margin: 0 0 var(--cicc-space-2);
+  color: var(--mat-sys-primary);
+  font: var(--mat-sys-label-large);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cicc-space-2);
+}
+
+.notice {
+  margin: 0 0 var(--cicc-space-4);
+}
+
+.filter {
+  width: min(360px, 100%);
+  margin-bottom: var(--cicc-space-4);
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  padding: var(--cicc-space-7);
+}
+
+.table-card {
+  padding: 0;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  background: transparent;
+}
+
+.question-text {
+  min-width: 240px;
+}
+
+.row-actions {
+  text-align: right;
+  white-space: nowrap;
+}

@@ -1,0 +1,55 @@
+<div class="page">
+  <header class="page-header">
+    <p class="eyebrow"><span aria-hidden="true">≡</span> {{ 'shell.group.manage' | translate }}</p>
+    <h1 class="page-title">{{ 'audit.title' | translate }}</h1>
+    <p class="page-subtitle">{{ 'audit.subtitle' | translate }}</p>
+  </header>
+
+  <div class="filters">
+    <mat-form-field appearance="outline" class="search" subscriptSizing="dynamic">
+      <mat-label>{{ 'audit.search' | translate }}</mat-label>
+      <input matInput type="search" [value]="query()" (input)="updateQuery($event)" />
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="limit" subscriptSizing="dynamic">
+      <mat-label>{{ 'audit.limit' | translate }}</mat-label>
+      <mat-select [value]="store.limit()" (selectionChange)="changeLimit($event.value)">
+        @for (limit of limits; track limit) {
+          <mat-option [value]="limit">{{ 'audit.latest' | translate: { count: limit } }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  @if (store.error()) {
+    <div class="card empty-state" role="alert">
+      <p>{{ store.error()! | translate }}</p>
+      <button mat-flat-button type="button" (click)="store.load()">{{ 'audit.retry' | translate }}</button>
+    </div>
+  } @else if (store.loading()) {
+    <div class="loading"><mat-spinner diameter="36" /></div>
+  } @else if (filtered().length === 0) {
+    <div class="card empty-state"><p>{{ 'audit.empty' | translate }}</p></div>
+  } @else {
+    <div class="card table-card">
+      <table mat-table [dataSource]="filtered()">
+        <ng-container matColumnDef="createdAt">
+          <th mat-header-cell *matHeaderCellDef>{{ 'audit.date' | translate }}</th>
+          <td mat-cell *matCellDef="let record" class="date">
+            <time [attr.datetime]="record.createdAt">{{ limaTime(record.createdAt) }}</time>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="username">
+          <th mat-header-cell *matHeaderCellDef>{{ 'audit.user' | translate }}</th>
+          <td mat-cell *matCellDef="let record">{{ record.username || '—' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="action">
+          <th mat-header-cell *matHeaderCellDef>{{ 'audit.action' | translate }}</th>
+          <td mat-cell *matCellDef="let record" class="action">{{ record.action }}</td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr mat-row *matRowDef="let row; columns: columns"></tr>
+      </table>
+    </div>
+    <p class="muted footnote">{{ 'audit.time-zone' | translate }}</p>
+  }
+</div>

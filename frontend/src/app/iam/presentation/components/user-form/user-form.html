@@ -1,0 +1,52 @@
+<h2 mat-dialog-title>{{ 'accounts.user-form.title' | translate }}</h2>
+<form [formGroup]="form" (ngSubmit)="save()">
+  <div mat-dialog-content class="fields">
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'accounts.user-form.username' | translate }}</mat-label>
+      <input matInput formControlName="username" autocomplete="off" />
+      <mat-hint>{{ 'accounts.user-form.username-hint' | translate }}</mat-hint>
+      @if (isInvalidControl(form, 'username')) {
+        <mat-error>{{ 'accounts.user-form.username-invalid' | translate }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'accounts.user-form.full-name' | translate }}</mat-label>
+      <input matInput formControlName="fullName" autocomplete="off" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'accounts.user-form.password' | translate }}</mat-label>
+      <input matInput type="password" formControlName="password" autocomplete="new-password" />
+      <mat-hint>{{ 'accounts.password-policy' | translate }}</mat-hint>
+    </mat-form-field>
+    @if (form.controls.password.touched && form.errors) {
+      <p class="policy-error" role="alert">
+        @if (form.errors['passwordShort']) {
+          {{ 'accounts.password-error.short' | translate }}
+        } @else if (form.errors['passwordDigits']) {
+          {{ 'accounts.password-error.digits' | translate }}
+        } @else if (form.errors['passwordUsername']) {
+          {{ 'accounts.password-error.username' | translate }}
+        }
+      </p>
+    }
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'accounts.user-form.role' | translate }}</mat-label>
+      <mat-select formControlName="role">
+        @for (role of roleNames; track role) {
+          <mat-option [value]="role">{{ 'roles.' + role | translate }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    @if (store.formError()) {
+      <p class="notice notice-error" role="alert">{{ store.formError()! | translate }}</p>
+    }
+  </div>
+  <div mat-dialog-actions align="end">
+    <button mat-button type="button" mat-dialog-close>{{ 'accounts.cancel' | translate }}</button>
+    <button mat-flat-button type="submit" [disabled]="store.saving()">{{ 'accounts.user-form.create' | translate }}</button>
+  </div>
+</form>

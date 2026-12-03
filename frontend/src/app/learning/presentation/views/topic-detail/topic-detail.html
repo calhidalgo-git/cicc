@@ -1,0 +1,82 @@
+<div class="page">
+  @if (learning.topicsError()) {
+    <div class="notice notice-error" role="alert">
+      <span>{{ learning.topicsError()! | translate }}</span>
+      <button class="retry" type="button" (click)="retry()">{{ 'learning.retry' | translate }}</button>
+    </div>
+  }
+
+  @if (content.error() && !content.page()) {
+    <div class="card empty-state" role="alert">
+      <p>{{ content.error()! | translate }}</p>
+      <a class="back-link" routerLink="/library">{{ 'learning.library.back' | translate }}</a>
+    </div>
+  } @else if (!content.page() || (!learning.topicsLoaded() && !learning.topicsError())) {
+    <div class="loading"><mat-spinner diameter="40" /></div>
+  } @else {
+    @let page = content.page()!;
+    <header class="page-header">
+      <p class="eyebrow"><span aria-hidden="true">▤</span> {{ 'learning.library.title' | translate }}</p>
+      <h1 class="page-title">{{ page.title || topic()?.label || slug() }}</h1>
+      @if (iam.hasPermission('change_sectionpage')) {
+        <button mat-stroked-button type="button" class="edit-content" (click)="editContent()">
+          ✎ {{ 'content.editor.open' | translate }}
+        </button>
+      }
+    </header>
+
+    @if (!page.empty) {
+      <article class="card theory">
+        @if (page.introHtml) {
+          <app-rich-content [html]="page.introHtml" />
+        }
+        @for (block of page.blocks; track $index) {
+          <section class="block">
+            <h2 class="section-title">{{ block.title }}</h2>
+            <app-rich-content [html]="block.bodyHtml" />
+          </section>
+        }
+      </article>
+    }
+
+    @if (topic(); as currentTopic) {
+      @if (currentTopic.courses.length > 0) {
+        <section class="courses-section">
+          <div class="topic-progress card">
+            <div>
+              <h2 class="section-title">{{ 'learning.library.courses-title' | translate }}</h2>
+              <p class="muted">
+                {{ 'learning.progress' | translate: { done: currentTopic.completedCount, total: currentTopic.lessonCount } }}
+              </p>
+            </div>
+            <span class="topic-percent">{{ currentTopic.percent }}%</span>
+            <mat-progress-bar mode="determinate" [value]="currentTopic.percent" />
+          </div>
+          <div class="course-grid">
+            @for (course of currentTopic.courses; track course.id) {
+              <a class="card card-interactive course-card" [routerLink]="['/paths', course.slug]">
+                <span class="chip">{{ course.area }}</span>
+                <h3>{{ course.title }}</h3>
+                <div class="course-progress">
+                  <span class="muted">
+                    {{ 'learning.progress' | translate: { done: course.completedCount, total: course.lessonCount } }}
+                  </span>
+                  <span class="percent">{{ course.percent }}%</span>
+                </div>
+                <mat-progress-bar mode="determinate" [value]="course.percent" />
+              </a>
+            }
+          </div>
+        </section>
+      } @else if (page.empty && learning.topicsLoaded()) {
+        <div class="card empty-state">
+          <p>{{ 'learning.library.topic-empty' | translate }}</p>
+        </div>
+      }
+    } @else if (page.empty && learning.topicsLoaded()) {
+      <div class="card empty-state">
+        <p>{{ 'learning.library.topic-empty' | translate }}</p>
+      </div>
+    }
+  }
+</div>

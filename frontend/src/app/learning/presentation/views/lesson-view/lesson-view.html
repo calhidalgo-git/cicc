@@ -1,0 +1,86 @@
+<div class="page">
+  @if (store.error() && !lesson()) {
+    <div class="card empty-state" role="alert">
+      <p>{{ store.error()! | translate }}</p>
+      <a mat-flat-button [routerLink]="['/paths', slug()]">{{ 'learning.back-to-path' | translate }}</a>
+    </div>
+  } @else if (!lesson()) {
+    <div class="loading"><mat-spinner diameter="40" /></div>
+  } @else {
+    @let l = lesson()!;
+    <nav class="breadcrumbs" [attr.aria-label]="'learning.breadcrumbs' | translate">
+      <a routerLink="/paths">{{ 'learning.catalog.title' | translate }}</a>
+      <span aria-hidden="true">›</span>
+      <a [routerLink]="['/paths', l.learningPathSlug]">{{ l.learningPathTitle }}</a>
+      <span aria-hidden="true">›</span>
+      <span>{{ 'learning.lesson-of' | translate: { number: l.number, total: l.total } }}</span>
+    </nav>
+
+    <div class="progress-row">
+      <mat-progress-bar
+        mode="determinate"
+        [value]="pathPercent() ?? (100 * l.number) / l.total"
+        [attr.aria-label]="'learning.path-progress' | translate"
+      />
+      @if (pathPercent() !== null) {
+        <span class="muted">{{ pathPercent() }}%</span>
+      }
+    </div>
+
+    <article class="card lesson reading">
+      <header class="lesson-header">
+        <p class="eyebrow">{{ 'learning.lesson-of' | translate: { number: l.number, total: l.total } }}</p>
+        <h1 class="page-title">{{ l.title }}</h1>
+        @if (l.completed) {
+          <span class="chip chip-accent">✓ {{ 'learning.completed' | translate }}</span>
+        }
+      </header>
+
+      @if (l.bodyHtml) {
+        <app-rich-content [html]="l.bodyHtml" />
+      } @else {
+        <p class="muted">{{ 'learning.empty-lesson' | translate }}</p>
+      }
+    </article>
+
+    @if (store.error()) {
+      <div class="notice notice-error" role="alert">{{ store.error()! | translate }}</div>
+    }
+
+    <nav class="pager" [attr.aria-label]="'learning.pager' | translate">
+      @if (l.previousPosition !== null) {
+        <a mat-stroked-button [routerLink]="['/paths', l.learningPathSlug, 'lessons', l.previousPosition]">
+          ‹ {{ 'learning.previous' | translate }}
+        </a>
+      } @else {
+        <span></span>
+      }
+
+      <button
+        mat-flat-button
+        type="button"
+        class="complete"
+        [disabled]="l.completed || store.completing()"
+        (click)="complete()"
+      >
+        @if (l.completed) {
+          {{ 'learning.completed' | translate }} ✓
+        } @else if (store.completing()) {
+          <mat-spinner diameter="18" />
+        } @else {
+          {{ 'learning.mark-completed' | translate }}
+        }
+      </button>
+
+      @if (l.nextPosition !== null) {
+        <a mat-stroked-button [routerLink]="['/paths', l.learningPathSlug, 'lessons', l.nextPosition]">
+          {{ 'learning.next' | translate }} ›
+        </a>
+      } @else {
+        <a mat-stroked-button [routerLink]="['/paths', l.learningPathSlug]">
+          {{ 'learning.back-to-path' | translate }}
+        </a>
+      }
+    </nav>
+  }
+</div>

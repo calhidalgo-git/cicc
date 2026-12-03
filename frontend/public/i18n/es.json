@@ -1,0 +1,520 @@
+{
+  "shell": {
+    "brand-subtitle": "Control de Calidad",
+    "menu": "Menú principal",
+    "toggle-menu": "Mostrar u ocultar el menú",
+    "toggle-children": "Mostrar u ocultar los temas",
+    "search": "Buscar",
+    "search-placeholder": "Buscar recursos, lecciones, evaluaciones…",
+    "theme-dark": "Usar tema oscuro",
+    "theme-light": "Usar tema claro",
+    "language": "Idioma",
+    "sign-out": "Cerrar sesión",
+    "group": {
+      "start": "Inicio",
+      "learn": "Aprender",
+      "knowledge": "Conocimiento del área",
+      "evaluate": "Evaluar",
+      "manage": "Administrar"
+    },
+    "cancel": "Cancelar",
+    "change-password": "Cambiar mi contraseña"
+  },
+  "roles": {
+    "ROLE_PARTICIPANT": "Participante",
+    "ROLE_EDITOR": "Editor",
+    "ROLE_EVALUATOR": "Evaluador",
+    "ROLE_ADMIN": "Administrador"
+  },
+  "iam": {
+    "sign-in": {
+      "tagline": "Aprende, practica y certifica la calidad.",
+      "description": "El centro de formación de la Sección de Control de Calidad: rutas de aprendizaje, biblioteca y evaluaciones en un solo lugar.",
+      "point-learn": "Rutas de aprendizaje con tu avance",
+      "point-practice": "Biblioteca y guías del área",
+      "point-certify": "Evaluaciones con resultados al instante",
+      "title": "Iniciar sesión",
+      "subtitle": "Ingresa con la cuenta que te dio el administrador.",
+      "username": "Usuario",
+      "password": "Contraseña",
+      "submit": "Ingresar",
+      "expired": "Tu sesión terminó. Vuelve a ingresar.",
+      "help": "¿Olvidaste tu contraseña? Pide a un administrador que la restablezca.",
+      "error": {
+        "invalid-credentials": "Usuario o contraseña incorrectos.",
+        "unavailable": "No se pudo conectar con el servidor. Inténtalo de nuevo.",
+        "username-required": "Ingresa tu usuario.",
+        "password-required": "Ingresa tu contraseña.",
+        "locked": "Demasiados intentos fallidos. Vuelve a intentarlo en {{minutes}} minutos."
+      }
+    }
+  },
+  "overview": {
+    "eyebrow": "Vista general",
+    "greeting": {
+      "morning": "Buenos días",
+      "afternoon": "Buenas tardes",
+      "evening": "Buenas noches"
+    },
+    "subtitle": "Esto es lo que tienes en CICC para seguir aprendiendo.",
+    "figures": "Cifras principales",
+    "kpi": {
+      "resources": "Recursos en la biblioteca",
+      "lessons": "Lecciones completadas",
+      "assessments": "Evaluaciones disponibles",
+      "areas": "Áreas con recursos"
+    },
+    "paths": "Rutas de aprendizaje",
+    "see-all": "Ver todas",
+    "lesson-count": "{{count}} lecciones",
+    "question-count": "{{count}} preguntas",
+    "next-challenge": "Tu próximo desafío",
+    "go-assessments": "Ir a evaluaciones",
+    "no-assessments": "Todavía no hay evaluaciones publicadas.",
+    "no-paths": "Todavía no hay rutas de aprendizaje.",
+    "resources": "Recursos publicados",
+    "no-resources": "Todavía no hay recursos publicados.",
+    "retry": "Reintentar",
+    "error": {
+      "load-dashboard": "No se pudo cargar la vista general."
+    }
+  },
+  "content": {
+    "no-theory": "Esta sección todavía no tiene teoría escrita.",
+    "error": {
+      "load-page": "No se pudo cargar esta sección.",
+      "load-navigation": "No se pudo cargar el menú.",
+      "forbidden": "Tu rol no permite abrir esta sección.",
+      "not-found": "Esta sección no existe.",
+      "save-page": "No se pudo guardar la teoría."
+    },
+    "editor": {
+      "open": "Editar contenido",
+      "title": "Editar contenido",
+      "hint": "La introducción y los bloques se escriben en HTML. El servidor lo limpia al guardar.",
+      "page-title": "Título",
+      "title-required": "Escribe el título.",
+      "intro": "Introducción (HTML)",
+      "blocks": "Bloques",
+      "block": "Bloque {{count}}",
+      "up": "Subir",
+      "down": "Bajar",
+      "remove": "Quitar",
+      "block-title": "Título del bloque",
+      "block-title-required": "Cada bloque necesita un título.",
+      "block-body": "Contenido (HTML)",
+      "add-block": "Agregar bloque",
+      "save": "Guardar contenido"
+    },
+    "server-settings": "La configuración de CICC (base de datos, correo, claves y respaldos del servidor) se hace en el servidor, con sus variables de entorno. Aquí solo está su teoría."
+  },
+  "rich-content": {
+    "secret-reveal": "🔒 Ver dato protegido",
+    "secret-forbidden": "Sin permiso para ver este dato",
+    "secret-loading": "Cargando dato protegido…",
+    "secret-retry": "No se pudo revelar. Inténtalo de nuevo.",
+    "secret-copy": "Copiar",
+    "secret-copied": "Copiado",
+    "secret-copy-error": "No se pudo copiar",
+    "image-unavailable": "Imagen no disponible"
+  },
+  "page-not-found": {
+    "title": "Página no encontrada",
+    "content": "La dirección que abriste no existe en CICC.",
+    "go-home": "Ir a la vista general",
+    "forbidden": {
+      "title": "No tienes permiso para esta sección",
+      "content": "Tu rol no puede abrir esta pantalla. Si la necesitas, pídeselo a un administrador."
+    }
+  },
+  "assessment": {
+    "catalog": {
+      "eyebrow": "Evaluar",
+      "title": "Evaluaciones",
+      "subtitle": "Responde cada evaluación dentro del tiempo disponible y revisa tus resultados al terminar.",
+      "results": "Mis resultados",
+      "loading": "Cargando evaluaciones…",
+      "retry": "Reintentar",
+      "empty": "Todavía no hay evaluaciones disponibles.",
+      "duration": "Duración",
+      "minutes": "{{count}} min",
+      "questions": "Preguntas",
+      "pass-score": "Nota aprobatoria",
+      "attempts": "Intentos restantes",
+      "unlimited": "Sin límite",
+      "attempts-left": "{{count}}",
+      "already-passed": "Aprobada ✓",
+      "resume": "Reanudar",
+      "start": "Iniciar",
+      "unavailable": "Sin intentos disponibles"
+    },
+    "attempt": {
+      "loading": "Cargando evaluación…",
+      "error-title": "No se pudo abrir la evaluación",
+      "back-to-catalog": "Volver a evaluaciones",
+      "eyebrow": "Evaluación",
+      "time-left": "Tiempo restante",
+      "notice-expired": "El tiempo terminó. Esta evaluación se envió automáticamente.",
+      "notice-closed": "La evaluación ya estaba cerrada y se muestran sus resultados.",
+      "progress": "{{answered}} de {{total}} preguntas respondidas",
+      "progress-label": "Progreso de preguntas respondidas",
+      "saved-at": "Guardado {{time}}",
+      "saving": "Guardando respuestas…",
+      "retrying": "Sin conexión, reintentando",
+      "question-number": "Pregunta {{count}}",
+      "choose-answer": "Elige una respuesta",
+      "submit": "Enviar evaluación",
+      "submitting": "Guardando y enviando evaluación…"
+    },
+    "result": {
+      "eyebrow": "Resultado",
+      "passed": "Aprobado",
+      "not-passed": "No aprobado",
+      "correct-count": "{{count}} respuestas correctas",
+      "incorrect-count": "{{count}} incorrectas",
+      "unanswered-count": "{{count}} sin responder",
+      "all-results": "Ver todos mis resultados",
+      "review": "Revisión de respuestas",
+      "your-answer": "Tu respuesta",
+      "unanswered": "Sin responder",
+      "correct-answer": "Respuesta correcta"
+    },
+    "results": {
+      "eyebrow": "Evaluar",
+      "title": "Mis resultados",
+      "subtitle": "Consulta tus evaluaciones completadas y revisa cada respuesta.",
+      "catalog": "Ver evaluaciones",
+      "loading": "Cargando resultados…",
+      "retry": "Reintentar",
+      "empty": "Todavía no has completado ninguna evaluación.",
+      "review": "Revisar respuestas"
+    },
+    "submit-dialog": {
+      "title": "¿Enviar evaluación?",
+      "message": "Después de enviarla no podrás cambiar tus respuestas.",
+      "cancel": "Seguir respondiendo",
+      "confirm": "Enviar"
+    },
+    "error": {
+      "load-assessments": "No se pudieron cargar las evaluaciones. Inténtalo de nuevo.",
+      "start-attempt": "No se pudo iniciar la evaluación. Inténtalo de nuevo.",
+      "load-attempt": "No se pudo cargar la evaluación.",
+      "load-results": "No se pudieron cargar tus resultados. Inténtalo de nuevo.",
+      "save-answers": "No se pudieron guardar tus respuestas.",
+      "submit-attempt": "No se pudo enviar la evaluación. Inténtalo de nuevo.",
+      "forbidden": "No tienes permiso para esta acción o no quedan intentos.",
+      "not-found": "No encontramos la evaluación o el intento solicitado."
+    }
+  },
+  "global-search": {
+    "eyebrow": "Buscar",
+    "title": "Búsqueda global",
+    "subtitle": "Encuentra recursos, lecciones, rutas, teoría y evaluaciones.",
+    "input-label": "¿Qué quieres encontrar?",
+    "placeholder": "Escribe una palabra o frase",
+    "submit": "Buscar",
+    "loading": "Buscando…",
+    "no-query": "Escribe un término para comenzar la búsqueda.",
+    "no-results": "No encontramos resultados para «{{query}}».",
+    "results-for": "{{count}} resultados para «{{query}}».",
+    "retry": "Reintentar",
+    "lesson-number": "Lección {{count}}",
+    "question-count": "{{count}} preguntas",
+    "groups": {
+      "resources": "Recursos",
+      "lessons": "Lecciones",
+      "paths": "Rutas de aprendizaje",
+      "theory": "Teoría",
+      "assessments": "Evaluaciones"
+    },
+    "error": {
+      "search": "No se pudo completar la búsqueda. Inténtalo de nuevo.",
+      "forbidden": "No tienes permiso para realizar esta búsqueda."
+    }
+  },
+  "learning": {
+    "retry": "Reintentar",
+    "official": "Oficial",
+    "completed": "Completada",
+    "progress": "{{done}} de {{total}} lecciones",
+    "lessons": "Lecciones",
+    "no-lessons": "Esta ruta todavía no tiene lecciones.",
+    "start": "Empezar",
+    "continue": "Continuar",
+    "review": "Repasar",
+    "breadcrumbs": "Ubicación",
+    "back-to-catalog": "Volver a las rutas",
+    "back-to-path": "Volver a la ruta",
+    "lesson-of": "Lección {{number}} de {{total}}",
+    "path-progress": "Avance de la ruta",
+    "empty-lesson": "Esta lección todavía no tiene contenido.",
+    "pager": "Navegación entre lecciones",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "mark-completed": "Marcar como completada",
+    "area": {
+      "other": "Otras"
+    },
+    "library": {
+      "title": "Biblioteca",
+      "subtitle": "Explora el conocimiento del área y sus cursos.",
+      "knowledge-title": "Conocimiento del área",
+      "resources-title": "Recursos",
+      "course-count-one": "{{count}} curso",
+      "course-count-many": "{{count}} cursos",
+      "lesson-count-one": "{{count}} lección",
+      "lesson-count-many": "{{count}} lecciones",
+      "upcoming": "Próximamente",
+      "courses-title": "Cursos del tema",
+      "topic-empty": "Este tema todavía no tiene contenido.",
+      "back": "Volver a la biblioteca"
+    },
+    "catalog": {
+      "eyebrow": "Aprender",
+      "title": "Rutas de aprendizaje",
+      "subtitle": "Cursos ordenados por área. Tu avance se guarda lección por lección.",
+      "my-progress": "Mi avance en todas las rutas",
+      "search": "Buscar una ruta",
+      "area": "Filtrar por área",
+      "clear": "Limpiar",
+      "no-results": "Ninguna ruta coincide con la búsqueda."
+    },
+    "my-lessons": {
+      "title": "Mis lecciones",
+      "subtitle": "Encuentra tus lecciones y revisa cuáles tienes pendientes o completadas.",
+      "filter-label": "Filtrar lecciones",
+      "filter": {
+        "all": "Todas",
+        "pending": "Pendientes",
+        "completed": "Completadas"
+      },
+      "empty": "No hay lecciones para este filtro."
+    },
+    "topic-selector": {
+      "label": "Tema de la biblioteca",
+      "none": "Ninguno"
+    },
+    "error": {
+      "load-paths": "No se pudieron cargar las rutas. Inténtalo de nuevo.",
+      "load-path": "No se pudo cargar la ruta.",
+      "load-lesson": "No se pudo cargar la lección.",
+      "load-lessons": "No se pudieron cargar tus lecciones. Inténtalo de nuevo.",
+      "load-topics": "No se pudieron cargar los temas de la biblioteca.",
+      "update-topic": "No se pudo actualizar el tema de la ruta.",
+      "complete": "No se pudo guardar tu avance. Inténtalo de nuevo.",
+      "forbidden": "No tienes permiso para esta sección.",
+      "not-found": "No encontramos esa ruta o lección."
+    }
+  },
+  "evaluator": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "retry": "Reintentar",
+    "actions": "Acciones",
+    "error": {
+      "load-questions": "No se pudo cargar el banco de preguntas.",
+      "save": "No se pudo guardar. Revisa los datos e inténtalo de nuevo.",
+      "import": "No se pudo importar el archivo.",
+      "download": "No se pudo descargar el archivo.",
+      "forbidden": "No tienes permiso para esta sección.",
+      "not-found": "No encontrado."
+    },
+    "bank": {
+      "title": "Banco de preguntas",
+      "subtitle": "Crea, edita e importa las preguntas de cada evaluación.",
+      "template": "Descargar plantilla",
+      "import": "Importar Excel",
+      "importing": "Importando…",
+      "new": "Nueva pregunta",
+      "imported": "Se importaron {{count}} preguntas.",
+      "filter": "Evaluación",
+      "all": "Todas las evaluaciones",
+      "empty": "No hay preguntas para este filtro.",
+      "assessment": "Evaluación",
+      "question": "Pregunta",
+      "correct": "Respuesta correcta"
+    },
+    "question-form": {
+      "new-title": "Nueva pregunta",
+      "edit-title": "Editar pregunta",
+      "assessment": "Evaluación",
+      "assessment-required": "Elige una evaluación.",
+      "text": "Enunciado",
+      "text-required": "Escribe el enunciado.",
+      "options": "Opciones",
+      "options-hint": "Marca la opción correcta. Se necesitan al menos dos.",
+      "option": "Opción {{count}}",
+      "mark-correct": "Marcar la opción {{count}} como correcta",
+      "remove-option": "Quitar opción",
+      "add-option": "Agregar opción",
+      "explanation": "Explicación (se muestra en los resultados)"
+    },
+    "assessment-form": {
+      "new-title": "Nueva evaluación",
+      "edit-title": "Editar evaluación",
+      "title": "Título",
+      "title-required": "Escribe el título.",
+      "area": "Área",
+      "minutes": "Minutos",
+      "minutes-hint": "De 1 a 240",
+      "pass-score": "Nota aprobatoria (%)",
+      "pass-score-hint": "De 0 a 100",
+      "max-attempts": "Intentos máximos",
+      "max-attempts-hint": "0 = sin límite"
+    },
+    "reports": {
+      "title": "Reportes",
+      "subtitle": "Resumen de las evaluaciones y de tus intentos. El Excel trae los intentos de todos los usuarios.",
+      "export": "Exportar intentos",
+      "exporting": "Exportando…",
+      "assessments": "Evaluaciones",
+      "questions": "Preguntas",
+      "my-attempts": "Mis intentos",
+      "pass-rate": "Intentos aprobados",
+      "by-assessment": "Por evaluación",
+      "legend": "Barra: tu mejor puntaje. Línea: nota aprobatoria.",
+      "row-facts": "{{questions}} preguntas · {{attempts}} intentos"
+    }
+  },
+  "library": {
+    "catalog": {
+      "videos-title": "Videoteca",
+      "links-title": "Enlaces",
+      "search": "Buscar recursos",
+      "area": "Filtrar por área",
+      "all-areas": "Todas las áreas",
+      "clear": "Limpiar",
+      "retry": "Reintentar",
+      "no-results": "No hay recursos que coincidan con los filtros.",
+      "unpublished": "No publicado",
+      "version-count": "{{count}} versiones"
+    },
+    "detail": {
+      "back": "Volver a la biblioteca",
+      "location": "Ubicación",
+      "open-link": "Abrir enlace",
+      "versions-title": "Versiones",
+      "no-versions": "Este recurso todavía no tiene versiones.",
+      "version-number": "Versión {{number}}",
+      "download": "Descargar",
+      "no-file": "Esta versión no tiene un archivo para descargar."
+    },
+    "error": {
+      "load-resources": "No se pudieron cargar los recursos. Inténtalo de nuevo.",
+      "load-resource": "No se pudo cargar el recurso.",
+      "download": "No se pudo descargar el archivo. Inténtalo de nuevo.",
+      "no-file": "Esta versión no tiene un archivo disponible.",
+      "forbidden": "No tienes permiso para esta sección.",
+      "not-found": "No encontramos el recurso o el archivo solicitado."
+    }
+  },
+  "accounts": {
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "retry": "Reintentar",
+    "actions": "Acciones",
+    "password-policy": "Mínimo 8 caracteres, no solo números y distinta del usuario.",
+    "password-error": {
+      "short": "La contraseña debe tener al menos 8 caracteres.",
+      "digits": "La contraseña no puede tener solo números.",
+      "username": "La contraseña no puede ser igual al usuario.",
+      "mismatch": "Las contraseñas nuevas no coinciden."
+    },
+    "error": {
+      "load-users": "No se pudo cargar la lista de usuarios.",
+      "load-roles": "No se pudieron cargar los roles.",
+      "save": "No se pudo guardar. Revisa los datos e inténtalo de nuevo.",
+      "password": "No se pudo cambiar la contraseña.",
+      "username-taken": "Ya existe una cuenta con ese usuario.",
+      "self-deactivation": "No puedes desactivar tu propia cuenta.",
+      "forbidden": "No tienes permiso para esta sección.",
+      "not-found": "No encontrado."
+    },
+    "users": {
+      "title": "Usuarios",
+      "subtitle": "Crea cuentas y activa o desactiva el acceso de cada persona.",
+      "new": "Nuevo usuario",
+      "search": "Buscar por usuario o nombre",
+      "empty": "No hay usuarios que coincidan.",
+      "username": "Usuario",
+      "full-name": "Nombre",
+      "roles": "Roles",
+      "status": "Estado",
+      "active": "Activa",
+      "inactive": "Inactiva",
+      "activate": "Activar",
+      "deactivate": "Desactivar",
+      "me": "Tú",
+      "no-delete": "Las cuentas no se borran: se desactivan, para conservar su avance, sus intentos y su auditoría."
+    },
+    "user-form": {
+      "title": "Nuevo usuario",
+      "username": "Usuario",
+      "username-hint": "De 3 a 50 letras, números o . @ + - _",
+      "username-invalid": "Usa de 3 a 50 letras, números o . @ + - _",
+      "full-name": "Nombre completo",
+      "password": "Contraseña inicial",
+      "role": "Rol",
+      "create": "Crear usuario"
+    },
+    "roles": {
+      "title": "Roles y permisos",
+      "subtitle": "Los cuatro roles de la plataforma y los permisos que da cada uno. Se cambian en el servidor.",
+      "permission-count": "{{count}} permisos"
+    },
+    "change-password": {
+      "title": "Cambiar mi contraseña",
+      "current": "Contraseña actual",
+      "new": "Contraseña nueva",
+      "confirmation": "Repite la contraseña nueva",
+      "save": "Cambiar contraseña",
+      "done": "Tu contraseña se cambió. Úsala la próxima vez que inicies sesión."
+    }
+  },
+  "audit": {
+    "title": "Auditoría",
+    "subtitle": "Lo que se hizo en la plataforma, de lo más reciente a lo más antiguo.",
+    "search": "Filtrar por usuario o acción",
+    "limit": "Mostrar",
+    "latest": "Últimos {{count}}",
+    "retry": "Reintentar",
+    "empty": "No hay registros que coincidan.",
+    "date": "Fecha",
+    "user": "Usuario",
+    "action": "Acción",
+    "time-zone": "Fechas en hora de Lima.",
+    "error": {
+      "load": "No se pudo cargar la auditoría.",
+      "forbidden": "No tienes permiso para esta sección."
+    }
+  },
+  "backups": {
+    "title": "Respaldos",
+    "subtitle": "Descarga o restaura el contenido de la plataforma en un archivo JSON.",
+    "export": {
+      "title": "Descargar respaldo",
+      "description": "Incluye recursos, rutas, lecciones, teoría, evaluaciones, preguntas, avance, intentos y auditoría. No incluye contraseñas, datos protegidos ni archivos adjuntos.",
+      "action": "Descargar respaldo",
+      "working": "Preparando respaldo…"
+    },
+    "restore": {
+      "title": "Restaurar respaldo",
+      "description": "Solo funciona en una instalación nueva, sin avance ni intentos. Reemplaza el contenido por el del archivo.",
+      "action": "Elegir archivo y restaurar",
+      "working": "Restaurando…",
+      "done": "Respaldo restaurado: filas por tabla"
+    },
+    "confirm": {
+      "title": "¿Restaurar el respaldo?",
+      "message": "Solo funciona en una instalación nueva: si la base ya tiene avance o intentos, no se restaura nada. El contenido actual se reemplaza por el del archivo.",
+      "restore": "Restaurar"
+    },
+    "error": {
+      "export": "No se pudo descargar el respaldo.",
+      "restore": "No se pudo restaurar el respaldo.",
+      "not-empty": "La base ya tiene avance o intentos: el respaldo solo se restaura en una instalación nueva.",
+      "forbidden": "No tienes permiso para esta sección."
+    }
+  }
+}

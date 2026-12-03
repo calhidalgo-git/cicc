@@ -1,0 +1,61 @@
+<div class="page">
+  <header class="page-header">
+    <p class="eyebrow"><span aria-hidden="true">▤</span> {{ 'learning.catalog.eyebrow' | translate }}</p>
+    <h1 class="page-title">{{ 'learning.library.title' | translate }}</h1>
+    <p class="page-subtitle">{{ 'learning.library.subtitle' | translate }}</p>
+  </header>
+
+  <section class="library-section">
+    <h2 class="section-title">{{ 'learning.library.knowledge-title' | translate }}</h2>
+    @if (store.topicsError()) {
+      <div class="card empty-state" role="alert">
+        <p>{{ store.topicsError()! | translate }}</p>
+        <button class="retry" type="button" (click)="store.loadTopics()">{{ 'learning.retry' | translate }}</button>
+      </div>
+    } @else if (!store.topicsLoaded()) {
+      <div class="loading"><mat-spinner diameter="40" /></div>
+    } @else {
+      <div class="topic-grid">
+        @for (topic of store.topics(); track topic.slug) {
+          <a
+            class="card card-interactive topic-card"
+            [class.topic-empty]="topic.courses.length === 0"
+            [routerLink]="['/', topic.slug]"
+          >
+            <div class="topic-heading">
+              <h3>{{ topic.label }}</h3>
+              @if (topic.courses.length === 0) {
+                <span class="chip">{{ 'learning.library.upcoming' | translate }}</span>
+              }
+            </div>
+            <p class="muted">
+              {{
+                (topic.courses.length === 1
+                  ? 'learning.library.course-count-one'
+                  : 'learning.library.course-count-many'
+                ) | translate: { count: topic.courses.length }
+              }}
+              · {{
+                (topic.lessonCount === 1
+                  ? 'learning.library.lesson-count-one'
+                  : 'learning.library.lesson-count-many'
+                ) | translate: { count: topic.lessonCount }
+              }}
+            </p>
+            @if (topic.courses.length > 0) {
+              <div class="topic-progress">
+                <span class="muted">
+                  {{ 'learning.progress' | translate: { done: topic.completedCount, total: topic.lessonCount } }}
+                </span>
+                <span class="percent">{{ topic.percent }}%</span>
+              </div>
+              <mat-progress-bar mode="determinate" [value]="topic.percent" />
+            }
+          </a>
+        }
+      </div>
+    }
+  </section>
+
+  <app-resource-catalog [embedded]="true" />
+</div>

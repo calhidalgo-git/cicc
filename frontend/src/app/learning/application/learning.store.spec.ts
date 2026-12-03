@@ -55,6 +55,34 @@ describe('LearningStore', () => {
     expect(store.totalPercent()).toBe(25);
   });
 
+  it('loads all lessons with their path and completion state', () => {
+    store.loadLessons();
+    http.expectOne('/api/v1/lessons').flush([
+      {
+        id: 21,
+        learningPathSlug: 'ruta-b',
+        learningPathTitle: 'Ruta B',
+        position: 2,
+        title: 'Lección pendiente',
+        completed: false,
+      },
+      {
+        id: 11,
+        learningPathSlug: 'ruta-a',
+        learningPathTitle: 'Ruta A',
+        position: 1,
+        title: 'Lección completada',
+        completed: true,
+      },
+    ]);
+
+    expect(store.lessonsLoaded()).toBe(true);
+    expect(store.lessons().map((item) => [item.learningPathSlug, item.position, item.completed])).toEqual([
+      ['ruta-a', 1, true],
+      ['ruta-b', 2, false],
+    ]);
+  });
+
   it('loads a lesson together with its path, and completing it updates lesson, path and catalog', () => {
     store.loadPaths();
     http.expectOne('/api/v1/learning-paths').flush([path('ruta-a', 0), path('ruta-b', 0)]);

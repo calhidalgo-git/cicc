@@ -49,3 +49,13 @@ export interface LessonDetailResource extends BaseResource {
   previousPosition: number | null;
   nextPosition: number | null;
 }
+
+/** GET /api/v1/lessons */
+export interface LessonSummaryResource extends BaseResource {
+  id: number;
+  learningPathSlug: string;
+  learningPathTitle: string;
+  position: number;
+  title: string;
+  completed: boolean;
+}

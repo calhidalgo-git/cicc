@@ -2,11 +2,13 @@ import { BaseAssembler } from '../../shared/infrastructure/base-assembler';
 import { LearningPath } from '../domain/model/learning-path.entity';
 import { LearningPathDetail } from '../domain/model/learning-path-detail.entity';
 import { Lesson } from '../domain/model/lesson.entity';
+import { LessonSummary } from '../domain/model/lesson-summary.entity';
 import {
   LearningPathDetailResource,
   LearningPathResource,
   LearningPathsResponse,
   LessonDetailResource,
+  LessonSummaryResource,
 } from './learning-response';
 
 export class LearningPathAssembler
@@ -75,6 +77,17 @@ export class LearningPathAssembler
       completed: resource.completed,
       previousPosition: resource.previousPosition ?? null,
       nextPosition: resource.nextPosition ?? null,
+    });
+  }
+
+  toLessonSummaryFromResource(resource: LessonSummaryResource): LessonSummary {
+    return new LessonSummary({
+      id: resource.id,
+      learningPathSlug: resource.learningPathSlug,
+      learningPathTitle: resource.learningPathTitle,
+      position: resource.position,
+      title: resource.title,
+      completed: resource.completed,
     });
   }
 }

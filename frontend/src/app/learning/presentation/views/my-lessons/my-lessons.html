@@ -1,0 +1,61 @@
+<div class="page">
+  <header class="page-header">
+    <p class="eyebrow"><span aria-hidden="true">▷</span> {{ 'learning.catalog.eyebrow' | translate }}</p>
+    <h1 class="page-title">{{ 'learning.my-lessons.title' | translate }}</h1>
+    <p class="page-subtitle">{{ 'learning.my-lessons.subtitle' | translate }}</p>
+  </header>
+
+  <div class="filters" role="group" [attr.aria-label]="'learning.my-lessons.filter-label' | translate">
+    @for (option of filters; track option) {
+      <button
+        type="button"
+        class="filter-button"
+        [class.selected]="filter() === option"
+        [attr.aria-pressed]="filter() === option"
+        (click)="setFilter(option)"
+      >
+        {{ ('learning.my-lessons.filter.' + option) | translate }}
+      </button>
+    }
+  </div>
+
+  @if (store.error()) {
+    <div class="card empty-state" role="alert">
+      <p>{{ store.error()! | translate }}</p>
+      <button class="retry" type="button" (click)="store.loadLessons()">{{ 'learning.retry' | translate }}</button>
+    </div>
+  } @else if (!store.lessonsLoaded()) {
+    <div class="loading"><mat-spinner diameter="40" /></div>
+  } @else if (groups().length === 0) {
+    <div class="card empty-state">
+      <p>{{ 'learning.my-lessons.empty' | translate }}</p>
+    </div>
+  } @else {
+    @for (group of groups(); track group.slug) {
+      <section class="group" [attr.aria-labelledby]="'path-' + group.slug">
+        <h2 class="section-title" [id]="'path-' + group.slug">{{ group.title }}</h2>
+        <ul class="lesson-list">
+          @for (lesson of group.lessons; track lesson.id) {
+            <li>
+              <a
+                class="card card-interactive lesson-row"
+                [routerLink]="['/paths', lesson.learningPathSlug, 'lessons', lesson.position]"
+              >
+                <span class="lesson-number" [class.completed]="lesson.completed" aria-hidden="true">
+                  {{ lesson.completed ? '✓' : lesson.position }}
+                </span>
+                <span class="lesson-title">{{ lesson.title }}</span>
+                <span class="lesson-status" [class.completed]="lesson.completed">
+                  {{
+                    (lesson.completed ? 'learning.my-lessons.filter.completed' : 'learning.my-lessons.filter.pending')
+                      | translate
+                  }}
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+  }
+</div>

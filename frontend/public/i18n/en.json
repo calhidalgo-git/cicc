@@ -135,10 +135,22 @@
       "clear": "Clear",
       "no-results": "No path matches the search."
     },
+    "my-lessons": {
+      "title": "My lessons",
+      "subtitle": "Find your lessons and review which are pending or completed.",
+      "filter-label": "Filter lessons",
+      "filter": {
+        "all": "All",
+        "pending": "Pending",
+        "completed": "Completed"
+      },
+      "empty": "There are no lessons for this filter."
+    },
     "error": {
       "load-paths": "The paths could not be loaded. Try again.",
       "load-path": "The path could not be loaded.",
       "load-lesson": "The lesson could not be loaded.",
+      "load-lessons": "Your lessons could not be loaded. Try again.",
       "complete": "Your progress could not be saved. Try again.",
       "forbidden": "You do not have permission for this section.",
       "not-found": "We could not find that path or lesson."

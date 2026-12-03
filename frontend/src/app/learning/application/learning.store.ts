@@ -5,6 +5,7 @@ import { LearningApi } from '../infrastructure/learning-api';
 import { LearningPath } from '../domain/model/learning-path.entity';
 import { LearningPathDetail } from '../domain/model/learning-path-detail.entity';
 import { Lesson } from '../domain/model/lesson.entity';
+import { LessonSummary } from '../domain/model/lesson-summary.entity';
 
 export const AREAS = ['Mainframe', 'Distribuido', 'Transversal'] as const;
 
@@ -24,6 +25,11 @@ export class LearningStore {
 
   readonly #lessonSignal = signal<Lesson | null>(null);
   readonly lesson = this.#lessonSignal.asReadonly();
+
+  readonly #lessonsSignal = signal<LessonSummary[]>([]);
+  readonly lessons = this.#lessonsSignal.asReadonly();
+  readonly #lessonsLoadedSignal = signal<boolean>(false);
+  readonly lessonsLoaded = this.#lessonsLoadedSignal.asReadonly();
 
   readonly #completingSignal = signal<boolean>(false);
   readonly completing = this.#completingSignal.asReadonly();
@@ -73,6 +79,21 @@ export class LearningStore {
     if (this.#pathSignal()?.slug !== slug) {
       this.loadPath(slug);
     }
+  }
+
+  loadLessons(): void {
+    this.#errorSignal.set(null);
+    this.#learningApi
+      .getLessons()
+      .pipe(retry(1))
+      .subscribe({
+        next: (lessons) => {
+          this.#lessonsSignal.set([...lessons].sort((a, b) => a.position - b.position));
+          this.#lessonsLoadedSignal.set(true);
+        },
+        error: (err: HttpErrorResponse) =>
+          this.#errorSignal.set(this.#formatError(err, 'learning.error.load-lessons')),
+      });
   }
 
   /**

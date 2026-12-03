@@ -80,7 +80,6 @@
     }
   },
   "content": {
-    "migrating": "Esta sección se está pasando a la nueva versión de CICC. Mientras tanto puedes leer su teoría.",
     "no-theory": "Esta sección todavía no tiene teoría escrita.",
     "error": {
       "load-page": "No se pudo cargar esta sección.",
@@ -106,7 +105,8 @@
       "block-body": "Contenido (HTML)",
       "add-block": "Agregar bloque",
       "save": "Guardar contenido"
-    }
+    },
+    "server-settings": "La configuración de CICC (base de datos, correo, claves y respaldos del servidor) se hace en el servidor, con sus variables de entorno. Aquí solo está su teoría."
   },
   "rich-content": {
     "secret-reveal": "🔒 Ver dato protegido",

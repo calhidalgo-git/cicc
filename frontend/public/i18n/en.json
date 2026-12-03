@@ -80,7 +80,6 @@
     }
   },
   "content": {
-    "migrating": "This section is moving to the new version of CICC. Meanwhile you can read its theory.",
     "no-theory": "This section has no theory yet.",
     "error": {
       "load-page": "This section could not be loaded.",
@@ -106,7 +105,8 @@
       "block-body": "Content (HTML)",
       "add-block": "Add block",
       "save": "Save content"
-    }
+    },
+    "server-settings": "The configuration of CICC (database, mail, keys and server backups) is done in the server, with its environment variables. Only its theory is here."
   },
   "rich-content": {
     "secret-reveal": "🔒 View protected data",

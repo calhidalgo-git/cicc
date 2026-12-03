@@ -1536,3 +1536,31 @@ Hallazgos de `revision-codex-original-7.md` (Carlos aprobó corregir los 8):
   - 5 fallos de login muestran el bloqueo de 15 minutos;
   - sin desborde a 390 px en tema claro ni oscuro, y sin errores en la consola.
 - Quedó en la base de desarrollo: `alumno` tiene completada la lección 1 de `bn-03-inicio-de-dia`.
+
+## Migración, fase 4: F4-10, F4-11 y F4-12, cierre del frontend (fuera del plan)
+- Fecha: 2026-12-03
+- Modelo / herramienta: Claude Opus 5.5 (Claude Code), a pedido de Rafael. F4-05 a F4-09 (con F4-06b) las hizo GitHub Copilot en VS Code y las revisó Claude; Copilot no dejó entradas aquí.
+- Rama y pull request: `rafael`. Sin pull request.
+- Estado: En revisión
+
+### Qué se hizo
+- F4-10 (`assessment/`): banco de preguntas `/questions` con filtro por evaluación, alta, edición, plantilla e importación de Excel; crear y editar evaluaciones en `/assessments`; `/reports` con cifras, barras en CSS (mejor puntaje y nota aprobatoria) y «Exportar intentos».
+- F4-11: `/users` (alta con la política de contraseñas a la vista, activar y desactivar; 409 y 422 explicados), `/roles` de solo lectura, contexto nuevo `audit/` con `/audit` en hora de Lima (100, 250 o 500), `/backups` con descarga y restauración tras un diálogo de confirmación, «Cambiar mi contraseña» en el menú del usuario y editor de teoría (título, introducción y bloques que se agregan, quitan y reordenan) en `/settings` y en los temas.
+- F4-12: `section-pending` solo queda para `/settings`, con el aviso de que la configuración se hace en el servidor. `FRONTEND.md` con las pantallas, los contextos y las descargas; fase 4 «En revisión» en el plan.
+- Comunes: `permissionGuard` en las rutas de evaluador y administración (`/forbidden` con «No tienes permiso para esta sección»), `saveBlob()` y lectura del `detail` de un blob, `ConfirmDialog`, y `SessionCleanup`, que vacía todos los stores al cerrar sesión, cuando vence el token y cuando entra otra cuenta en la misma pestaña.
+
+### Desviaciones respecto a la tarea
+- `/questions` usa `change_question`, como el menú. Las pantallas de administración, además de ocultar los botones, quedan cerradas por la guardia: con solo ocultarlos, una persona sin permiso que escribía la dirección veía la pantalla y un 403.
+- Se corrigieron dos errores de F4-07 y F4-08 que la revisión no había visto: `learning.library` estaba dos veces en `es.json` y `en.json` (el navegador se quedaba con la segunda), y los textos `library.*` de recursos estaban dentro de `learning`, así que la videoteca y los enlaces mostraban las claves.
+
+### Verificación
+- `ng build` sin errores ni advertencias (`Initial total 398.52 kB`). `ng test`: `Test Files 10 passed`, `Tests 45 passed`; nuevas: `evaluator.store.spec.ts` (7), `accounts.store.spec.ts` (6) y `audit.store.spec.ts` (2).
+- Todas las claves de traducción que usa el código existen en español e inglés (script que cruza `.ts`/`.html` con los dos JSON: 422 claves).
+- Recorrido con Chrome sin ventana (Playwright) contra la API de desarrollo, con `admin` a 1280 px en tema claro y a 390 px en tema oscuro: `/questions`, `/reports`, `/assessments`, `/users`, `/roles`, `/audit`, `/backups`, `/settings`, `/mainframe` y `/library` cargan; se abren los diálogos de nueva evaluación, editor de teoría y cambio de contraseña; sin errores en la consola. Al salir y entrar con `alumno` en la misma pestaña, el menú se vuelve a pedir y `/users` muestra «No tienes permiso».
+- No se crearon ni cambiaron datos en la base de desarrollo. La base no tiene evaluaciones, así que el formulario de preguntas y el examen no se probaron con datos reales (sí con pruebas unitarias).
+
+### Preguntas para el arquitecto
+- Ninguna.
+
+### Observaciones
+- Las tablas de `/users` y `/audit` se deslizan de lado a 390 px.

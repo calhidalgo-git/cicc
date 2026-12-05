@@ -119,3 +119,19 @@ def set_language(request):
             secure=request.is_secure(),
         )
     return response
+
+
+def intro(request):
+    """Portada pública previa al inicio de sesión (diseño 08-constelación)."""
+    if request.user.is_authenticated:
+        return redirect('home')
+    return render(request, 'intro.html')
+
+
+def home(request):
+    """La raíz muestra la portada a quien no inició sesión y la vista general a quien sí."""
+    if not request.user.is_authenticated:
+        return redirect('intro')
+    from .pages import page
+
+    return page(request)

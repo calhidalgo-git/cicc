@@ -465,3 +465,24 @@ class Highlight(TestCase):
             highlight('<b>JCL</b> y jcl', 'jcl'),
             '&lt;b&gt;<mark>JCL</mark>&lt;/b&gt; y <mark>jcl</mark>',
         )
+
+
+class Intro(MixBase):
+    def test_anonymous_root_shows_the_intro_first(self):
+        self.assertRedirects(self.client.get('/'), '/bienvenida/')
+        response = self.client.get('/bienvenida/')
+        self.assertContains(response, 'Ingresar a CICC')
+        self.assertContains(response, 'href="/login/"')
+        self.assertNotContains(response, 'googleapis')
+
+    def test_signed_in_user_skips_the_intro(self):
+        self.login('ana')
+        self.assertEqual(self.client.get('/').status_code, 200)
+        self.assertRedirects(self.client.get('/bienvenida/'), '/')
+
+    def test_protected_pages_still_go_to_login(self):
+        self.assertRedirects(
+            self.client.get('/p/library/'),
+            '/login/?next=/p/library/',
+            fetch_redirect_response=False,
+        )

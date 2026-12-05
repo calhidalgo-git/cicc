@@ -433,7 +433,7 @@ class LoginScreen(TestCase):
     def test_production_login_hides_demo_accounts_and_password(self):
         response = self.client.get('/login/')
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'Ingresar a CICC')
+        self.assertContains(response, 'Iniciar sesión')
         for text in self.DEMO_HELP:
             self.assertNotContains(response, text)
 

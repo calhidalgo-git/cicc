@@ -1,0 +1,20 @@
+{% load cicc %}<div class="card form" data-block>
+  {{ block.id }}{{ block.position }}
+  <div class="row" style="justify-content: space-between">
+    <strong data-block-label>{% t 'content.editor.blocks' %}</strong>
+    <div class="row">
+      <button type="button" class="btn-text btn-sm" data-move="-1">↑ {% t 'content.editor.up' %}</button>
+      <button type="button" class="btn-text btn-sm" data-move="1">↓ {% t 'content.editor.down' %}</button>
+      <label class="btn-text btn-sm">{{ block.DELETE }} {% t 'content.editor.remove' %}</label>
+    </div>
+  </div>
+  {% for error in block.non_field_errors %}<div class="notice notice-error">{{ error }}</div>{% endfor %}
+  <div class="field">
+    <label for="{{ block.title.id_for_label }}">{% t 'content.editor.block-title' %}</label>
+    {{ block.title }}{{ block.title.errors }}
+  </div>
+  <div class="field">
+    <label for="{{ block.body_html.id_for_label }}">{% t 'content.editor.block-body' %}</label>
+    {{ block.body_html }}{{ block.body_html.errors }}
+  </div>
+</div>

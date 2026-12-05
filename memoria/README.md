@@ -1,17 +1,12 @@
 # CICC — Centro Integral de Control de Calidad
 
-> **Estructura del repositorio (30-11-2026).** El proyecto está en migración a Spring Boot y Angular (ver [migracion/PLAN-MIGRACION.md](migracion/PLAN-MIGRACION.md)):
->
-> - `backend/legacy-django/`: la app Django actual. Todos los comandos de este documento se ejecutan desde esa carpeta.
-> - `backend/`: aquí se crea el proyecto Spring Boot.
-> - `frontend/`: aquí se crea el proyecto Angular.
-> - `memoria/`: toda la documentación (`.md`), incluida la del arquitecto en `memoria/arquitecto/`.
+> **CICC_MIX (5-12-2026).** Esta es la versión Django de CICC con el menú, la distribución, las funciones, la seguridad y el diseño de la versión Spring Boot y Angular de la rama `rafael`. Todos los comandos se ejecutan desde la raíz del repositorio (donde está `manage.py`). Lo que se trajo de la versión Java y lo que queda pendiente está en [MIX.md](MIX.md).
 
 **Integración continua:** `.github/workflows/ci.yml` revisa el estilo y ejecuta las pruebas en SQLite y en PostgreSQL. Este proyecto todavía no tiene un repositorio remoto aprobado, así que no muestra insignia de estado; los resultados de cada tarea se registran en `memoria/arquitecto/BITACORA.md`.
 
 Ampliación del ZIP original, con 32 recursos, 16 lecciones y búsqueda global de recursos publicados, academia, rutas y evaluaciones. Incluye conocimiento del área, ambiente de certificación, mapa conceptual navegable, Mainframe, Distribuido, ciclo de vida y pruebas, QA/ClearQuest, procedimientos, incidentes y glosario. Todos los escenarios y accesos son ficticios.
 
-**Windows, demo sin PostgreSQL:** extrae el ZIP y ejecuta `powershell -ExecutionPolicy Bypass -File .\START-DEMO.ps1` desde la carpeta `cicc\backend\legacy-django`. Consulta [INSTRUCCIONES-WINDOWS.md](INSTRUCCIONES-WINDOWS.md). Acceso: `admin` / `DemoQA!2026`.
+**Windows, demo sin PostgreSQL:** extrae el ZIP y ejecuta `powershell -ExecutionPolicy Bypass -File .\START-DEMO.ps1` desde la raíz del repositorio. Consulta [INSTRUCCIONES-WINDOWS.md](INSTRUCCIONES-WINDOWS.md). Acceso: `admin` / `DemoQA!2026`.
 
 **Validación CICC:** 12 pruebas aprobadas con SQLite. Consulta [VALIDACION.md](VALIDACION.md) y [CAMBIOS-CICC.md](CAMBIOS-CICC.md). El ambiente de certificación es formativo y ClearQuest se describe sin integración. La aplicación solo requiere Python y librerías abiertas; no requiere los productos comerciales estudiados.
 

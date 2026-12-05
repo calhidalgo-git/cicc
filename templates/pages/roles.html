@@ -1,15 +1,19 @@
 {% extends 'pages/_section.html' %}
+{% load cicc %}
+{% block subtitle %}Acceso según responsabilidad. {% t 'accounts.roles.subtitle' %}{% endblock %}
+{% block header_actions %}{% if perms.auth.change_group %}<a class="btn-outline" href="/admin/auth/group/">Administrar permisos ↗</a>{% endif %}{% endblock %}
 {% block section %}
-<div class="section-heading"><h2>Acceso según responsabilidad</h2><a href="/admin/auth/group/">Administrar permisos ↗</a></div>
-<div class="cards">
+<div class="grid">
   {% for role in roles %}
-  <article class="panel">
-    <span class="course-icon blue">⚿</span>
-    <h2>{{ role.name }}</h2>
-    <p>{{ role.permissions.count }} permisos explícitos</p>
+  <article class="card">
+    <span class="course-icon" aria-hidden="true">⚿</span>
+    <h2 class="section-title" style="margin: var(--cicc-space-3) 0 var(--cicc-space-1)">{{ role.name }}</h2>
+    <p class="muted">{{ role.permissions.count }} permisos explícitos</p>
     <details>
       <summary>Ver permisos</summary>
-      {% for p in role.permissions.all %}<p class="permission">{{ p.content_type.app_label }}.{{ p.codename }}</p>{% endfor %}
+      <ul class="muted" style="font-size: .85rem; padding-left: 1.1rem">
+        {% for p in role.permissions.all %}<li class="permission"><code>{{ p.content_type.app_label }}.{{ p.codename }}</code></li>{% endfor %}
+      </ul>
     </details>
   </article>
   {% endfor %}

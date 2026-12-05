@@ -55,7 +55,8 @@ class MigrationExportTests(TestCase):
             assessment=exam, text='¿Sí?', options=['sí', 'no'], correct=0, explanation='x'
         )
         deadline = timezone.now() + timedelta(minutes=20)
-        old = Attempt.objects.create(user=user, assessment=exam, deadline=deadline)
+        # CICC_MIX: la base ya no admite dos intentos abiertos (0018); el anterior está cerrado.
+        old = Attempt.objects.create(user=user, assessment=exam, deadline=deadline, finished=True)
         new = Attempt.objects.create(
             user=user, assessment=exam, deadline=deadline, answers={'1': 0}
         )

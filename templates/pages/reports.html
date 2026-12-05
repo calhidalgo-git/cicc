@@ -1,22 +1,35 @@
 {% extends 'pages/_section.html' %}
+{% block subtitle %}Del conocimiento a la decisión. Avance, resultados y contenido de la plataforma.{% endblock %}
+{% block header_actions %}<a class="btn-primary" href="/report.xlsx">↓ Exportar intentos (.xlsx)</a>{% endblock %}
 {% block section %}
 <div class="stats">
-  <div class="stat"><small>Recursos publicados</small><strong>{{ resource_count }}</strong></div>
-  <div class="stat"><small>Evaluaciones</small><strong>{{ assessment_count }}</strong></div>
-  <div class="stat"><small>Profesionales registrados</small><strong>{{ users|length }}</strong></div>
+  <div class="stat"><span class="stat-icon" aria-hidden="true">▤</span><strong>{{ resource_count }}</strong><small>Recursos publicados</small></div>
+  <div class="stat"><span class="stat-icon" aria-hidden="true">◇</span><strong>{{ assessment_count }}</strong><small>Evaluaciones</small></div>
+  <div class="stat"><span class="stat-icon green" aria-hidden="true">♧</span><strong>{{ users|length }}</strong><small>Profesionales registrados</small></div>
+  <div class="stat"><span class="stat-icon green" aria-hidden="true">✓</span><strong>{{ attempt_count }}</strong><small>Intentos finalizados · {{ pass_rate }}% aprobados</small></div>
 </div>
 <div class="two-col">
-  <div class="panel">
-    <h2>Recursos por especialidad</h2>
-    <canvas id="areaChart" height="180"></canvas>
-    <p class="muted">Distribución del catálogo de demostración.</p>
+  <div class="card">
+    <h2 class="section-title">Resultados por evaluación</h2>
+    {% for row in assessment_rows %}
+    <div style="margin-bottom: var(--cicc-space-4)">
+      <div class="row" style="justify-content: space-between; font-size: .9rem"><strong>{{ row.title }}</strong><span class="muted">{{ row.attempts }} intentos · promedio {{ row.average }}%</span></div>
+      <div class="progress" style="height: 10px; margin-top: 6px" role="img" aria-label="{{ row.pass_rate }}% aprobados"><span style="width: {{ row.pass_rate }}%"></span></div>
+      <small class="muted">{{ row.pass_rate }}% aprobados</small>
+    </div>
+    {% empty %}
+    <p class="muted">Todavía no hay evaluaciones.</p>
+    {% endfor %}
   </div>
-  <div class="panel">
-    <span class="pill teal">ANALÍTICA QA</span>
-    <h2>Del conocimiento a la decisión.</h2>
-    <p>Exporta los intentos finalizados de todos los participantes con su puntaje, área y estado de aprobación.</p>
-    <a class="btn-primary" href="/report.xlsx">↓ Exportar reporte Excel</a>
+  <div class="card">
+    <h2 class="section-title">Recursos por especialidad</h2>
+    {% for bar in area_bars %}
+    <div style="margin-bottom: var(--cicc-space-3)">
+      <div class="row" style="justify-content: space-between; font-size: .9rem"><span>{{ bar.label }}</span><strong>{{ bar.value }}</strong></div>
+      <div class="progress" style="height: 10px; margin-top: 6px"><span style="width: {{ bar.percent }}%"></span></div>
+    </div>
+    {% endfor %}
+    <p class="muted" style="font-size: .85rem">Exporta los intentos finalizados de todos los participantes con su puntaje, área y estado de aprobación.</p>
   </div>
 </div>
 {% endblock %}
-{% block scripts %}{{ chart_data|json_script:'chart-data' }}<script src="/static/report.js"></script>{% endblock %}

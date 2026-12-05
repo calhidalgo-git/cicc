@@ -97,7 +97,7 @@ def _copy(field_file, files_dir, missing):
 
 
 def _snapshot(assessment):
-    """Copia de las preguntas actuales: Django no la guardaba en el intento (D8 es de la API)."""
+    """Copia de las preguntas actuales, para intentos anteriores a 0018 (que no guardaban copia)."""
     return [
         {
             'id': q.pk,
@@ -287,7 +287,11 @@ def _tables(files_dir, now, missing, notes):
                 'answers': json.dumps(attempt.answers or {}, ensure_ascii=False),
                 'finished': attempt.finished,
                 'score': attempt.score,
-                'snapshot': snapshots[attempt.assessment_id],
+                'snapshot': (
+                    json.dumps(attempt.snapshot, ensure_ascii=False)
+                    if attempt.snapshot
+                    else snapshots[attempt.assessment_id]
+                ),
                 'created_at': _iso(attempt.started),
                 'updated_at': _iso(attempt.updated),
             }

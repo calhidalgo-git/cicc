@@ -1,32 +1,53 @@
 {% extends 'base.html' %}
-{% comment %}Portada de una ruta: mismo diseño que tenían las portadas de los cursos.{% endcomment %}
+{% comment %}Portada de una ruta: introducción, avance, lecciones y, para el editor, su tema.{% endcomment %}
 {% block content %}
-<a href="/p/paths/" class="eyebrow">← VOLVER A RUTAS DE APRENDIZAJE</a>
-<div class="page-heading">
+<header class="page-header">
   <div>
-    <h1>{{ path.title }}</h1>
-    <p>{{ path.description }}</p>
+    <p class="eyebrow"><a href="/p/paths/">← Rutas de aprendizaje</a></p>
+    <h1 class="page-title">{{ path.title }}</h1>
+    <p class="page-subtitle">{{ path.description }}</p>
+    <p class="row" style="margin-top: var(--cicc-space-3)"><span class="chip">{{ path.area }}</span>{% if topic_label %}<a class="chip chip-accent" href="/p/{{ path.topic }}/">▤ {{ topic_label }}</a>{% endif %}</p>
   </div>
+  <div class="row">
+    {% if perms.hub.add_lesson %}<a class="btn-outline" href="{% url 'new_lesson' path.slug %}">+ Nueva lección</a>{% endif %}
+    {% if perms.hub.change_learningpath %}<a class="btn-outline" href="{% url 'edit_path' path.slug %}">✎ Editar ruta</a>{% endif %}
+  </div>
+</header>
+{% if perms.hub.change_learningpath %}
+<form method="post" action="{% url 'set_path_topic' path.slug %}" class="card row" style="margin-bottom: var(--cicc-space-4)">
+  {% csrf_token %}
+  <label for="id_topic" class="field-label">Tema de la Biblioteca</label>
+  <select id="id_topic" name="topic" class="input" style="max-width: 320px">
+    <option value="">Sin tema</option>
+    {% for slug, label in topics.items %}<option value="{{ slug }}"{% if path.topic == slug %} selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+  <button class="btn-outline btn-sm">Guardar tema</button>
+</form>
+{% endif %}
+<div class="card" style="margin-bottom: var(--cicc-space-4)">
+  <div class="row" style="justify-content: space-between">
+    <h2 class="section-title" style="margin: 0">Ruta de aprendizaje</h2>
+    <span class="muted">{{ done_count }} de {{ lessons|length }} lecciones completadas · {{ pct }}%</span>
+  </div>
+  <div class="progress" style="margin-top: var(--cicc-space-3)" role="progressbar" aria-label="Progreso de {{ path.title }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}"><span style="width: {{ pct }}%"></span></div>
 </div>
 {% if path.intro_html %}
-<article class="panel">
+<article class="card rich-text reading" style="margin-bottom: var(--cicc-space-4)">
   {{ path.intro_html|safe }}
 </article>
 {% endif %}
-<div class="section-heading"><h2>Ruta de aprendizaje</h2><span>{{ done_count }} de {{ lessons|length }} lecciones completadas · {{ pct }}%</span></div>
-<div class="progress-track" role="progressbar" aria-label="Progreso de {{ path.title }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ pct }}"><i style="width:{{ pct }}%"></i></div>
 {% for lesson in lessons %}
 <a class="learning-row" href="{% url 'lesson_detail' path.slug lesson.position %}">
-  <span class="course-icon blue">▤</span>
+  <span class="course-icon{% if lesson.pk in done %} green{% endif %}" aria-hidden="true">{% if lesson.pk in done %}✓{% else %}{{ forloop.counter }}{% endif %}</span>
   <div>
     <span class="tiny-label">{{ path.title|upper }}</span>
     <h3>{{ lesson.title }}</h3>
     <small>{% if lesson.pk in done %}Lección completada{% else %}Abrir tema{% endif %}</small>
   </div>
   {% if lesson.pk in done %}<span class="pill green">✓ Completada</span>{% endif %}
-  <span>→</span>
+  <span aria-hidden="true">→</span>
 </a>
 {% empty %}
-<p>Esta ruta todavía no tiene lecciones.</p>
+<div class="card empty-state">Esta ruta todavía no tiene lecciones.</div>
 {% endfor %}
 {% endblock %}

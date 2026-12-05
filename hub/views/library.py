@@ -9,6 +9,7 @@ from ..catalog import MODULES
 from ..models import Assessment, LearningPath, Lesson, Resource, ResourceVersion
 from ..permissions import TITLES, allowed
 from ..services.pages import search_theory
+from ..services.topics import TOPICS, topics_with_progress
 from .common import ctx, log
 from .learning import render_path
 
@@ -42,6 +43,12 @@ def resource_list(request, section):
     if section == 'library':
         context['subtitle'] = (
             'Explora, comparte y encuentra la respuesta para tu siguiente desafío.'
+        )
+        # Los temas del conocimiento del área como cursos con avance (versión Angular).
+        context['topics'] = topics_with_progress(request.user)
+    if section in TOPICS:
+        context['topic'] = next(
+            topic for topic in topics_with_progress(request.user) if topic['slug'] == section
         )
     if section == 'search':
         searching = bool(query)

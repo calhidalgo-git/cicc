@@ -7,6 +7,7 @@ from .models import (
     Audit,
     LearningPath,
     Lesson,
+    LoginFailure,
     PrivateAsset,
     Progress,
     Question,
@@ -241,6 +242,17 @@ class PrivateAssetAdmin(ReadOnlyAdmin):
     list_display = ('key', 'content_type', 'size', 'created')
     fields = ('key', 'content_type', 'size', 'created')
     readonly_fields = fields
+
+
+@admin.register(LoginFailure)
+class LoginFailureAdmin(ReadOnlyAdmin):
+    """Bloqueos de inicio de sesión. Borrar un registro desbloquea ese usuario y dirección."""
+
+    list_display = ('username', 'client_address', 'failures', 'last_failure_at', 'locked_until')
+    search_fields = ('username', 'client_address')
+
+    def has_delete_permission(self, request, obj=None):
+        return request.user.has_perm('auth.change_user')
 
 
 for model in [ResourceVersion, Lesson]:

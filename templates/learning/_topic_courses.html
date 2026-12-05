@@ -1,0 +1,18 @@
+{% comment %}Cursos de un tema de la Biblioteca con el avance de la persona.{% endcomment %}
+{% if topic.courses %}
+<section class="stack" style="margin-bottom: var(--cicc-space-6)">
+  <div class="card row" style="justify-content: space-between">
+    <div>
+      <h2 class="section-title" style="margin-bottom: 2px">Cursos de este tema</h2>
+      <p class="muted" style="margin: 0">{{ topic.done_count }} de {{ topic.lesson_count }} lecciones completadas</p>
+    </div>
+    <strong style="font-size: 1.6rem; color: var(--mat-sys-primary)">{{ topic.percent }}%</strong>
+    <div class="progress" style="flex-basis: 100%"><span style="width: {{ topic.percent }}%"></span></div>
+  </div>
+  <div class="grid">
+    {% for course in topic.courses %}
+    {% include 'learning/_course_card.html' %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

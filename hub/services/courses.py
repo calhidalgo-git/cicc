@@ -9,6 +9,12 @@ import nh3
 from django.db import transaction
 
 COURSES_DIR = Path(__file__).resolve().parent.parent / 'content' / 'courses'
+# Tema de la Biblioteca de cada curso oficial (como V10 de la API Java).
+OFFICIAL_TOPICS = {
+    'fundamentos-qa': 'lifecycle',
+    'qa-avanzado': 'lifecycle',
+    'certificacion-requerimiento': 'procedures',
+}
 
 ALLOWED_TAGS = {
     'h2',
@@ -217,6 +223,8 @@ def load_courses(force=False):
         created = path is None
         if created:
             path = LearningPath(slug=course['slug'], **fields)
+            # Tema por defecto del curso oficial (el mismo que asigna la migración 0017).
+            path.topic = OFFICIAL_TOPICS.get(course['slug'], '')
             path._official_course = True
             path.save()
             summary['paths'] += 1

@@ -26,7 +26,9 @@ class RealValues(TestCase):
     def test_menu_badge_counts_the_assessments(self):
         Assessment.objects.create(title='Otra evaluación', area='Mainframe')
         total = Assessment.objects.count()
-        self.assertContains(self.dashboard(), f'Evaluaciones<b>{total:02d}</b>')
+        self.assertContains(
+            self.dashboard(), f'Evaluaciones</span><b class="nav-badge">{total:02d}</b>'
+        )
 
     def test_lessons_and_areas_are_counted(self):
         response = self.dashboard()
@@ -71,8 +73,8 @@ class RealValues(TestCase):
         self.client.logout()
         self.client.login(username='sinrol', password=PASSWORD)
         response = self.dashboard()
-        self.assertContains(response, '<small>Sin rol</small>')
-        self.assertNotContains(response, '<small>Administrador</small>')
+        self.assertContains(response, '<span class="chip">Sin rol</span>')
+        self.assertNotContains(response, '<span class="chip">Administrador</span>')
 
     def test_no_fixed_values_remain(self):
         html = self.dashboard().content.decode()

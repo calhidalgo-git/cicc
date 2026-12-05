@@ -43,3 +43,44 @@ def allowed(user, slug):
 def visible_nav(user):
     """Entradas de NAV (slug, etiqueta, icono) que el usuario puede abrir."""
     return [item for item in NAV if allowed(user, item[0])]
+
+
+# Menú agrupado, como el de la versión Spring Boot y Angular (Sections.java de la rama rafael).
+# NAV conserva su orden porque la migración 0009 y sus pruebas dependen de él; el menú lateral se
+# arma con estos grupos. Los temas del conocimiento del área y el mapa de componentes cuelgan de
+# Biblioteca (decisión de Rafael, 2-12-2026).
+MENU_GROUPS = [
+    ('start', ['dashboard', 'search']),
+    ('learn', ['library', 'videos', 'links', 'paths', 'lessons']),
+    ('evaluate', ['assessments', 'results', 'questions']),
+    ('manage', ['reports', 'users', 'roles', 'settings', 'audit', 'backups']),
+]
+MENU_CHILDREN = {'library': [*MODULES, 'components']}
+PARENTS = {child: parent for parent, children in MENU_CHILDREN.items() for child in children}
+
+
+def menu(user):
+    """Grupos del menú lateral con las secciones que el usuario puede abrir.
+
+    Devuelve una lista de ``{'key', 'entries'}``; cada entrada es ``{'slug', 'label', 'icon',
+    'children'}``. Un grupo sin secciones visibles no aparece.
+    """
+    icons = {slug: icon for slug, _, icon in NAV}
+
+    def entry(slug):
+        return {'slug': slug, 'label': TITLES[slug], 'icon': icons[slug]}
+
+    groups = []
+    for key, slugs in MENU_GROUPS:
+        entries = []
+        for slug in slugs:
+            if not allowed(user, slug):
+                continue
+            item = entry(slug)
+            item['children'] = [
+                entry(child) for child in MENU_CHILDREN.get(slug, []) if allowed(user, child)
+            ]
+            entries.append(item)
+        if entries:
+            groups.append({'key': key, 'entries': entries})
+    return groups

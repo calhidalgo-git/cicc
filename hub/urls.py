@@ -1,9 +1,9 @@
 """Rutas de la aplicación CICC. Cada ruta conserva su patrón y su nombre."""
 
-from django.contrib.auth import views as auth
 from django.urls import path
 
 from . import views as v
+from .views import account, content, editorial, evaluation, management, people
 
 urlpatterns = [
     path('rutas/<slug:slug>/', v.path_detail, name='path_detail'),
@@ -17,10 +17,28 @@ urlpatterns = [
     path('qa/fundamentos/semana/<int:week>/', v.qa_week, name='qa_week'),
     path('privado/<str:key>/', v.private_asset, name='private_asset'),
     path('secreto/<int:pk>/', v.reveal_secret, name='reveal_secret'),
-    path('login/', auth.LoginView.as_view(template_name='login.html')),
-    path('logout/', auth.LogoutView.as_view()),
+    path('login/', account.SignInView.as_view(), name='login'),
+    path('logout/', account.SignOutView.as_view(), name='logout'),
+    path('cuenta/contrasena/', account.change_password, name='change_password'),
+    path('idioma/', account.set_language, name='set_language'),
+    path('usuarios/nuevo/', people.new_user, name='new_user'),
+    path('recursos/nuevo/', editorial.new_resource, name='new_resource'),
+    path('recursos/<int:pk>/editar/', editorial.edit_resource, name='edit_resource'),
+    path('recursos/<int:pk>/versiones/nueva/', editorial.new_version, name='new_version'),
+    path('rutas-nueva/', editorial.new_path, name='new_path'),
+    path('rutas/<slug:slug>/editar/', editorial.edit_path, name='edit_path'),
+    path('rutas/<slug:slug>/tema/', editorial.set_path_topic, name='set_path_topic'),
+    path('rutas/<slug:slug>/lecciones/nueva/', editorial.new_lesson, name='new_lesson'),
+    path('lecciones/<int:pk>/editar/', editorial.edit_lesson, name='edit_lesson'),
+    path('lecciones/<int:pk>/mover/', editorial.move_lesson, name='move_lesson'),
+    path('evaluaciones/nueva/', evaluation.new_assessment, name='new_assessment'),
+    path('evaluaciones/<int:pk>/editar/', evaluation.edit_assessment, name='edit_assessment'),
+    path('preguntas/nueva/', evaluation.new_question, name='new_question'),
+    path('preguntas/<int:pk>/editar/', evaluation.edit_question, name='edit_question'),
+    path('usuarios/<int:pk>/estado/', people.set_active, name='set_user_active'),
     path('', v.page, name='home'),
     path('p/<slug:section>/', v.page, name='page'),
+    path('p/<slug:section>/editar/', content.edit_section, name='edit_section'),
     path('resource/<int:pk>/', v.resource, name='resource'),
     path('download/<int:pk>/', v.download, name='download'),
     path('exam/<int:pk>/start/', v.start, name='start'),
@@ -32,5 +50,6 @@ urlpatterns = [
     path('template/', v.excel_template, name='template'),
     path('report.xlsx', v.report, name='report'),
     path('backup/', v.backup, name='backup'),
+    path('backup/restaurar/', management.restore, name='restore'),
     path('lesson/<int:pk>/complete/', v.complete, name='complete'),
 ]

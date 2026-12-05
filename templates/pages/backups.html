@@ -1,10 +1,23 @@
 {% extends 'pages/_section.html' %}
 {% block section %}
-<div class="panel">
-  <span class="pill teal">CONTINUIDAD OPERATIVA</span>
-  <h2>Respaldo del contenido</h2>
-  <p>Exporta recursos, versiones, rutas, progreso, preguntas, intentos y auditoría en JSON.</p>
-  <form method="post" action="/backup/">{% csrf_token %}<button class="btn-primary">↓ Crear respaldo de contenido</button></form>
-  <p>Este archivo no incluye archivos adjuntos, usuarios ni contraseñas. Para un respaldo completo utiliza pg_dump y copia private_storage; las instrucciones de restauración están en la documentación.</p>
+<div class="two-col">
+  <div class="card">
+    <span class="pill green">CONTINUIDAD OPERATIVA</span>
+    <h2 class="section-title" style="margin-top: var(--cicc-space-3)">Respaldo del contenido</h2>
+    <p>Exporta recursos, versiones, rutas, teoría, progreso, preguntas, intentos y auditoría en JSON.</p>
+    <form method="post" action="/backup/">{% csrf_token %}<button class="btn-primary">↓ Crear respaldo de contenido</button></form>
+    <p class="muted" style="font-size: .85rem">Este archivo no incluye archivos adjuntos, usuarios ni contraseñas. Para un respaldo completo utiliza pg_dump y copia private_storage; las instrucciones de restauración están en la documentación.</p>
+  </div>
+  <div class="card">
+    <span class="chip chip-error">REEMPLAZA EL CONTENIDO</span>
+    <h2 class="section-title" style="margin-top: var(--cicc-space-3)">Restaurar un respaldo</h2>
+    <p class="muted" style="font-size: .9rem">Reemplaza todo el contenido por el del archivo. Se niega si esta instalación ya tiene avance o intentos: está pensado para una instalación nueva. Las cuentas del respaldo deben existir antes.</p>
+    <form method="post" action="{% url 'restore' %}" enctype="multipart/form-data" class="form">
+      {% csrf_token %}
+      <div class="field"><label for="backup-file">Archivo JSON del respaldo</label><input id="backup-file" type="file" name="file" accept=".json,application/json" required></div>
+      <div class="field"><label for="backup-confirm">Escribe REEMPLAZAR para confirmar</label><input id="backup-confirm" name="confirm" autocomplete="off" required pattern="REEMPLAZAR"></div>
+      <button class="btn-danger">Restaurar respaldo</button>
+    </form>
+  </div>
 </div>
 {% endblock %}

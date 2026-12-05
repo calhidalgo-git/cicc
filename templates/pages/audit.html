@@ -1,14 +1,24 @@
 {% extends 'pages/_section.html' %}
 {% block section %}
-<div class="panel">
-  <h2>Actividad reciente</h2>
-  <table>
-    <tr><th>Fecha y hora</th><th>Usuario</th><th>Evento</th></tr>
-    {% for a in audits %}
-    <tr><td>{{ a.created|date:'d/m/Y H:i:s' }}</td><td>{{ a.user.username|default:'Sistema' }}</td><td>{{ a.action }}</td></tr>
-    {% empty %}
-    <tr><td colspan="3">Todavía no hay eventos.</td></tr>
-    {% endfor %}
-  </table>
+<div class="card">
+  <div class="row" style="justify-content: space-between; margin-bottom: var(--cicc-space-3)">
+    <h2 class="section-title" style="margin: 0">Actividad reciente</h2>
+    <nav class="segmented" aria-label="Cantidad de registros">
+      {% for n in audit_limits %}<a href="?limite={{ n }}" class="{% if n == audit_limit %}active{% endif %}">{{ n }}</a>{% endfor %}
+    </nav>
+  </div>
+  <p class="muted" style="font-size: .85rem">Hora de Lima. Incluye inicios de sesión, bloqueos, cambios de contraseña, descargas, evaluaciones, importaciones, ediciones y respaldos.</p>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>Fecha y hora</th><th>Usuario</th><th>Evento</th></tr></thead>
+      <tbody>
+      {% for a in audits %}
+      <tr><td style="white-space: nowrap">{{ a.created|date:'d/m/Y H:i:s' }}</td><td>{{ a.user.username|default:'Sistema' }}</td><td>{{ a.action }}</td></tr>
+      {% empty %}
+      <tr><td colspan="3">Todavía no hay eventos.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
 </div>
 {% endblock %}

@@ -1,0 +1,9 @@
+<a class="card card-interactive" href="{% url 'path_detail' course.slug %}">
+  <span class="chip">{{ course.area }}</span>
+  <h3 style="margin: var(--cicc-space-3) 0">{{ course.title }}</h3>
+  <div class="row" style="justify-content: space-between; font-size: .85rem">
+    <span class="muted">{{ course.done_count }} de {{ course.lesson_count }} lecciones</span>
+    <strong>{{ course.percent }}%</strong>
+  </div>
+  <div class="progress" style="margin-top: var(--cicc-space-2)"><span style="width: {{ course.percent }}%"></span></div>
+</a>

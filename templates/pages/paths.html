@@ -1,15 +1,21 @@
 {% extends 'pages/_section.html' %}
+{% block header_actions %}{% if can_add_path %}<a class="btn-primary" href="{% url 'new_path' %}">+ Nueva ruta</a>{% endif %}{% endblock %}
 {% block section %}
-<div class="cards">
-  {% for p in paths %}
-  <article class="panel">
-    <span class="course-icon blue">⌘</span>
-    <span class="pill">{{ p.area }}</span>
-    <h2><a href="{% url 'path_detail' p.slug %}">{{ p.title }}</a></h2>
-    <p>{{ p.description }}</p>
-    <ol>{% for l in p.lessons.all %}<li><a href="{% url 'lesson_detail' p.slug l.position %}">{{ l.title }}</a></li>{% endfor %}</ol>
-    <a href="{% url 'path_detail' p.slug %}" class="btn-primary">Abrir ruta →</a>
-  </article>
+<div class="grid">
+  {% for course in paths %}
+  <a class="card card-interactive" href="{% url 'path_detail' course.slug %}">
+    <span class="course-icon" aria-hidden="true">{{ course.title|slice:':1' }}</span>
+    <p style="margin: var(--cicc-space-3) 0 0"><span class="chip">{{ course.area }}</span></p>
+    <h2 class="section-title" style="margin: var(--cicc-space-2) 0">{{ course.title }}</h2>
+    <p class="muted" style="font-size: .9rem">{{ course.description|truncatechars:160 }}</p>
+    <div class="row" style="justify-content: space-between; font-size: .85rem">
+      <span class="muted">{{ course.done_count }} de {{ course.lesson_count }} lecciones</span>
+      <strong>{{ course.percent }}%</strong>
+    </div>
+    <div class="progress" style="margin-top: var(--cicc-space-2)"><span style="width: {{ course.percent }}%"></span></div>
+  </a>
+  {% empty %}
+  <div class="card empty-state">Todavía no hay rutas de aprendizaje.</div>
   {% endfor %}
 </div>
 {% endblock %}

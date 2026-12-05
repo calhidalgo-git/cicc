@@ -1,20 +1,34 @@
 {% extends 'pages/_section.html' %}
 {% block section %}
-{% for lesson in lessons %}
-<article class="panel lesson" id="lesson-{{ lesson.pk }}">
-  <span class="eyebrow">{{ lesson.path.title }} / LECCIÓN {{ lesson.position }}</span>
-  <h2><a href="{% url 'lesson_detail' lesson.path.slug lesson.position %}">{{ lesson.title }}</a></h2>
-  {% if lesson.body_html %}
-  <p class="lesson-body">{{ lesson.body|truncatewords:40 }}</p>
-  <p><a href="{% url 'lesson_detail' lesson.path.slug lesson.position %}">Abrir la lección →</a></p>
-  {% else %}
-  <p class="lesson-body">{{ lesson.body|linebreaksbr }}</p>
-  {% endif %}
-  {% if lesson.pk in done %}
-  <span class="pill green">✓ Lección completada</span>
-  {% else %}
-  <form method="post" action="/lesson/{{ lesson.pk }}/complete/">{% csrf_token %}<input type="hidden" name="next" value="/p/lessons/#lesson-{{ lesson.pk }}"><button class="btn-primary">Marcar como completada ✓</button></form>
-  {% endif %}
-</article>
+<div class="row" style="justify-content: space-between; margin-bottom: var(--cicc-space-5)">
+  <nav class="segmented" aria-label="Filtrar lecciones">
+    <a href="?estado=all" class="{% if status == 'all' %}active{% endif %}">Todas</a>
+    <a href="?estado=pending" class="{% if status == 'pending' %}active{% endif %}">Pendientes</a>
+    <a href="?estado=done" class="{% if status == 'done' %}active{% endif %}">Completadas</a>
+  </nav>
+  <span class="muted">{{ done_total }} lecciones completadas</span>
+</div>
+{% for group in groups %}
+<section style="margin-bottom: var(--cicc-space-6)">
+  <div class="section-heading"><h2>{{ group.path.title }}</h2><a href="{% url 'path_detail' group.path.slug %}">Abrir ruta ↗</a></div>
+  {% for lesson in group.lessons %}
+  <article class="card lesson" id="lesson-{{ lesson.pk }}" style="margin-bottom: var(--cicc-space-3)">
+    <p class="eyebrow">{{ lesson.path.title }} / Lección {{ lesson.position }}</p>
+    <h3 style="margin: 0 0 var(--cicc-space-2)"><a href="{% url 'lesson_detail' lesson.path.slug lesson.position %}">{{ lesson.title }}</a></h3>
+    {% if lesson.body_html %}
+    <p class="lesson-body muted">{{ lesson.body|truncatewords:40 }}</p>
+    {% else %}
+    <p class="lesson-body muted">{{ lesson.body|linebreaksbr }}</p>
+    {% endif %}
+    {% if lesson.pk in done %}
+    <span class="pill green">✓ Lección completada</span>
+    {% else %}
+    <form method="post" action="/lesson/{{ lesson.pk }}/complete/">{% csrf_token %}<input type="hidden" name="next" value="/p/lessons/#lesson-{{ lesson.pk }}"><button class="btn-primary btn-sm">Marcar como completada ✓</button></form>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% empty %}
+<div class="card empty-state">No hay lecciones con este filtro.</div>
 {% endfor %}
 {% endblock %}

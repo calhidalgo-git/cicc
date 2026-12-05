@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow"><a href="{{ back_url }}">← Volver</a></p>
+    <h1 class="page-title">{{ title }}</h1>
+  </div>
+</header>
+<div class="card" style="max-width: 900px">
+  <form method="post" class="form" novalidate{% if multipart %} enctype="multipart/form-data"{% endif %}>
+    {% csrf_token %}
+    {% for error in form.non_field_errors %}<div class="notice notice-error" role="alert">{{ error }}</div>{% endfor %}
+    {% for field in form %}
+    {% if field.is_hidden %}{{ field }}{% else %}
+    <div class="field">
+      {% if field.field.widget.input_type == 'checkbox' %}
+      <label>{{ field }} {{ field.label }}</label>
+      {% else %}
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% endif %}
+      {% if field.help_text %}<span class="help">{{ field.help_text }}</span>{% endif %}
+      {{ field.errors }}
+    </div>
+    {% endif %}
+    {% endfor %}
+    <div class="form-actions">
+      <a class="btn-text" href="{{ back_url }}">Cancelar</a>
+      <button class="btn-primary">{{ submit }}</button>
+    </div>
+  </form>
+</div>
+{% if move_form %}
+<div class="card" style="max-width: 900px; margin-top: var(--cicc-space-4)">
+  <h2 class="section-title">Mover esta lección a otra ruta</h2>
+  <p class="muted">La lección pasa al final de la ruta elegida. El avance de cada persona se conserva.</p>
+  <form method="post" action="{% url 'move_lesson' lesson.pk %}" class="row">
+    {% csrf_token %}
+    <div class="field" style="flex: 1">{{ move_form.path }}</div>
+    <button class="btn-outline">Mover lección</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

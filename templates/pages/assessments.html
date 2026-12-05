@@ -1,20 +1,29 @@
 {% extends 'pages/_section.html' %}
-{% block subtitle %}Convierte lo que sabes en habilidades que puedes demostrar.{% endblock %}
+{% block subtitle %}Haz visible tu conocimiento. Convierte lo que sabes en habilidades que puedes demostrar.{% endblock %}
+{% block header_actions %}{% if can_add_assessment %}<a class="btn-primary" href="{% url 'new_assessment' %}">+ Nueva evaluación</a>{% endif %}{% endblock %}
 {% block section %}
-<section class="assessment-banner">
-  <span class="pill purple">CENTRO DE EVALUACIONES</span>
-  <h2>Haz visible tu conocimiento.</h2>
-  <p>Evalúa tus habilidades con escenarios reales de trabajo. Tus respuestas se guardan automáticamente.</p>
-</section>
-<div class="cards">
+<p class="notice">Evalúa tus habilidades con escenarios reales de trabajo. Tus respuestas se guardan automáticamente.</p>
+<div class="grid">
   {% for a in assessments %}
-  <article class="panel exam-card">
-    <span class="pill purple">{{ a.area }}</span>
-    <div class="exam-symbol">◇</div>
-    <h2>{{ a.title }}</h2>
-    <p>{{ a.question_count }} preguntas · {{ a.minutes }} minutos<br>Aprobación: {{ a.pass_score }}% · Selección única</p>
-    <form method="post" action="/exam/{{ a.pk }}/start/">{% csrf_token %}<button class="btn-primary full">Iniciar / reanudar evaluación →</button></form>
+  <article class="card exam-card">
+    <div class="row" style="justify-content: space-between">
+      <span class="pill purple">{{ a.area }}</span>
+      {% if a.passed %}<span class="pill green">✓ Aprobada</span>{% endif %}
+    </div>
+    <h2 class="section-title" style="margin: var(--cicc-space-3) 0 var(--cicc-space-2)">{{ a.title }}</h2>
+    <p class="muted">{{ a.question_count }} preguntas · {{ a.minutes }} minutos<br>Aprobación: {{ a.pass_score }}% · Selección única<br>
+      {% if a.max_attempts %}Intentos: {{ a.attempts_used }} de {{ a.max_attempts }}{% else %}Intentos usados: {{ a.attempts_used }} · sin límite{% endif %}</p>
+    {% if a.can_start %}
+    <form method="post" action="/exam/{{ a.pk }}/start/">{% csrf_token %}<button class="btn-primary full">{% if a.open_attempt %}Reanudar evaluación →{% else %}Iniciar evaluación →{% endif %}</button></form>
+    {% elif not a.question_count %}
+    <p class="muted">Todavía no tiene preguntas.</p>
+    {% else %}
+    <p class="muted">Ya usaste todos tus intentos.</p>
+    {% endif %}
+    {% if can_change_assessment %}<p style="margin: var(--cicc-space-3) 0 0"><a class="btn-text btn-sm" href="{% url 'edit_assessment' a.pk %}">✎ Editar</a>{% if perms.hub.add_question %}<a class="btn-text btn-sm" href="{% url 'new_question' %}?evaluacion={{ a.pk }}">+ Pregunta</a>{% endif %}</p>{% endif %}
   </article>
+  {% empty %}
+  <div class="card empty-state">Todavía no hay evaluaciones publicadas.</div>
   {% endfor %}
 </div>
 {% endblock %}

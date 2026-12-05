@@ -66,6 +66,13 @@ CICC_HTTPS = env_bool('CICC_HTTPS', False)
 # Va en .env, nunca en el repositorio. Sin ella el contenido cifrado no se puede leer.
 CICC_DATA_KEY = os.environ.get('CICC_DATA_KEY', '').strip()
 
+# Bloqueo de inicio de sesión (D14, reemplaza a django-axes): fallos por usuario y dirección y
+# minutos de bloqueo. CICC_TRUST_PROXY=1 toma la dirección de X-Forwarded-For: actívalo solo
+# detrás del proxy del servidor, que reemplaza ese encabezado.
+CICC_LOGIN_MAX_FAILURES = int(os.environ.get('CICC_LOGIN_MAX_FAILURES', '').strip() or 5)
+CICC_LOGIN_LOCK_MINUTES = int(os.environ.get('CICC_LOGIN_LOCK_MINUTES', '').strip() or 15)
+CICC_TRUST_PROXY = env_bool('CICC_TRUST_PROXY', False)
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -141,6 +148,8 @@ TIME_ZONE = 'America/Lima'
 USE_TZ = True
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = 'Lax'
+# La sesión dura un día, como el token de la API Java.
+SESSION_COOKIE_AGE = 60 * 60 * 24
 X_FRAME_OPTIONS = 'DENY'
 
 if CICC_HTTPS:

@@ -140,7 +140,7 @@ class TheoryIsShown(SectionPagesBase):
             self.login(name)
             response = self.client.get('/p/library/')
             self.assertContains(response, EDIT)
-            self.assertContains(response, f'/admin/hub/sectionpage/{self.page.pk}/change/')
+            self.assertContains(response, f'/p/{self.page.slug}/editar/')
             self.assertContains(self.client.get('/p/videos/'), EDIT)
             self.client.logout()
         self.login('lucia')
@@ -505,6 +505,8 @@ class BackupRestoresBySectionSlug(TransactionTestCase):
             model.objects.all().delete()
         self.migrate(self.NO_PAGES)
         self.migrate(self.PAGES)
+        # Una instalación nueva queda con todas las migraciones (CICC_MIX agrega columnas después).
+        self.migrate(MigrationExecutor(connection).loader.graph.leaf_nodes())
 
     def test_backup_after_reapplying_0009_restores_on_a_fresh_installation(self):
         self.migrate(self.NO_PAGES)

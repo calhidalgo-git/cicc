@@ -1,1 +1,35 @@
-{% extends 'base.html' %}{% block content %}<a href="/p/library/" class="eyebrow">← VOLVER A LA BIBLIOTECA</a><div class="page-heading"><div><h1>{{ resource.title }}</h1><span class="pill green">{{ resource.area }} · {{ resource.display_kind }}</span></div></div><div class="two-col"><article class="panel"><h2>Acerca de este recurso</h2><p>{{ resource.description|linebreaksbr }}</p>{% if resource.kind == 'Video' %}<div class="resource-art art-blue"><span>▷</span></div><p>Video de demostración: abre el material público de referencia. No se incluye un video local.</p>{% endif %}{% if resource.url %}<a class="btn-primary" href="{{ resource.url }}" target="_blank" rel="noopener noreferrer">Abrir fuente externa ↗</a>{% endif %}</article><aside class="panel"><h2>Historial de versiones</h2>{% for v in resource.versions.all %}<div class="review-item"><span class="pill green">Versión {{ v.number }}.0</span><p>{{ v.notes }}</p><small>{{ v.created|date:'d/m/Y' }}</small>{% if v.file %}<p><a href="/download/{{ v.pk }}/">↓ Descargar archivo protegido</a></p>{% endif %}</div>{% endfor %}{% if perms.hub.change_resource %}<a href="/admin/hub/resource/{{ resource.pk }}/change/">Editar recurso ↗</a>{% endif %}</aside></div>{% endblock %}
+{% extends 'base.html' %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow"><a href="/p/library/">← Volver a la biblioteca</a></p>
+    <h1 class="page-title">{{ resource.title }}</h1>
+    <p class="row"><span class="pill green">{{ resource.area }}</span><span class="pill">{{ resource.display_kind }}</span></p>
+  </div>
+  <div class="row">
+    {% if perms.hub.add_resourceversion %}<a class="btn-outline" href="{% url 'new_version' resource.pk %}">↑ Subir versión</a>{% endif %}
+    {% if perms.hub.change_resource %}<a class="btn-outline" href="{% url 'edit_resource' resource.pk %}">✎ Editar recurso</a>{% endif %}
+  </div>
+</header>
+<div class="two-col">
+  <article class="card">
+    <h2 class="section-title">Acerca de este recurso</h2>
+    <p>{{ resource.description|linebreaksbr }}</p>
+    {% if resource.kind == 'Video' %}<div class="resource-art" style="border-radius: var(--cicc-radius-md); margin-bottom: var(--cicc-space-3)"><span aria-hidden="true">▷</span></div><p class="muted">Video de demostración: abre el material público de referencia. No se incluye un video local.</p>{% endif %}
+    {% if resource.url %}<a class="btn-primary" href="{{ resource.url }}" target="_blank" rel="noopener noreferrer">Abrir fuente externa ↗</a>{% endif %}
+  </article>
+  <aside class="card">
+    <h2 class="section-title">Historial de versiones</h2>
+    {% for v in resource.versions.all %}
+    <div class="review-item">
+      <span class="pill green">Versión {{ v.number }}.0</span>
+      <p>{{ v.notes }}</p>
+      <small class="muted">{{ v.created|date:'d/m/Y' }}</small>
+      {% if v.file %}<p><a href="/download/{{ v.pk }}/">↓ Descargar archivo protegido</a></p>{% endif %}
+    </div>
+    {% empty %}
+    <p class="muted">Sin versiones registradas.</p>
+    {% endfor %}
+  </aside>
+</div>
+{% endblock %}

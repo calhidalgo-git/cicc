@@ -211,7 +211,7 @@ class CoursePages(CoursesBase):
     def test_dashboard_shows_the_course_names_and_the_courses_in_order(self):
         self.login()
         response = self.client.get('/p/dashboard/')
-        self.assertContains(response, '<h2>Cursos</h2>', html=True)
+        self.assertContains(response, '<h2>Rutas de aprendizaje</h2>', html=True)
         html = response.content.decode()
         positions = [
             html.index(f'href="/rutas/{slug}/"')
@@ -229,5 +229,6 @@ class CoursePages(CoursesBase):
 
     def test_paths_and_lessons_sections_link_to_the_new_pages(self):
         self.login()
-        self.assertContains(self.client.get('/p/paths/'), 'href="/rutas/qa-avanzado/1/"')
+        # CICC_MIX: las tarjetas de Rutas abren la ruta; Mis lecciones enlaza cada lección.
+        self.assertContains(self.client.get('/p/paths/'), 'href="/rutas/qa-avanzado/"')
         self.assertContains(self.client.get('/p/lessons/'), 'href="/rutas/qa-avanzado/1/"')

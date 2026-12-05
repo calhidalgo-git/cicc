@@ -7,6 +7,7 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from ..models import LearningPath, Lesson, Progress
+from ..services.topics import TOPICS, courses_with_progress
 from .common import ctx
 
 # Rutas /qa/... anteriores a T05 (D7): curso → slug de la ruta que lo sustituye.
@@ -49,6 +50,8 @@ def render_path(request, path):
         done=done,
         done_count=completed,
         pct=round(100 * completed / len(lessons)) if lessons else 0,
+        topics=TOPICS,
+        topic_label=TOPICS.get(path.topic, ''),
     )
     context['title'] = path.title
     return render(request, 'learning/path.html', context)
@@ -117,17 +120,39 @@ def certification_topic(request, topic):
 
 
 def paths(request, section):
-    return 'pages/paths.html', {'paths': LearningPath.objects.prefetch_related('lessons')}
+    return 'pages/paths.html', {
+        'paths': courses_with_progress(request.user),
+        'can_add_path': request.user.has_perm('hub.add_learningpath'),
+    }
+
+
+LESSON_FILTERS = ('all', 'pending', 'done')
 
 
 def lessons(request, section):
+    """Mis lecciones agrupadas por ruta, con filtro Todas, Pendientes y Completadas."""
+    done = set(Progress.objects.filter(user=request.user).values_list('lesson_id', flat=True))
+    status = request.GET.get('estado', 'all')
+    if status not in LESSON_FILTERS:
+        status = 'all'
+    all_lessons = Lesson.objects.select_related('path').order_by(
+        'path__position', 'path_id', 'position'
+    )
+    groups = []
+    for lesson in all_lessons:
+        if status == 'pending' and lesson.pk in done:
+            continue
+        if status == 'done' and lesson.pk not in done:
+            continue
+        if not groups or groups[-1]['path'].pk != lesson.path_id:
+            groups.append({'path': lesson.path, 'lessons': []})
+        groups[-1]['lessons'].append(lesson)
     return 'pages/lessons.html', {
-        'lessons': Lesson.objects.select_related('path').order_by(
-            'path__position', 'path_id', 'position'
-        ),
-        'done': list(
-            Progress.objects.filter(user=request.user).values_list('lesson_id', flat=True)
-        ),
+        'lessons': [lesson for group in groups for lesson in group['lessons']],
+        'groups': groups,
+        'done': list(done),
+        'status': status,
+        'done_total': len(done),
     }
 
 

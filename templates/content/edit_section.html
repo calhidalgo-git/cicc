@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% load cicc static %}
+{% block content %}
+<header class="page-header">
+  <div>
+    <p class="eyebrow"><a href="{% url 'page' section %}">← {{ title }}</a></p>
+    <h1 class="page-title">{% t 'content.editor.title' %}</h1>
+    <p class="page-subtitle">{% t 'content.editor.hint' %}</p>
+  </div>
+</header>
+<form method="post" class="form" novalidate data-section-editor>
+  {% csrf_token %}
+  {{ blocks.management_form }}
+  {% for error in form.non_field_errors %}<div class="notice notice-error" role="alert">{{ error }}</div>{% endfor %}
+  {% for error in blocks.non_form_errors %}<div class="notice notice-error" role="alert">{{ error }}</div>{% endfor %}
+  <div class="card form">
+    <div class="field">
+      <label for="{{ form.title.id_for_label }}">{% t 'content.editor.page-title' %}</label>
+      {{ form.title }}{{ form.title.errors }}
+    </div>
+    <div class="field">
+      <label for="{{ form.intro_html.id_for_label }}">{% t 'content.editor.intro' %}</label>
+      {{ form.intro_html }}{{ form.intro_html.errors }}
+    </div>
+  </div>
+  <h2 class="section-title" style="margin-top: var(--cicc-space-4)">{% t 'content.editor.blocks' %}</h2>
+  <div class="stack" data-blocks>
+    {% for block in blocks %}
+    {% include 'content/_block_form.html' with block=block %}
+    {% endfor %}
+  </div>
+  <template data-empty-block>{% include 'content/_block_form.html' with block=blocks.empty_form %}</template>
+  <div class="row">
+    <button type="button" class="btn-outline" data-add-block>+ {% t 'content.editor.add-block' %}</button>
+  </div>
+  <div class="form-actions">
+    <a class="btn-text" href="{% url 'page' section %}">{% t 'accounts.cancel' %}</a>
+    <button class="btn-primary">{% t 'content.editor.save' %}</button>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{% static 'editor.js' %}"></script>{% endblock %}

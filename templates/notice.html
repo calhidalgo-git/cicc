@@ -1,1 +1,8 @@
-{% extends 'base.html' %}{% block content %}<section class="panel"><h1>Importación Excel</h1><p>{{ message }}</p><a href="/p/questions/" class="btn-primary">Volver al banco de preguntas →</a></section>{% endblock %}
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h1 class="page-title">{{ notice_title|default:'Importación Excel' }}</h1>
+  <p>{{ message }}</p>
+  <a href="{{ back_url|default:'/p/questions/' }}" class="btn-primary">{{ back_label|default:'Volver al banco de preguntas →' }}</a>
+</section>
+{% endblock %}

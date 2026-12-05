@@ -145,6 +145,9 @@ class LearningPath(models.Model):
         help_text='Introducción en HTML. Se limita a las etiquetas permitidas al guardar.',
     )
     position = models.IntegerField(default=0)
+    # Tema del conocimiento del área (Biblioteca) al que pertenece el curso, como en la API Java
+    # (V10__learning_path_topic.sql). Vacío: la ruta no aparece dentro de ningún tema.
+    topic = models.CharField(max_length=50, blank=True, default='', db_index=True)
 
     objects = LearningPathQuerySet.as_manager()
 
@@ -283,6 +286,14 @@ class Assessment(models.Model):
         default=20, validators=[MinValueValidator(1), MaxValueValidator(240)]
     )
     pass_score = models.PositiveIntegerField(default=70, validators=[MaxValueValidator(100)])
+    # Intentos cerrados permitidos por persona; 0 es sin límite (maxAttempts de la API Java).
+    max_attempts = models.PositiveIntegerField(default=0)
+
+    def allows_another_attempt(self, finished_attempts):
+        return not self.max_attempts or finished_attempts < self.max_attempts
+
+    def __str__(self):
+        return self.title
 
 
 class Question(models.Model):
@@ -316,9 +327,54 @@ class Attempt(models.Model):
     finished = models.BooleanField(default=False)
     score = models.FloatField(default=0)
     updated = models.DateTimeField(auto_now=True)
+    # Copia de las preguntas al iniciar (D8): el examen, la nota y los resultados leen de aquí, así
+    # que editar el banco no cambia ningún intento. Lista de {id, text, options, correct,
+    # explanation}. Vacía en los intentos anteriores a la copia: esos leen el banco.
+    snapshot = models.JSONField(default=list, blank=True)
 
     class Meta:
         permissions = [('view_reports', 'Puede ver reportes globales')]
+        constraints = [
+            # Un solo intento abierto por persona y evaluación (D9).
+            models.UniqueConstraint(
+                fields=['user', 'assessment'],
+                condition=models.Q(finished=False),
+                name='unique_open_attempt',
+            )
+        ]
+
+    def questions(self):
+        """Preguntas del intento: la copia, o el banco actual si el intento no tiene copia."""
+        if self.snapshot:
+            return [SnapshotQuestion(**item) for item in self.snapshot]
+        return [
+            SnapshotQuestion(q.pk, q.text, list(q.options), q.correct, q.explanation)
+            for q in self.assessment.questions.order_by('pk')
+        ]
+
+    @property
+    def passed(self):
+        return self.score >= self.assessment.pass_score
+
+
+class SnapshotQuestion:
+    """Pregunta tal como estaba al iniciar el intento."""
+
+    def __init__(self, id, text, options, correct, explanation):
+        self.pk = self.id = id
+        self.text = text
+        self.options = options
+        self.correct = correct
+        self.explanation = explanation
+
+    def as_dict(self):
+        return {
+            'id': self.id,
+            'text': self.text,
+            'options': self.options,
+            'correct': self.correct,
+            'explanation': self.explanation,
+        }
 
 
 class Audit(models.Model):
@@ -329,6 +385,33 @@ class Audit(models.Model):
     class Meta:
         permissions = [('export_backup', 'Puede exportar el respaldo de contenido')]
         indexes = [models.Index(fields=['created'], name='hub_audit_created_idx')]
+
+
+class LoginFailure(models.Model):
+    """Inicios de sesión fallidos de un usuario desde una dirección (D14 de la rama rafael).
+
+    Tras ``CICC_LOGIN_MAX_FAILURES`` fallos el par queda bloqueado ``CICC_LOGIN_LOCK_MINUTES``,
+    aunque después se escriba la contraseña correcta. Los fallos más antiguos que el bloqueo se
+    olvidan, y un inicio correcto borra el registro. Reemplaza a django-axes, como en la API Java.
+    """
+
+    username = models.CharField(max_length=150, verbose_name='usuario')
+    client_address = models.CharField(max_length=45, verbose_name='dirección')
+    failures = models.PositiveIntegerField(default=0, verbose_name='fallos')
+    last_failure_at = models.DateTimeField(null=True, blank=True, verbose_name='último fallo')
+    locked_until = models.DateTimeField(null=True, blank=True, verbose_name='bloqueado hasta')
+
+    class Meta:
+        verbose_name = 'inicio de sesión fallido'
+        verbose_name_plural = 'inicios de sesión fallidos'
+        constraints = [
+            models.UniqueConstraint(
+                fields=['username', 'client_address'], name='unique_login_failure'
+            )
+        ]
+
+    def __str__(self):
+        return f'{self.username} desde {self.client_address}: {self.failures}'
 
 
 class Secret(models.Model):

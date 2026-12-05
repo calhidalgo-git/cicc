@@ -134,3 +134,99 @@ def backup(request):
     response = HttpResponse(backup_json(), content_type='application/json')
     response['Content-Disposition'] = 'attachment; filename="cicc-content-backup.json"'
     return response
+
+
+# Restaurar: reemplaza todo el contenido con el de un respaldo, como la API Java. Se niega si ya
+# hay avance o intentos (pensado para una instalación nueva). La auditoría de esta instalación se
+# conserva: la del respaldo no se carga.
+RESTORE_MODELS = [model for model in BACKUP_MODELS if model is not Audit]
+CONTENT_MODELS = [
+    Question,
+    Assessment,
+    SectionBlock,
+    SectionPage,
+    Lesson,
+    LearningPath,
+    ResourceVersion,
+    Resource,
+]
+MAX_BACKUP_BYTES = 50 * 1024 * 1024
+
+
+class RestoreError(ValueError):
+    """El respaldo no se puede restaurar; el mensaje es para la persona."""
+
+
+def restore_backup(raw):
+    """Restaura el JSON de ``backup_json``. Todo o nada. Devuelve cuántos objetos cargó."""
+    if Progress.objects.exists() or Attempt.objects.exists():
+        raise RestoreError(
+            'Esta instalación ya tiene avance o intentos. Restaurar reemplazaría su contenido: '
+            'hazlo en una instalación nueva.'
+        )
+    allowed = {model._meta.label_lower for model in RESTORE_MODELS}
+    try:
+        items = json.loads(raw)
+    except (ValueError, UnicodeDecodeError) as error:
+        raise RestoreError('El archivo no es un respaldo JSON válido.') from error
+    if not isinstance(items, list) or any(
+        not isinstance(item, dict) or 'model' not in item for item in items
+    ):
+        raise RestoreError('El archivo no tiene el formato de un respaldo de CICC.')
+    unknown = {item['model'] for item in items} - allowed - {'hub.audit'}
+    if unknown:
+        raise RestoreError('El respaldo trae datos no admitidos: ' + ', '.join(sorted(unknown)))
+    items = [item for item in items if item['model'] in allowed]
+    try:
+        with transaction.atomic():
+            for model in CONTENT_MODELS:
+                model.objects.all().delete()
+            count = 0
+            for obj in serializers.deserialize('json', json.dumps(items)):
+                obj.save()
+                count += 1
+    except RestoreError:
+        raise
+    except Exception as error:
+        raise RestoreError(
+            f'No se restauró nada. El respaldo no coincide con esta instalación: {error}'
+        ) from error
+    return count
+
+
+@permission_required('hub.export_backup', raise_exception=True)
+@require_POST
+def restore(request):
+    upload = request.FILES.get('file')
+    if request.POST.get('confirm') != 'REEMPLAZAR':
+        message = 'Escribe REEMPLAZAR para confirmar que el contenido actual se reemplaza.'
+        status = 400
+    elif not upload:
+        message = 'Elige el archivo JSON del respaldo.'
+        status = 400
+    elif upload.size > MAX_BACKUP_BYTES:
+        message = 'El respaldo supera el máximo de 50 MB.'
+        status = 400
+    else:
+        try:
+            count = restore_backup(upload.read())
+        except RestoreError as error:
+            message = str(error)
+            status = 400
+        else:
+            log(request.user, f'Restauración de respaldo: {count} objetos')
+            message = f'Respaldo restaurado: {count} objetos.'
+            status = 200
+    return render(
+        request,
+        'notice.html',
+        ctx(
+            request,
+            'backups',
+            notice_title='Restaurar respaldo',
+            message=message,
+            back_url='/p/backups/',
+            back_label='Volver a respaldos →',
+        ),
+        status=status,
+    )

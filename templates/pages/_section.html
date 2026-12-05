@@ -1,39 +1,39 @@
 {% extends 'base.html' %}
+{% load cicc %}
 {% comment %}
-  Diseño común de las secciones /p/<sección>/: antetítulo, título, subtítulo y fecha.
-  Cada sección sobrescribe los bloques que necesita; no hay condiciones por sección.
-  Debajo del encabezado va la teoría de la sección (SectionPage, T12), igual para todas.
+  Diseño común de las secciones /p/<sección>/: antetítulo, título y subtítulo, como las pantallas
+  de la versión Angular. Debajo del encabezado va la teoría de la sección (SectionPage, T12), igual
+  para todas, con el botón «Editar contenido» para quien tiene hub.change_sectionpage.
 {% endcomment %}
 {% block content %}
-<div class="eyebrow">SECCIÓN DE CONTROL DE CALIDAD / {% block eyebrow %}{{ title|upper }}{% endblock %}</div>
-<div class="page-heading">
+<header class="page-header">
   <div>
-    <h1>{% block heading %}{{ title }}{% endblock %}</h1>
-    <p>{% block subtitle %}{{ subtitle|default:'Un espacio conectado para aprender y mejorar la calidad.' }}{% endblock %}</p>
+    <p class="eyebrow">{% block eyebrow %}{% if section_parent == 'library' %}<span aria-hidden="true">▤</span> Biblioteca{% else %}Sección de Control de Calidad{% endif %}{% endblock %}</p>
+    <h1 class="page-title">{% block heading %}{{ title }}{% endblock %}</h1>
+    <p class="page-subtitle">{% block subtitle %}{{ subtitle|default:'Un espacio conectado para aprender y mejorar la calidad.' }}{% endblock %}</p>
   </div>
-  <span class="date-chip">◷ &nbsp; {% now 'd M Y' %}</span>
-</div>
+  <div class="row">
+    {% block header_actions %}{% endblock %}
+    {% if can_edit_theory %}<a class="btn-outline" href="{% url 'edit_section' section %}">✎ {% t 'content.editor.open' %}</a>{% endif %}
+  </div>
+</header>
 {% if theory and not theory.empty %}
-<section class="panel theory" aria-label="Teoría de la sección">
+<section class="card theory" aria-label="Teoría de la sección">
   <div class="theory-head">
     <h2>{{ theory.title }}</h2>
-    {% if can_edit_theory %}<a class="theory-edit" href="/admin/hub/sectionpage/{{ theory.pk }}/change/">Editar contenido ↗</a>{% endif %}
   </div>
   {% if theory.intro_html %}
-  <div class="theory-intro">{{ theory.intro_html|safe }}</div>
+  <div class="theory-intro rich-text">{{ theory.intro_html|safe }}</div>
   {% endif %}
   {% for block in theory.blocks %}
-  <article class="theory-block">
+  <article class="theory-block rich-text">
     <h3>{{ block.title }}</h3>
     {{ block.body_html|safe }}
   </article>
   {% endfor %}
 </section>
 {% else %}
-<p class="theory-pending">
-  Contenido pendiente
-  {% if can_edit_theory %}· <a href="{% if theory %}/admin/hub/sectionpage/{{ theory.pk }}/change/{% else %}/admin/hub/sectionpage/{% endif %}">Editar contenido ↗</a>{% endif %}
-</p>
+<p class="theory-pending">Contenido pendiente</p>
 {% endif %}
 {% block section %}{% endblock %}
 {% endblock %}

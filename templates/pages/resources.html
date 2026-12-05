@@ -1,8 +1,33 @@
 {% extends 'pages/_section.html' %}
-{% comment %}Biblioteca, videoteca, enlaces, módulos temáticos y búsqueda global.{% endcomment %}
+{% load cicc %}
+{% comment %}Biblioteca, videoteca, enlaces, temas del conocimiento del área y búsqueda global.{% endcomment %}
+{% block header_actions %}{% if perms.hub.add_resource and section in 'library videos links' %}<a class="btn-primary" href="{% url 'new_resource' %}">+ Nuevo recurso</a>{% endif %}{% endblock %}
 {% block section %}
-<form class="filter-bar">
-  <input name="q" aria-label="Buscar recurso" placeholder="Buscar título, contenido o área..." value="{{ query }}">
+{% if topics %}
+<section style="margin-bottom: var(--cicc-space-6)">
+  <div class="section-heading"><h2>Conocimiento del área</h2><span class="muted">Cada tema, como un curso con tu avance</span></div>
+  <div class="grid">
+    {% for topic in topics %}
+    <a class="card card-interactive" href="/p/{{ topic.slug }}/">
+      <span class="course-icon" aria-hidden="true">{% if topic.slug == 'components' %}⌘{% else %}▤{% endif %}</span>
+      <h3 style="margin: var(--cicc-space-3) 0 var(--cicc-space-1)">{{ topic.label }}</h3>
+      {% if topic.courses %}
+      <div class="row" style="justify-content: space-between; font-size: .85rem">
+        <span class="muted">{{ topic.courses|length }} curso{{ topic.courses|length|pluralize }} · {{ topic.done_count }}/{{ topic.lesson_count }} lecciones</span>
+        <strong>{{ topic.percent }}%</strong>
+      </div>
+      <div class="progress" style="margin-top: var(--cicc-space-2)"><span style="width: {{ topic.percent }}%"></span></div>
+      {% else %}
+      <p class="muted" style="margin: 0; font-size: .85rem">Teoría y recursos del tema</p>
+      {% endif %}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% if topic %}{% include 'learning/_topic_courses.html' %}{% endif %}
+<form class="filter-bar" method="get">
+  <input type="search" name="q" aria-label="Buscar recurso" placeholder="Buscar título, contenido o área..." value="{{ query }}">
   <select name="area" aria-label="Área">
     <option value="">Todas las áreas</option>
     <option {% if area == 'Mainframe' %}selected{% endif %}>Mainframe</option>
@@ -10,36 +35,39 @@
     <option {% if area == 'Transversal' %}selected{% endif %}>Transversal</option>
   </select>
   <button class="btn-primary">Buscar →</button>
-  <a href="?">Limpiar</a>
+  <a class="btn-text" href="?">Limpiar</a>
 </form>
-<div class="section-heading"><h2>{{ resources|length }} recursos para seguir creciendo</h2><span>Curado por el equipo QA</span></div>
+<div class="section-heading"><h2>{{ resources|length }} recursos para seguir creciendo</h2><span class="muted">Curado por el equipo QA</span></div>
 <div class="cards">
   {% for r in resources %}
   <a class="resource-card" href="/resource/{{ r.pk }}/">
-    <div class="resource-art {% cycle 'art-green' 'art-blue' 'art-purple' %}">
-      <span>{% if r.kind == 'Video' %}▷{% elif r.kind == 'Enlace' %}↗{% else %}▤{% endif %}</span>
-      <small>{{ r.display_kind|upper }}</small>
-    </div>
+    <div class="resource-art"><span aria-hidden="true">{% if r.kind == 'Video' %}▷{% elif r.kind == 'Enlace' %}↗{% else %}▤{% endif %}</span></div>
     <div class="card-body">
-      <span class="pill green">{{ r.area }}</span>
-      <h2>{{ r.title }}</h2>
+      <span class="pill green">{{ r.area }}</span> <span class="pill">{{ r.display_kind }}</span>
+      <h3>{% if show_search_results %}{{ r.title|highlight:query }}{% else %}{{ r.title }}{% endif %}</h3>
       <p>{{ r.description|truncatechars:125 }}</p>
-      <div class="card-bottom"><small>{{ r.version_count }} versiones</small><span>Explorar recurso ↗</span></div>
     </div>
+    <div class="card-bottom"><span>{{ r.version_count }} versiones</span><span>Explorar recurso ↗</span></div>
   </a>
   {% empty %}
-  <p>No hay recursos con estos filtros. Prueba otra búsqueda.</p>
+  <div class="card empty-state" style="grid-column: 1 / -1">No hay recursos con estos filtros. Prueba otra búsqueda.</div>
   {% endfor %}
 </div>
 {% if show_search_results %}
-<section class="panel">
-  <h2>Rutas y academia</h2>
-  {% for p in search_paths %}<p><a href="{% url 'path_detail' p.slug %}">{{ p.title }}</a></p>{% endfor %}
-  {% for l in search_lessons %}<p><a href="{% url 'lesson_detail' l.path.slug l.position %}">{{ l.title }}</a> · {{ l.path.title }}</p>{% empty %}<p>Sin lecciones coincidentes. Escribe un término para buscar.</p>{% endfor %}
-  <h2>Teoría de las secciones</h2>
-  {% for p in search_pages %}<p class="theory-result"><a href="/p/{{ p.slug }}/">{{ p.title }}</a></p>{% empty %}<p>Sin teoría coincidente.</p>{% endfor %}
-  <h2>Evaluaciones</h2>
-  {% for a in search_assessments %}<p><a href="/p/assessments/">{{ a.title }}</a></p>{% empty %}<p>Sin evaluaciones coincidentes.</p>{% endfor %}
+<section class="stack" style="margin-top: var(--cicc-space-6)">
+  <div class="card">
+    <h2 class="section-title">Rutas y academia</h2>
+    {% for p in search_paths %}<p><a href="{% url 'path_detail' p.slug %}">{{ p.title|highlight:query }}</a></p>{% endfor %}
+    {% for l in search_lessons %}<p><a href="{% url 'lesson_detail' l.path.slug l.position %}">{{ l.title|highlight:query }}</a> · <span class="muted">{{ l.path.title }}</span></p>{% empty %}<p class="muted">Sin lecciones coincidentes. Escribe un término para buscar.</p>{% endfor %}
+  </div>
+  <div class="card">
+    <h2 class="section-title">Teoría de las secciones</h2>
+    {% for p in search_pages %}<p class="theory-result"><a href="/p/{{ p.slug }}/">{{ p.title|highlight:query }}</a></p>{% empty %}<p class="muted">Sin teoría coincidente.</p>{% endfor %}
+  </div>
+  <div class="card">
+    <h2 class="section-title">Evaluaciones</h2>
+    {% for a in search_assessments %}<p><a href="/p/assessments/">{{ a.title|highlight:query }}</a></p>{% empty %}<p class="muted">Sin evaluaciones coincidentes.</p>{% endfor %}
+  </div>
 </section>
 {% endif %}
 {% endblock %}

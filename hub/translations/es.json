@@ -523,6 +523,12 @@
     "footer": "Conocimiento que eleva la calidad.",
     "skip": "Saltar al contenido",
     "workspace": "Sección de Control de Calidad",
-    "no-role": "Sin rol"
+    "no-role": "Sin rol",
+    "sign-in-badge": "Acceso a la plataforma",
+    "sign-in-submit": "Ingresar a CICC →",
+    "show-password": "Ver",
+    "hide-password": "Ocultar",
+    "username-placeholder": "tu.usuario",
+    "brand-name": "Centro Integral de Control de Calidad"
   }
 }

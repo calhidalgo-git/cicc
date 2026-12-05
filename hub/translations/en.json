@@ -523,6 +523,12 @@
     "footer": "Knowledge that raises quality.",
     "skip": "Skip to content",
     "workspace": "Quality Control Section",
-    "no-role": "No role"
+    "no-role": "No role",
+    "sign-in-badge": "Platform access",
+    "sign-in-submit": "Sign in to CICC →",
+    "show-password": "Show",
+    "hide-password": "Hide",
+    "username-placeholder": "your.username",
+    "brand-name": "Integral Quality Control Center"
   }
 }

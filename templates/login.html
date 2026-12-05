@@ -1,68 +1,161 @@
 {% load static cicc %}<!doctype html>
-<html lang="{{ lang }}">
+<html lang="{{ lang }}" class="theme-dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>{% t 'iam.sign-in.title' %} · CICC — Centro Integral de Control de Calidad</title>
-  <link rel="icon" href="{% static 'cicc-logo.svg' %}" type="image/svg+xml">
-  <script>
-    (() => {
-      try {
-        const theme = localStorage.getItem('cicc.theme');
-        const dark = theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-        if (dark) document.documentElement.classList.add('theme-dark');
-      } catch (_) {}
-    })();
-  </script>
-  <link rel="stylesheet" href="{% static 'cicc.css' %}?v=20261205-1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% t 'iam.sign-in.title' %} · CICC — Centro Integral de Control de Calidad</title>
+<link rel="icon" href="{% static 'cicc-logo.svg' %}" type="image/svg+xml">
+<script>
+  // Diseño oscuro por defecto (CICC1/login.html); el tema claro solo si la persona lo eligió.
+  try { if (localStorage.getItem('cicc.theme') === 'light') document.documentElement.classList.remove('theme-dark'); } catch (_) {}
+</script>
+<style>
+/* Inicio de sesión «constelación» (Escritorio/CICC1/login.html). Sin fuentes externas. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+:root{--bg1:#e8f3fb;--bg2:#f6f9fc;--ink:#0c1a33;--muted:#4d5b7c;--soft:#2b3a5c;--accent:#0284c7;--accent-ink:#ffffff;--card:rgba(255,255,255,.82);--line:rgba(2,132,199,.25);--field:rgba(255,255,255,.9);--star:30,60,120;--cube-l:#dbeaf6;--cube-r:#c7dcee;--grid:rgba(2,132,199,.14)}
+html.theme-dark{--bg1:#0d1a44;--bg2:#060b1d;--ink:#eaf0ff;--muted:#8b96b8;--soft:#c9d3ee;--accent:#7dd3fc;--accent-ink:#04111f;--card:rgba(8,14,36,.72);--line:rgba(125,211,252,.25);--field:rgba(255,255,255,.04);--star:220,230,255;--cube-l:#0b1530;--cube-r:#07101f;--grid:rgba(125,211,252,.13)}
+body{background:radial-gradient(ellipse at 50% 45%,var(--bg1),var(--bg2) 70%);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,sans-serif;overflow:hidden}
+.mono{font-family:"JetBrains Mono",Consolas,"Cascadia Mono",monospace}
+canvas.st{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.logo span{font-weight:800;font-size:26px;letter-spacing:-.03em;line-height:1;display:block}
+.logo small{display:block;font-size:15px;font-weight:600;color:var(--muted);line-height:1.25;margin-top:6px;max-width:150px}
+.tools{position:fixed;top:22px;right:28px;display:flex;gap:10px;z-index:20}
+.tools button,.tools select{height:38px;border-radius:10px;background:var(--field);border:1px solid var(--line);color:var(--ink);font:500 13px Inter,"Segoe UI",sans-serif;padding:0 12px;cursor:pointer}
+.tools button{width:38px;padding:0;font-size:16px}
+.tools select option{background:var(--bg2);color:var(--ink)}
+.k{font-size:12px;color:var(--accent);letter-spacing:.15em;text-transform:uppercase}
+.cl{list-style:none}
+.cl li{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--soft)}
+.cl i{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 15%,transparent);border:1px solid var(--line);color:var(--accent);font-style:normal;font-size:12px;font-weight:800}
+.f{width:100%}
+.f h1{font-weight:800;font-size:32px;letter-spacing:-.04em;line-height:1}
+.f .sub{color:var(--muted);font-size:15px;margin:8px 0 28px;line-height:1.5}
+.f label{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:8px}
+.f .in{position:relative}
+.f input{width:100%;height:50px;border-radius:12px;background:var(--field);border:1px solid var(--line);color:var(--ink);font:15px Inter,"Segoe UI",sans-serif;padding:0 16px;margin-bottom:18px;outline:none;transition:.2s}
+.f .in input[type=password],.f .in input[data-password]{padding-right:76px}
+.f input::placeholder{color:#7d8bb3}
+.f input:focus{border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+.f .eye{position:absolute;right:8px;top:9px;height:32px;padding:0 10px;border:0;border-radius:8px;background:transparent;font:13px Inter,"Segoe UI",sans-serif;color:var(--muted);cursor:pointer}
+.f .eye:hover,.f .eye:focus-visible{color:var(--ink);outline:1px solid var(--line)}
+.f .go{width:100%;height:52px;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:700 15px Inter,"Segoe UI",sans-serif;cursor:pointer;margin-top:6px;box-shadow:0 10px 30px color-mix(in srgb,var(--accent) 25%,transparent);transition:.2s}
+.f .go:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.f .help{font-size:13px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.5}
+.f .demo{margin-top:22px;font-size:11.5px;line-height:1.6;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;text-align:center}
+.f .demo b{color:var(--ink)}
+.error{margin:-10px 0 20px;padding:10px 14px;border-radius:10px;font-size:14px;line-height:1.45;color:#fecaca;background:rgba(239,68,68,.12);border:1px solid rgba(248,113,113,.45)}
+:root:not(.theme-dark) .error{color:#991b1b;background:#fef2f2;border-color:#fca5a5}
+.iso{overflow:hidden}
+.iso .gl line{stroke:var(--grid);stroke-width:1}
+.iso .l{fill:var(--cube-l);stroke:var(--line)}.iso .r{fill:var(--cube-r);stroke:var(--line)}
+.iso .t{fill:var(--accent);stroke:var(--line);filter:drop-shadow(0 0 14px color-mix(in srgb,var(--accent) 85%,transparent))}
+.iso .ck{fill:none;stroke:var(--accent-ink);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.iso .trk{fill:none;stroke:var(--accent);stroke-width:3;filter:drop-shadow(0 0 6px var(--accent))}
+.bg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:max(115vw,1400px);opacity:.55;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 40%,transparent 100%)}
+.top{position:fixed;top:30px;left:44px;z-index:5;color:var(--ink);text-decoration:none}
+.card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;padding:40px 40px 32px;border-radius:24px;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 80px rgba(0,0,0,.35),0 0 80px color-mix(in srgb,var(--accent) 8%,transparent)}
+.badge{display:inline-flex;gap:8px;align-items:center;margin-bottom:22px}
+.badge b{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:16px;box-shadow:0 0 24px color-mix(in srgb,var(--accent) 60%,transparent)}
+.foot{position:fixed;bottom:26px;left:0;right:0;display:flex;justify-content:center;z-index:5}
+.foot .cl{display:flex;gap:34px;flex-wrap:wrap;justify-content:center}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:860px), (max-height:760px){.foot{display:none}}
+@media (max-width:640px){body{overflow-x:hidden;overflow-y:auto}.bg{position:fixed;width:1400px}.top{position:static;display:block;padding:24px 20px 0}.card{position:relative;left:auto;top:auto;transform:none;margin:24px auto;max-height:none;padding:28px 22px}.tools{top:18px;right:16px}}
+@media (prefers-reduced-motion:reduce){.iso circle{display:none}}
+</style>
 </head>
 <body>
-<div class="sign-in">
-  <section class="sign-in-brand" aria-hidden="true">
-    <div class="brand-content">
-      <img src="{% static 'cicc-logo.svg' %}" alt="" class="brand-logo">
-      <p class="brand-name">CICC</p>
-      <h1 class="brand-title">{% t 'iam.sign-in.tagline' %}</h1>
-      <p class="brand-description">{% t 'iam.sign-in.description' %}</p>
-      <ul class="brand-points">
-        <li>{% t 'iam.sign-in.point-learn' %}</li>
-        <li>{% t 'iam.sign-in.point-practice' %}</li>
-        <li>{% t 'iam.sign-in.point-certify' %}</li>
-      </ul>
+<canvas class="st" aria-hidden="true"></canvas>
+<svg class="iso bg" id="constellation" viewBox="-470 -30 940 560" aria-hidden="true"></svg>
+<a class="top logo" href="{% url 'intro' %}"><span>CICC</span><small>{% t 'mix.brand-name' %}</small></a>
+<main class="card">
+  <form method="post" class="f" novalidate>
+    {% csrf_token %}
+    <div class="badge"><b aria-hidden="true">✓</b><span class="k mono">{% t 'mix.sign-in-badge' %}</span></div>
+    <p class="visually-hidden">CICC — Centro Integral de Control de Calidad</p>
+    <h1>{% t 'iam.sign-in.title' %}</h1>
+    <p class="sub">{% t 'iam.sign-in.subtitle' %}</p>
+    {% for error in form.non_field_errors %}<div class="error" role="alert">{{ error }}</div>{% endfor %}
+    <label for="id_username">{% t 'iam.sign-in.username' %}</label>
+    <div class="in"><input id="id_username" name="username" value="{{ form.username.value|default:'' }}" placeholder="{% t 'mix.username-placeholder' %}" autocomplete="username" required autofocus maxlength="150"></div>
+    <label for="id_password">{% t 'iam.sign-in.password' %}</label>
+    <div class="in">
+      <input id="id_password" name="password" type="password" data-password placeholder="••••••••" autocomplete="current-password" required>
+      <button type="button" class="eye" data-show="{% t 'mix.show-password' %}" data-hide="{% t 'mix.hide-password' %}" aria-controls="id_password" aria-pressed="false">{% t 'mix.show-password' %}</button>
     </div>
-  </section>
-  <section class="sign-in-panel">
-    <div class="panel-tools">
-      <button type="button" class="icon-button" data-theme-toggle data-dark="{% t 'shell.theme-dark' %}" data-light="{% t 'shell.theme-light' %}" aria-label="{% t 'shell.theme-dark' %}">☾</button>
-      <form method="post" action="{% url 'set_language' %}" class="language-form">
-        {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
-        <select name="language" data-language-select aria-label="{% t 'shell.language' %}">
-          {% for code, name in languages.items %}<option value="{{ code }}"{% if code == lang %} selected{% endif %}>{{ name }}</option>{% endfor %}
-        </select>
-      </form>
-    </div>
-    <form method="post" class="sign-in-form" novalidate>
-      {% csrf_token %}
-      <img src="{% static 'cicc-logo.svg' %}" alt="CICC" class="form-logo">
-      <p class="visually-hidden">CICC — Centro Integral de Control de Calidad</p>
-      <h2>{% t 'iam.sign-in.title' %}</h2>
-      <p class="muted subtitle">{% t 'iam.sign-in.subtitle' %}</p>
-      {% for error in form.non_field_errors %}<div class="notice notice-error" role="alert">{{ error }}</div>{% endfor %}
-      <div class="field">
-        <label for="id_username">{% t 'iam.sign-in.username' %}</label>
-        <input id="id_username" name="username" value="{{ form.username.value|default:'' }}" autocomplete="username" required autofocus maxlength="150">
-      </div>
-      <div class="field">
-        <label for="id_password">{% t 'iam.sign-in.password' %}</label>
-        <input id="id_password" name="password" type="password" autocomplete="current-password" required>
-      </div>
-      <input type="hidden" name="next" value="{{ next }}">
-      <button class="btn-primary">{% t 'iam.sign-in.submit' %}</button>
-      <p class="muted help">{% t 'iam.sign-in.help' %}</p>
-      {% if cicc_demo %}<p class="muted help">Demostración: <b>admin</b> / <b>DemoQA!2026</b>. También: ana, diego o lucia con la misma contraseña. Solo datos ficticios. Credenciales exclusivas para uso local.</p>{% endif %}
-    </form>
-  </section>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="go" type="submit">{% t 'mix.sign-in-submit' %}</button>
+    <p class="help">{% t 'iam.sign-in.help' %}</p>
+    {% if cicc_demo %}<p class="demo mono">Demostración: <b>admin</b> / <b>DemoQA!2026</b>. También: ana, diego o lucia con la misma contraseña. Solo datos ficticios. Credenciales exclusivas para uso local.</p>{% endif %}
+  </form>
+</main>
+<div class="foot">
+  <ul class="cl">
+    <li><i aria-hidden="true">✓</i>{% t 'iam.sign-in.point-learn' %}</li>
+    <li><i aria-hidden="true">✓</i>{% t 'iam.sign-in.point-practice' %}</li>
+    <li><i aria-hidden="true">✓</i>{% t 'iam.sign-in.point-certify' %}</li>
+  </ul>
 </div>
-<script src="{% static 'shell.js' %}?v=20261205-1"></script>
+<div class="tools">
+  <button type="button" data-theme-toggle data-dark="{% t 'shell.theme-dark' %}" data-light="{% t 'shell.theme-light' %}" aria-label="{% t 'shell.theme-light' %}">☀</button>
+  <form method="post" action="{% url 'set_language' %}">
+    {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <select name="language" data-language-select aria-label="{% t 'shell.language' %}">
+      {% for code, name in languages.items %}<option value="{{ code }}"{% if code == lang %} selected{% endif %}>{{ name }}</option>{% endfor %}
+    </select>
+  </form>
+</div>
+<script>
+(() => {
+  // Ver u ocultar la contraseña.
+  const eye = document.querySelector('.eye');
+  const password = document.getElementById('id_password');
+  eye.addEventListener('click', () => {
+    const show = password.type === 'password';
+    password.type = show ? 'text' : 'password';
+    eye.textContent = show ? eye.dataset.hide : eye.dataset.show;
+    eye.setAttribute('aria-pressed', String(show));
+    password.focus();
+  });
+
+  // Fondo: cuadrícula isométrica, seis cubos marcados y el recorrido con su punto de luz.
+  const svg = document.getElementById('constellation');
+  let html = '<defs><radialGradient id="gw"><stop offset="0" stop-color="#7dd3fc" stop-opacity=".45"/><stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/></radialGradient></defs><g class="gl">';
+  const n = 9;
+  for (let k = 0; k <= n; k++) {
+    html += `<line x1="${-48 * k}" y1="${28 * k}" x2="${48 * (n - k)}" y2="${28 * (n + k)}"/><line x1="${48 * k}" y1="${28 * k}" x2="${48 * (k - n)}" y2="${28 * (k + n)}"/>`;
+  }
+  html += '</g>';
+  const route = 'M-240,280 L-144,224 L-48,280 L48,224 L144,280 L240,224';
+  html += `<path class="trk" d="${route}"/><circle r="6" fill="#fff" style="filter:drop-shadow(0 0 8px #7dd3fc)"><animateMotion dur="2.6s" repeatCount="indefinite" path="${route}"/></circle>`;
+  [[-144, 224], [48, 224], [240, 224], [-240, 280], [-48, 280], [144, 280]].forEach(([x, y]) => {
+    html += `<g transform="translate(${x},${y})"><ellipse rx="70" ry="40" fill="url(#gw)"/><polygon class="l" points="-38,-40 0,-18 0,22 -38,0"/><polygon class="r" points="0,-18 38,-40 38,0 0,22"/><polygon class="t" points="0,-62 38,-40 0,-18 -38,-40"/><path class="ck" d="M-12,-41 l8,6 l16,-12"/></g>`;
+  });
+  svg.innerHTML = html;
+
+  // Estrellas que titilan.
+  const canvas = document.querySelector('canvas.st');
+  const context = canvas.getContext('2d');
+  const ratio = devicePixelRatio || 1;
+  const stars = Array.from({ length: 300 }, () => [Math.random(), Math.random(), Math.random() * 1.3 + 0.2, Math.random() * 6]);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function frame() {
+    const width = (canvas.width = canvas.clientWidth * ratio);
+    const height = (canvas.height = canvas.clientHeight * ratio);
+    const time = still ? 0 : Date.now() / 1000;
+    const rgb = getComputedStyle(document.documentElement).getPropertyValue('--star').trim();
+    context.clearRect(0, 0, width, height);
+    stars.forEach(([x, y, size, phase]) => {
+      context.fillStyle = `rgba(${rgb},${0.2 + 0.5 * Math.abs(Math.sin(time * 0.8 + phase))})`;
+      context.beginPath();
+      context.arc(x * width, y * height, size * ratio, 0, 7);
+      context.fill();
+    });
+    if (!still) requestAnimationFrame(frame);
+  })();
+})();
+</script>
+<script src="{% static 'shell.js' %}?v=20261205-2"></script>
 </body>
 </html>

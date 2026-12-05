@@ -2,7 +2,7 @@
  * CICC — sistema de diseño.
  *
  * Es el de la versión Angular de la rama rafael (memoria/FRONTEND.md, «Sistema de diseño»):
- * Material 3 con primario cian y terciario verde, degradado de marca #00838f → #1fa866, tarjetas de
+ * Paleta azul de la portada (azul noche #0d1a44, celeste #7dd3fc, azul #0369a1), tarjetas de
  * 16 px, botones y campos de 12 px, espaciado de 4 a 48 px, tema claro y oscuro y la tipografía del
  * sistema (sin fuentes externas, porque el servidor es de intranet). Los tokens --mat-sys-* tienen
  * los mismos valores que generaba Angular Material para esa paleta.
@@ -10,29 +10,29 @@
 
 :root {
   color-scheme: light;
-  --mat-sys-primary: #006a6a;
+  --mat-sys-primary: #0369a1;
   --mat-sys-on-primary: #ffffff;
-  --mat-sys-primary-container: #00fbfb;
-  --mat-sys-on-primary-container: #004f4f;
-  --mat-sys-secondary: #4a6363;
-  --mat-sys-secondary-container: #cce8e7;
-  --mat-sys-on-secondary-container: #324b4b;
-  --mat-sys-tertiary: #006d33;
-  --mat-sys-tertiary-container: #63ff94;
-  --mat-sys-on-tertiary-container: #005225;
+  --mat-sys-primary-container: #e0f2fe;
+  --mat-sys-on-primary-container: #0c4a6e;
+  --mat-sys-secondary: #475a80;
+  --mat-sys-secondary-container: #e2e9f5;
+  --mat-sys-on-secondary-container: #1e2b4a;
+  --mat-sys-tertiary: #1d4ed8;
+  --mat-sys-tertiary-container: #dbeafe;
+  --mat-sys-on-tertiary-container: #1e3a8a;
   --mat-sys-error: #ba1a1a;
   --mat-sys-error-container: #ffdad6;
   --mat-sys-on-error-container: #93000a;
-  --mat-sys-surface: #f7faf9;
-  --mat-sys-on-surface: #191c1c;
-  --mat-sys-on-surface-variant: #3f4948;
+  --mat-sys-surface: #f6f9fc;
+  --mat-sys-on-surface: #0c1a33;
+  --mat-sys-on-surface-variant: #4d5b7c;
   --mat-sys-surface-container-lowest: #ffffff;
-  --mat-sys-surface-container-low: #f1f4f3;
-  --mat-sys-surface-container: #ebefed;
-  --mat-sys-surface-container-high: #e6e9e7;
-  --mat-sys-surface-container-highest: #e0e3e2;
-  --mat-sys-outline: #6f7979;
-  --mat-sys-outline-variant: #bec9c8;
+  --mat-sys-surface-container-low: #f1f5fb;
+  --mat-sys-surface-container: #eaf0f8;
+  --mat-sys-surface-container-high: #e3eaf4;
+  --mat-sys-surface-container-highest: #dce4f0;
+  --mat-sys-outline: #6b7a99;
+  --mat-sys-outline-variant: #c5d0e3;
 
   --cicc-font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, Roboto, 'Helvetica Neue', Arial, sans-serif;
   --cicc-font-mono: Consolas, 'Cascadia Mono', ui-monospace, monospace;
@@ -52,10 +52,10 @@
   --cicc-content-max-width: 1280px;
   --cicc-shadow: 0 1px 2px rgb(15 23 42 / 6%), 0 6px 20px rgb(15 23 42 / 6%);
   --cicc-shadow-hover: 0 2px 4px rgb(15 23 42 / 8%), 0 12px 32px rgb(15 23 42 / 10%);
-  --cicc-brand-start: #00838f;
-  --cicc-brand-end: #1fa866;
+  --cicc-brand-start: #0d1a44;
+  --cicc-brand-end: #0369a1;
   --cicc-gradient: linear-gradient(135deg, var(--cicc-brand-start) 0%, var(--cicc-brand-end) 100%);
-  --cicc-background: #f3f6f8;
+  --cicc-background: #eef3f9;
   --cicc-card: #ffffff;
   --cicc-soft-primary: color-mix(in srgb, var(--mat-sys-primary) 12%, var(--cicc-card));
   --cicc-soft-tertiary: color-mix(in srgb, var(--mat-sys-tertiary) 14%, var(--cicc-card));
@@ -65,31 +65,31 @@
 
 html.theme-dark {
   color-scheme: dark;
-  --mat-sys-primary: #00dddd;
-  --mat-sys-on-primary: #003737;
-  --mat-sys-primary-container: #004f4f;
-  --mat-sys-on-primary-container: #00fbfb;
-  --mat-sys-secondary: #b0cccb;
-  --mat-sys-secondary-container: #324b4b;
-  --mat-sys-on-secondary-container: #cce8e7;
-  --mat-sys-tertiary: #00e472;
-  --mat-sys-tertiary-container: #005225;
-  --mat-sys-on-tertiary-container: #63ff94;
+  --mat-sys-primary: #7dd3fc;
+  --mat-sys-on-primary: #04111f;
+  --mat-sys-primary-container: #0c4a6e;
+  --mat-sys-on-primary-container: #e0f2fe;
+  --mat-sys-secondary: #a9b4d4;
+  --mat-sys-secondary-container: #1e2a4a;
+  --mat-sys-on-secondary-container: #dbe4ff;
+  --mat-sys-tertiary: #93c5fd;
+  --mat-sys-tertiary-container: #1e3a8a;
+  --mat-sys-on-tertiary-container: #dbeafe;
   --mat-sys-error: #ffb4ab;
   --mat-sys-error-container: #93000a;
   --mat-sys-on-error-container: #ffdad6;
-  --mat-sys-surface: #101414;
-  --mat-sys-on-surface: #e0e3e2;
-  --mat-sys-on-surface-variant: #dae5e4;
-  --mat-sys-surface-container-lowest: #0b0f0e;
-  --mat-sys-surface-container-low: #191c1c;
-  --mat-sys-surface-container: #1c2020;
-  --mat-sys-surface-container-high: #272b2a;
-  --mat-sys-surface-container-highest: #313635;
-  --mat-sys-outline: #889392;
-  --mat-sys-outline-variant: #3f4948;
-  --cicc-background: #0b0f0e;
-  --cicc-card: #191c1c;
+  --mat-sys-surface: #0a1024;
+  --mat-sys-on-surface: #eaf0ff;
+  --mat-sys-on-surface-variant: #c9d3ee;
+  --mat-sys-surface-container-lowest: #060b1d;
+  --mat-sys-surface-container-low: #0d1530;
+  --mat-sys-surface-container: #111b3a;
+  --mat-sys-surface-container-high: #172345;
+  --mat-sys-surface-container-highest: #1e2b52;
+  --mat-sys-outline: #7d8bb3;
+  --mat-sys-outline-variant: #2a3a66;
+  --cicc-background: #060b1d;
+  --cicc-card: #0b1430;
   --cicc-shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 6px 20px rgb(0 0 0 / 30%);
   --cicc-shadow-hover: 0 2px 4px rgb(0 0 0 / 45%), 0 12px 32px rgb(0 0 0 / 40%);
 }
@@ -227,6 +227,8 @@ html.sidebar-collapsed .shell {
 .brand-text small {
   font-size: 0.688rem;
   font-weight: 550;
+  white-space: normal;
+  max-width: 150px;
   color: var(--mat-sys-on-surface-variant);
 }
 
@@ -1360,7 +1362,7 @@ mark {
 
 .hero .btn-primary {
   background: #fff;
-  color: #006a6a;
+  color: #0369a1;
 }
 
 .hero .pill.light,
@@ -1742,3 +1744,59 @@ mark {
 
 .nav-badge { margin-left: auto; padding: 1px 8px; border-radius: 999px; font-size: .72rem; font-weight: 700; background: var(--mat-sys-primary-container); color: var(--mat-sys-on-primary-container); }
 html.sidebar-collapsed .nav-badge { display: none; }
+
+/* Botones homogéneos en todas las pantallas: mismo alto, radio, tipografía y foco. */
+.btn,
+.btn-primary,
+.btn-outline,
+.btn-text,
+.btn-danger {
+  min-height: 42px;
+  border-radius: 12px;
+  font-weight: 650;
+}
+.btn-primary {
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--mat-sys-primary) 22%, transparent);
+}
+.btn-primary:hover {
+  background: color-mix(in srgb, var(--mat-sys-primary) 85%, white);
+  transform: translateY(-1px);
+}
+html.theme-dark .btn-primary:hover {
+  background: color-mix(in srgb, var(--mat-sys-primary) 80%, white);
+}
+.btn-outline {
+  border-color: color-mix(in srgb, var(--mat-sys-primary) 45%, transparent);
+}
+.btn-sm {
+  min-height: 34px;
+  border-radius: 10px;
+}
+.btn:focus-visible,
+.btn-primary:focus-visible,
+.btn-outline:focus-visible,
+.btn-text:focus-visible,
+.btn-danger:focus-visible,
+.icon-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--mat-sys-primary) 25%, transparent);
+}
+.icon-button {
+  border-radius: 10px;
+}
+
+/* En grillas y columnas las tarjetas se alinean arriba (sin el margen entre tarjetas apiladas). */
+.grid > .card + .card,
+.two-col > .card + .card,
+.stats > .card + .card {
+  margin-top: 0;
+}
+
+/* Formularios de una acción dentro de tablas: sin margen, alineados con el texto de la fila. */
+table.data td form {
+  margin: 0;
+  display: inline-flex;
+}
+table.data td {
+  vertical-align: middle;
+}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{{ title }} · CICC — Centro Integral de Control de Calidad</title>
-  <link rel="icon" href="{% static 'cicc-logo.svg' %}" type="image/svg+xml">
+  <link rel="icon" href="{% static 'cicc-logo.svg' %}?v=20261205-4" type="image/svg+xml">
   <script>
     // Tema y menú antes de pintar, para que la página no parpadee.
     (() => {
@@ -24,7 +24,7 @@
 <div class="shell">
   <aside class="sidebar" aria-label="{% t 'shell.menu' %}">
     <a class="brand" href="/">
-      <img src="{% static 'cicc-logo.svg' %}" alt="" class="brand-logo">
+      <img src="{% static 'cicc-logo.svg' %}?v=20261205-4" alt="" class="brand-logo">
       <span class="brand-text"><strong>CICC</strong><small>{% t 'shell.brand-subtitle' %}</small></span>
     </a>
     <nav class="nav" aria-label="Menú principal" data-user="{{ user.pk }}">

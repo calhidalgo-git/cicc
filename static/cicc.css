@@ -1800,3 +1800,11 @@ table.data td form {
 table.data td {
   vertical-align: middle;
 }
+
+/* Logo con el brillo celeste del distintivo de la portada y el inicio de sesión. */
+.brand-logo {
+  box-shadow: 0 0 18px rgb(125 211 252 / 45%);
+}
+.hero-logo {
+  box-shadow: 0 0 40px rgb(125 211 252 / 55%), 0 12px 32px rgb(0 0 0 / 25%);
+}

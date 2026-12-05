@@ -24,7 +24,7 @@ CONFIG_NAMES = {'DEBUG', 'QA_SQLITE', 'SHOW_DEMO_CREDENTIALS', 'DEFAULT_FROM_EMA
 # Producción debe rechazarlas todas.
 HISTORICAL_README_SECRET = 'reemplazar-con-un-secreto-aleatorio'
 # Raíz del repositorio: el proyecto Django vive en backend/legacy-django/.
-REPO_ROOT = Path(settings.BASE_DIR).parent.parent
+REPO_ROOT = Path(settings.BASE_DIR)
 PUBLISHED_TEST_SECRETS = (
     'clave-ficticia-de-prueba-' + 'x' * 40,
     'clave-ficticia-solo-para-la-integracion-continua-0123456789',

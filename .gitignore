@@ -12,6 +12,3 @@ logs/
 .env.*
 !.env.example
 demo-credentials.txt
-node_modules/
-frontend/
-backend/

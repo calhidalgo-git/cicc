@@ -273,7 +273,7 @@ class LoadPages(SectionPagesBase):
 
     def test_example_file_in_the_project_parses(self):
         content = pages_service.parse_page_file(
-            Path(settings.BASE_DIR).parent.parent / 'memoria' / 'contenido' / '_ejemplo.md'
+            Path(settings.BASE_DIR) / 'memoria' / 'contenido' / '_ejemplo.md'
         )
         self.assertTrue(content['title'])
         self.assertEqual(len(content['blocks']), 2)
